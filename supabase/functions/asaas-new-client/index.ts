@@ -377,16 +377,11 @@ serve(async (req) => {
       ? await ligarLancamentos(supabase, client.id, criado, installments, externalRef)
       : { ligados: 0, semLancamento: [] as string[] };
 
-    // 5. Busca group_id do cliente no Supabase
-    let groupId = ADMIN_GROUP;
-    if (client.id) {
-      const { data: row } = await supabase
-        .from("clients")
-        .select("group_id")
-        .eq("id", client.id)
-        .single();
-      if (row?.group_id) groupId = row.group_id;
-    }
+    // 5. O resumo "Cliente cadastrado" é INTERNO: vai só para o grupo da Porceli Company.
+    // Antes ia para o grupo do cliente quando ele tinha um (clients.group_id), e o cliente
+    // recebia telefone, valores e o informe da agência (Oka Restô, 30/11/2026). Ao cliente
+    // vai só a mensagem de boas-vindas, no número do responsável (passo 8).
+    const groupId = ADMIN_GROUP;
 
     // 6. Formata datas BR
     const fmtDate = (iso: string) => iso.split("-").reverse().join("/");
