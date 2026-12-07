@@ -274,6 +274,22 @@ export const FINANCEIRO: Record<string, Ferramenta> = {
       return a.confirmar === true ? r : { ...r, precisa_confirmar: true, explicacao: "Nada mudou ainda. Repita com confirmar: true para alterar os que estão ok." };
     },
   },
+  alterar_valor_boleto: {
+    description: "Muda o VALOR de lançamentos em aberto que têm boleto no Asaas (boleto ainda não vencido): troca o valor "
+      + "no boleto e no lançamento, com as mesmas conferências de alterar_vencimento. Use para acertar parcela de contrato "
+      + "sem remover e reemitir boleto. 1ª chamada só confere; repita com confirmar: true para alterar.",
+    inputSchema: parametros({
+      itens: { type: "array", items: parametros({ lancamento_id: { type: "string" }, valor: { type: "number", description: "Valor novo em reais." } }, ["lancamento_id", "valor"]) },
+      confirmar: { type: "boolean" },
+    }, ["itens"]),
+    executar: async (a) => {
+      const itens = (a.itens as { lancamento_id: string; valor: number }[] ?? [])
+        .map((i) => ({ entry_id: i.lancamento_id, value: i.valor }));
+      if (!itens.length) throw new Error("Informe ao menos um item.");
+      const r = await invocar("asaas-renegotiation", { action: "update_value", itens, confirmar: a.confirmar === true });
+      return a.confirmar === true ? r : { ...r, precisa_confirmar: true, explicacao: "Nada mudou ainda. Repita com confirmar: true para alterar os que estão ok." };
+    },
+  },
   criar_despesa: {
     description: "Lança uma despesa (Financeiro → Nova despesa). Recorrente gera a próxima quando paga.",
     inputSchema: parametros({
