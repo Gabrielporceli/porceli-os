@@ -38,6 +38,10 @@ import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
  *     nada é encontrado e nada é removido — a tela pede conferência manual.
  *   • "update_due_date" — muda o vencimento de boletos em aberto (`itens`: [{entry_id, due_date}]) no Asaas e
  *     no lançamento, com as travas de alterarVencimento; sem `confirmar: true` só confere.
+ *   • "update_value" — muda o VALOR de boletos em aberto (`itens`: [{entry_id, value}]) no Asaas e no
+ *     lançamento, com as mesmas travas de alterarVencimento (mesmo cliente, valor, vencimento e código;
+ *     não pago nem removido); sem `confirmar: true` só confere. Serve para acertar parcelas de contrato
+ *     sem remover e reemitir boleto.
  *   • "status" — só consulta `payment_ids` (não altera nada).
  *
  * Exige usuário logado: a função mexe em cobranças reais.
@@ -231,6 +235,17 @@ async function conferir(entryIds: string[], userId: string): Promise<Checagem[]>
 async function alterarVencimento(entryId: string, novo: string, confirmar: boolean, quem: string) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(novo) || isNaN(Date.parse(novo))) return { ok: false, motivo: "data nova inválida (AAAA-MM-DD)" };
   if (novo < hojeBRT()) return { ok: false, motivo: "a data nova já passou" };
+  return alterarBoleto(entryId, { dueDate: novo }, confirmar, quem);
+}
+
+async function alterarValor(entryId: string, valor: number, confirmar: boolean, quem: string) {
+  if (!(Number(valor) > 0)) return { entry_id: entryId, ok: false, motivo: "valor novo inválido" };
+  return alterarBoleto(entryId, { value: Math.round(Number(valor) * 100) / 100 }, confirmar, quem);
+}
+
+/** Muda vencimento e/ou valor de um boleto em aberto, no Asaas e no lançamento. */
+async function alterarBoleto(entryId: string, mudanca: { dueDate?: string; value?: number }, confirmar: boolean, quem: string) {
+  const novo = mudanca.dueDate;
 
   let q = db.from("financial_entries")
     .select("id, client_id, user_id, amount, due_date, status, asaas_payment_id, asaas_external_ref, clients(cnpj)")
@@ -239,7 +254,11 @@ async function alterarVencimento(entryId: string, novo: string, confirmar: boole
   const { data } = await q.maybeSingle();
   const e = data as unknown as (Entrada & { status: string }) | null;
   if (!e) return { ok: false, motivo: "lançamento não encontrado" };
-  const base = { entry_id: e.id, payment_id: e.asaas_payment_id, vencimento_atual: e.due_date, vencimento_novo: novo };
+  const base = {
+    entry_id: e.id, payment_id: e.asaas_payment_id, vencimento_atual: e.due_date,
+    ...(novo ? { vencimento_novo: novo } : {}),
+    ...(mudanca.value !== undefined ? { valor_atual: Number(e.amount), valor_novo: mudanca.value } : {}),
+  };
   if (e.status === "paid") return { ...base, ok: false, motivo: "lançamento já está pago" };
   if (!e.asaas_payment_id) return { ...base, ok: false, motivo: "lançamento sem boleto no Asaas" };
 
@@ -258,14 +277,25 @@ async function alterarVencimento(entryId: string, novo: string, confirmar: boole
   if (p.dueDate !== e.due_date && p.originalDueDate !== e.due_date) return { ...base, ok: false, motivo: `vencimento diferente (sistema ${e.due_date}, Asaas ${p.dueDate})` };
   if (e.asaas_external_ref && p.externalReference !== e.asaas_external_ref) return { ...base, ok: false, motivo: "o código do boleto no Asaas não é o que o sistema criou para este lançamento" };
   if (p.deleted) return { ...base, ok: false, motivo: "boleto removido no Asaas" };
-  if (!["PENDING", "OVERDUE"].includes(p.status)) return { ...base, ok: false, motivo: `situação ${p.status} — só boleto em aberto muda de vencimento` };
+  if (!["PENDING", "OVERDUE"].includes(p.status)) return { ...base, ok: false, motivo: `situação ${p.status} — só boleto em aberto pode mudar` };
+  // Valor só em boleto que ainda não venceu: vencido já tem juros/multa correndo no Asaas.
+  if (mudanca.value !== undefined && p.status !== "PENDING") return { ...base, ok: false, motivo: "boleto vencido — o valor não muda por aqui" };
   if (!confirmar) return { ...base, ok: true, valor: p.value, situacao: p.status };
 
-  const atualizado = (await asaasPost(`/payments/${p.id}`, { dueDate: novo })) as Pay;
-  if (atualizado.dueDate !== novo) return { ...base, ok: false, motivo: `o Asaas não aceitou a data (ficou ${atualizado.dueDate})` };
-  const { error } = await db.from("financial_entries").update({ due_date: novo, status: "pending" }).eq("id", e.id);
+  const corpo: Record<string, unknown> = {};
+  if (novo) corpo.dueDate = novo;
+  if (mudanca.value !== undefined) corpo.value = mudanca.value;
+  const atualizado = (await asaasPost(`/payments/${p.id}`, corpo)) as Pay;
+  if (novo && atualizado.dueDate !== novo) return { ...base, ok: false, motivo: `o Asaas não aceitou a data (ficou ${atualizado.dueDate})` };
+  if (mudanca.value !== undefined && Math.abs(Number(atualizado.value) - mudanca.value) > 0.01) {
+    return { ...base, ok: false, motivo: `o Asaas não aceitou o valor (ficou R$ ${Number(atualizado.value).toFixed(2)})` };
+  }
+  const upd: Record<string, unknown> = { status: "pending" };
+  if (novo) upd.due_date = novo;
+  if (mudanca.value !== undefined) upd.amount = mudanca.value;
+  const { error } = await db.from("financial_entries").update(upd).eq("id", e.id);
   if (error) return { ...base, ok: false, motivo: `boleto mudou no Asaas, mas o lançamento não: ${error.message}` };
-  return { ...base, ok: true, alterado: true, valor: atualizado.value };
+  return { ...base, ok: true, alterado: true, valor: atualizado.value, vencimento: atualizado.dueDate };
 }
 
 serve(async (req) => {
@@ -277,7 +307,7 @@ serve(async (req) => {
 
     const body = await req.json();
     const action = (body?.action ?? "create") as
-      "create" | "preview_removal" | "cancel" | "status" | "preview_contract_removal" | "cancel_contract_payments" | "update_due_date";
+      "create" | "preview_removal" | "cancel" | "status" | "preview_contract_removal" | "cancel_contract_payments" | "update_due_date" | "update_value";
 
     // ── Mudar vencimento de boletos em aberto ─────────────────────────────
     if (action === "update_due_date") {
@@ -286,6 +316,18 @@ serve(async (req) => {
       const resultados = [];
       for (const it of itens) {
         try { resultados.push(await alterarVencimento(String(it.entry_id ?? ""), String(it.due_date ?? ""), body?.confirmar === true, quem)); }
+        catch (e) { resultados.push({ entry_id: it.entry_id, ok: false, motivo: (e as Error).message }); }
+      }
+      return json({ success: resultados.every((r) => r.ok), resultados });
+    }
+
+    // ── Mudar valor de boletos em aberto ──────────────────────────────────
+    if (action === "update_value") {
+      const itens = (Array.isArray(body?.itens) ? body.itens : []) as { entry_id?: string; value?: number }[];
+      if (itens.length === 0) return json({ success: false, error: "itens vazio ([{entry_id, value}])" }, 400);
+      const resultados = [];
+      for (const it of itens) {
+        try { resultados.push(await alterarValor(String(it.entry_id ?? ""), Number(it.value), body?.confirmar === true, quem)); }
         catch (e) { resultados.push({ entry_id: it.entry_id, ok: false, motivo: (e as Error).message }); }
       }
       return json({ success: resultados.every((r) => r.ok), resultados });
