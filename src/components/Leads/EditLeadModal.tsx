@@ -9,7 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Save, X } from 'lucide-react';
-import { ArrowRight, CalendarRemove, Trash } from 'iconsax-react';
+import { ArrowRight, CalendarRemove, ExportSquare, Trash } from 'iconsax-react';
 import { Lead } from "@/hooks/useLeads";
 
 import { DatePicker } from "@/components/ui/date-picker";
@@ -49,6 +49,7 @@ export function EditLeadModal({
     stage: "",
     value: "",
     notes: "",
+    proposta_url: "",
     meeting_date: "",
     meeting_time: "",
     reuniao_realizada: false,
@@ -64,6 +65,7 @@ export function EditLeadModal({
         stage: lead.stage || "",
         value: lead.value ? `R$ ${lead.value.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : "",
         notes: lead.notes || "",
+        proposta_url: lead.proposta_url || "",
         meeting_date: lead.meeting_date ? format(parseISO(lead.meeting_date), "yyyy-MM-dd") : "",
         meeting_time: lead.meeting_date ? format(parseISO(lead.meeting_date), "HH:mm") : "",
         reuniao_realizada: lead.reuniao_realizada || false,
@@ -90,6 +92,7 @@ export function EditLeadModal({
       stage: formData.stage,
       value: value,
       notes: formData.notes || null,
+      proposta_url: normalizarUrl(formData.proposta_url),
       meeting_date: formData.meeting_date && formData.meeting_time 
         ? new Date(`${formData.meeting_date}T${formData.meeting_time}:00`).toISOString()
         : formData.meeting_date || null,
@@ -99,6 +102,13 @@ export function EditLeadModal({
 
     onUpdateLead(updatedLead);
     onOpenChange(false);
+  };
+
+  // Aceita o link colado sem https:// (ex.: proposta.vercel.app/cliente).
+  const normalizarUrl = (url: string) => {
+    const limpo = url.trim();
+    if (!limpo) return null;
+    return /^https?:\/\//i.test(limpo) ? limpo : `https://${limpo}`;
   };
 
   const handleInputChange = (field: string, value: any) => {
@@ -277,6 +287,30 @@ export function EditLeadModal({
               className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
               inputMode="decimal"
             />
+          </div>
+
+          <div className="space-y-2">
+            <Label className="text-white/70 text-sm font-medium">Link da Proposta (Opcional)</Label>
+            <div className="flex items-center gap-2">
+              <Input
+                value={formData.proposta_url}
+                onChange={(e) => handleInputChange("proposta_url", e.target.value)}
+                placeholder="https://..."
+                inputMode="url"
+                className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              />
+              {formData.proposta_url.trim() && (
+                <button
+                  type="button"
+                  onClick={() => window.open(normalizarUrl(formData.proposta_url) ?? "", "_blank", "noopener,noreferrer")}
+                  title="Abrir proposta"
+                  aria-label="Abrir proposta"
+                  className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl bg-white/[0.03] border border-white/[0.05] text-white/70 hover:text-white hover:bg-white/[0.08] transition-colors"
+                >
+                  <ExportSquare className="w-4 h-4" />
+                </button>
+              )}
+            </div>
           </div>
 
           <div className="space-y-2">

@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { Badge } from "@/components/ui/badge";
 import { GripVertical } from 'lucide-react';
-import { Add, Edit, More2, Trash } from 'iconsax-react';
+import { Add, DocumentText, Edit, More2, Trash } from 'iconsax-react';
 
 import {
   ContextMenu,
@@ -405,6 +405,7 @@ export default function LeadsKanban() {
         notes: updatedLead.notes,
         meeting_date: updatedLead.meeting_date,
         reuniao_realizada: updatedLead.reuniao_realizada,
+        proposta_url: updatedLead.proposta_url,
       });
     } catch (error) {
       console.error("Erro ao atualizar lead:", error);
@@ -720,10 +721,29 @@ export default function LeadsKanban() {
                                             {lead.name}
                                           </h4>
 
-                                          {lead.value != null && (
-                                            <p className="text-white/70 font-bold text-xs tabular-nums">
-                                              R$ {lead.value.toLocaleString("pt-BR")}
-                                            </p>
+                                          {(lead.value != null || lead.proposta_url) && (
+                                            <div className="flex items-center justify-between gap-2">
+                                              {lead.value != null ? (
+                                                <p className="text-white/70 font-bold text-xs tabular-nums">
+                                                  R$ {lead.value.toLocaleString("pt-BR")}
+                                                </p>
+                                              ) : <span />}
+                                              {lead.proposta_url && (
+                                                <a
+                                                  href={lead.proposta_url}
+                                                  target="_blank"
+                                                  rel="noopener noreferrer"
+                                                  data-no-pan
+                                                  onClick={(e) => e.stopPropagation()}
+                                                  onPointerDown={(e) => e.stopPropagation()}
+                                                  title="Abrir proposta"
+                                                  className="shrink-0 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/[0.12] hover:text-white transition-colors"
+                                                >
+                                                  <DocumentText size={12} />
+                                                  Proposta
+                                                </a>
+                                              )}
+                                            </div>
                                           )}
 
                                           <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/[0.06]">

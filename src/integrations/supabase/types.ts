@@ -535,6 +535,7 @@ export type Database = {
           phone: string | null
           remotejid: string | null
           reuniao_realizada: boolean | null
+          proposta_url: string | null
           source: string | null
           stage: string | null
           tags: string[] | null
@@ -555,6 +556,7 @@ export type Database = {
           phone?: string | null
           remotejid?: string | null
           reuniao_realizada?: boolean | null
+          proposta_url?: string | null
           source?: string | null
           stage?: string | null
           tags?: string[] | null
@@ -575,6 +577,7 @@ export type Database = {
           phone?: string | null
           remotejid?: string | null
           reuniao_realizada?: boolean | null
+          proposta_url?: string | null
           source?: string | null
           stage?: string | null
           tags?: string[] | null
