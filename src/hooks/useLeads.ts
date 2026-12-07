@@ -22,6 +22,7 @@ export interface Lead {
   sdr_followup_count: number | null;
   meeting_date: string | null;
   reuniao_realizada: boolean | null;
+  proposta_url: string | null;
   photo_url: string | null;
   remotejid: string | null;
 }
@@ -37,6 +38,7 @@ export interface LeadInput {
   notes?: string;
   meeting_date?: string;
   reuniao_realizada?: boolean;
+  proposta_url?: string | null;
   remotejid?: string;
 }
 
