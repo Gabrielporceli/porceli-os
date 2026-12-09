@@ -306,6 +306,23 @@ export const FINANCEIRO: Record<string, Ferramenta> = {
       return a.confirmar === true ? r : { ...r, precisa_confirmar: true, explicacao: "Nada mudou ainda. Repita com confirmar: true para alterar os que estão ok." };
     },
   },
+  reemitir_com_outra_forma: {
+    description: "Troca a forma de cobranças em aberto (não vencidas) que o Asaas não deixa mudar, como parcela de "
+      + "parcelamento no cartão: cria uma cobrança avulsa nova (BOLETO = boleto com Pix) com o mesmo valor, vencimento "
+      + "e código, liga o lançamento e só então remove a antiga, com registro. O link muda. 1ª chamada só confere; "
+      + "repita com confirmar: true.",
+    inputSchema: parametros({
+      itens: { type: "array", items: parametros({ lancamento_id: { type: "string" }, forma: { type: "string", enum: ["BOLETO", "PIX", "CREDIT_CARD", "UNDEFINED"] } }, ["lancamento_id", "forma"]) },
+      confirmar: { type: "boolean" },
+    }, ["itens"]),
+    executar: async (a) => {
+      const itens = (a.itens as { lancamento_id: string; forma: string }[] ?? [])
+        .map((i) => ({ entry_id: i.lancamento_id, billing_type: i.forma }));
+      if (!itens.length) throw new Error("Informe ao menos um item.");
+      const r = await invocar("asaas-renegotiation", { action: "reissue_billing_type", itens, confirmar: a.confirmar === true });
+      return a.confirmar === true ? r : { ...r, precisa_confirmar: true, explicacao: "Nada mudou ainda. Repita com confirmar: true para reemitir." };
+    },
+  },
   baixa_pago_por_fora: {
     description: "Cliente pagou POR FORA do Asaas (Pix direto, dinheiro): confirma o recebimento da cobrança no Asaas "
       + "('recebida em dinheiro', sem avisar o cliente), sem remover, e marca o lançamento como pago na data informada. "

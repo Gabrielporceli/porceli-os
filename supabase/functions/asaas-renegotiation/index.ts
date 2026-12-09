@@ -108,6 +108,7 @@ type Pay = {
   id: string; status: string; dueDate: string; originalDueDate?: string; value: number; originalValue?: number | null;
   description?: string; deleted?: boolean; installment?: string | null; customer?: string;
   externalReference?: string | null; billingType?: string;
+  interest?: { value?: number } | null; fine?: { value?: number } | null; discount?: Record<string, unknown> | null;
 };
 const resumo = (p: Pay) => ({
   id: p.id, status: p.status, dueDate: p.dueDate, value: p.value, description: p.description ?? null,
@@ -252,6 +253,16 @@ async function alterarForma(entryId: string, forma: string, confirmar: boolean, 
 }
 
 /**
+ * Troca a forma de uma cobrança que o Asaas não deixa mudar (parcela de parcelamento): cria uma cobrança AVULSA
+ * nova com a forma pedida, mesmo cliente, valor, vencimento, descrição, juros/multa e código, liga o lançamento
+ * a ela e só então remove a antiga (com registro em asaas_removals). Se criar falhar, nada muda.
+ */
+async function reemitirForma(entryId: string, forma: string, confirmar: boolean, quem: string) {
+  if (!["BOLETO", "PIX", "CREDIT_CARD", "UNDEFINED"].includes(forma)) return { entry_id: entryId, ok: false, motivo: "forma inválida" };
+  return alterarBoleto(entryId, { reemitir: forma }, confirmar, quem);
+}
+
+/**
  * Baixa de cobrança paga POR FORA do Asaas (Pix direto, dinheiro): confirma o recebimento no Asaas
  * ("recebida em dinheiro", sem avisar o cliente) em vez de remover, e marca o lançamento como pago.
  * O boleto fica no histórico do Asaas e a conciliação reconhece RECEIVED_IN_CASH.
@@ -265,7 +276,7 @@ async function receberPorFora(entryId: string, data: string, confirmar: boolean,
 /** Muda vencimento, valor e/ou forma de um boleto em aberto, ou dá baixa dele, no Asaas e no lançamento. */
 async function alterarBoleto(
   entryId: string,
-  mudanca: { dueDate?: string; value?: number; billingType?: string; recebidoEm?: string },
+  mudanca: { dueDate?: string; value?: number; billingType?: string; recebidoEm?: string; reemitir?: string },
   confirmar: boolean,
   quem: string,
 ) {
@@ -284,6 +295,7 @@ async function alterarBoleto(
     ...(mudanca.value !== undefined ? { valor_atual: Number(e.amount), valor_novo: mudanca.value } : {}),
     ...(mudanca.billingType ? { forma_nova: mudanca.billingType } : {}),
     ...(mudanca.recebidoEm ? { pago_em: mudanca.recebidoEm } : {}),
+    ...(mudanca.reemitir ? { forma_nova: mudanca.reemitir, reemitir: true } : {}),
   };
   if (e.status === "paid") return { ...base, ok: false, motivo: "lançamento já está pago" };
   if (!e.asaas_payment_id) return { ...base, ok: false, motivo: "lançamento sem boleto no Asaas" };
@@ -307,6 +319,33 @@ async function alterarBoleto(
   // Valor só em boleto que ainda não venceu: vencido já tem juros/multa correndo no Asaas.
   if (mudanca.value !== undefined && p.status !== "PENDING") return { ...base, ok: false, motivo: "boleto vencido — o valor não muda por aqui" };
   if (!confirmar) return { ...base, ok: true, valor: p.value, situacao: p.status, forma_atual: p.billingType ?? null };
+
+  if (mudanca.reemitir) {
+    if (p.status !== "PENDING") return { ...base, ok: false, motivo: "só cobrança ainda não vencida é reemitida" };
+    const corpo: Record<string, unknown> = {
+      customer: p.customer, billingType: mudanca.reemitir, dueDate: p.dueDate, value: p.value,
+      description: p.description ?? undefined,
+      externalReference: (e.asaas_external_ref ?? p.externalReference ?? undefined),
+    };
+    if (p.interest?.value) corpo.interest = { value: p.interest.value };
+    if (p.fine?.value) corpo.fine = { value: p.fine.value };
+    const nova = (await asaasPost("/payments", corpo)) as Pay;
+    if (!nova?.id) return { ...base, ok: false, motivo: "o Asaas não criou a cobrança nova" };
+    const { error } = await db.from("financial_entries")
+      .update({ asaas_payment_id: nova.id, asaas_link_origin: "criacao", updated_at: new Date().toISOString() }).eq("id", e.id);
+    if (error) return { ...base, ok: false, motivo: `cobrança nova ${nova.id} criada, mas o lançamento não foi ligado: ${error.message} (a antiga NÃO foi removida)` };
+    try {
+      await asaasDelete(`/payments/${p.id}`);
+      await db.from("asaas_removals").insert({
+        entry_id: e.id, client_id: e.client_id, asaas_payment_id: p.id, value: p.value, due_date: p.dueDate,
+        description: p.description ?? null, motivo: `troca de forma de pagamento (${p.billingType} → ${mudanca.reemitir})`,
+        removed_by: quem === "service" ? null : quem,
+      });
+    } catch (err) {
+      return { ...base, ok: false, nova: nova.id, motivo: `nova criada e ligada, mas a antiga ${p.id} não saiu: ${(err as Error).message}` };
+    }
+    return { ...base, ok: true, alterado: true, nova: nova.id, forma: nova.billingType, link: (nova as Pay & { invoiceUrl?: string }).invoiceUrl ?? null };
+  }
 
   if (mudanca.recebidoEm) {
     const r = (await asaasPost(`/payments/${p.id}/receiveInCash`, {
@@ -349,7 +388,18 @@ serve(async (req) => {
     const body = await req.json();
     const action = (body?.action ?? "create") as
       "create" | "preview_removal" | "cancel" | "status" | "preview_contract_removal" | "cancel_contract_payments" | "update_due_date" | "update_value"
-      | "update_billing_type" | "receive_in_cash";
+      | "update_billing_type" | "receive_in_cash" | "reissue_billing_type";
+
+    if (action === "reissue_billing_type") {
+      const itens = (Array.isArray(body?.itens) ? body.itens : []) as { entry_id?: string; billing_type?: string }[];
+      if (itens.length === 0) return json({ success: false, error: "itens vazio" }, 400);
+      const resultados = [];
+      for (const it of itens) {
+        try { resultados.push(await reemitirForma(String(it.entry_id ?? ""), String(it.billing_type ?? ""), body?.confirmar === true, quem)); }
+        catch (e) { resultados.push({ entry_id: it.entry_id, ok: false, motivo: (e as Error).message }); }
+      }
+      return json({ success: resultados.every((r) => r.ok), resultados });
+    }
 
     // ── Forma de pagamento / baixa de cobrança paga por fora ─────────────
     if (action === "update_billing_type" || action === "receive_in_cash") {
