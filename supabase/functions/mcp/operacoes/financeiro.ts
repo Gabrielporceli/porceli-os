@@ -290,6 +290,38 @@ export const FINANCEIRO: Record<string, Ferramenta> = {
       return a.confirmar === true ? r : { ...r, precisa_confirmar: true, explicacao: "Nada mudou ainda. Repita com confirmar: true para alterar os que estão ok." };
     },
   },
+  alterar_forma_pagamento: {
+    description: "Muda a FORMA de pagamento de lançamentos em aberto que têm boleto/fatura no Asaas. UNDEFINED = o cliente "
+      + "escolhe na fatura (Pix, boleto ou cartão); BOLETO, PIX ou CREDIT_CARD fixam uma só. Mesmas conferências de "
+      + "alterar_vencimento. 1ª chamada só confere; repita com confirmar: true para alterar.",
+    inputSchema: parametros({
+      itens: { type: "array", items: parametros({ lancamento_id: { type: "string" }, forma: { type: "string", enum: ["UNDEFINED", "BOLETO", "PIX", "CREDIT_CARD"] } }, ["lancamento_id", "forma"]) },
+      confirmar: { type: "boolean" },
+    }, ["itens"]),
+    executar: async (a) => {
+      const itens = (a.itens as { lancamento_id: string; forma: string }[] ?? [])
+        .map((i) => ({ entry_id: i.lancamento_id, billing_type: i.forma }));
+      if (!itens.length) throw new Error("Informe ao menos um item.");
+      const r = await invocar("asaas-renegotiation", { action: "update_billing_type", itens, confirmar: a.confirmar === true });
+      return a.confirmar === true ? r : { ...r, precisa_confirmar: true, explicacao: "Nada mudou ainda. Repita com confirmar: true para alterar os que estão ok." };
+    },
+  },
+  baixa_pago_por_fora: {
+    description: "Cliente pagou POR FORA do Asaas (Pix direto, dinheiro): confirma o recebimento da cobrança no Asaas "
+      + "('recebida em dinheiro', sem avisar o cliente), sem remover, e marca o lançamento como pago na data informada. "
+      + "1ª chamada só confere; repita com confirmar: true.",
+    inputSchema: parametros({
+      itens: { type: "array", items: parametros({ lancamento_id: { type: "string" }, pago_em: { type: "string", description: "YYYY-MM-DD; padrão hoje." } }, ["lancamento_id"]) },
+      confirmar: { type: "boolean" },
+    }, ["itens"]),
+    executar: async (a) => {
+      const itens = (a.itens as { lancamento_id: string; pago_em?: string }[] ?? [])
+        .map((i) => ({ entry_id: i.lancamento_id, ...(i.pago_em ? { payment_date: i.pago_em } : {}) }));
+      if (!itens.length) throw new Error("Informe ao menos um item.");
+      const r = await invocar("asaas-renegotiation", { action: "receive_in_cash", itens, confirmar: a.confirmar === true });
+      return a.confirmar === true ? r : { ...r, precisa_confirmar: true, explicacao: "Nada mudou ainda. Repita com confirmar: true para dar baixa." };
+    },
+  },
   criar_despesa: {
     description: "Lança uma despesa (Financeiro → Nova despesa). Recorrente gera a próxima quando paga.",
     inputSchema: parametros({
