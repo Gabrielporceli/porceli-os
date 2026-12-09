@@ -107,7 +107,7 @@ function toAsaasLocalPhone(phone: string): string {
 type Pay = {
   id: string; status: string; dueDate: string; originalDueDate?: string; value: number; originalValue?: number | null;
   description?: string; deleted?: boolean; installment?: string | null; customer?: string;
-  externalReference?: string | null;
+  externalReference?: string | null; billingType?: string;
 };
 const resumo = (p: Pay) => ({
   id: p.id, status: p.status, dueDate: p.dueDate, value: p.value, description: p.description ?? null,
@@ -243,8 +243,32 @@ async function alterarValor(entryId: string, valor: number, confirmar: boolean, 
   return alterarBoleto(entryId, { value: Math.round(Number(valor) * 100) / 100 }, confirmar, quem);
 }
 
-/** Muda vencimento e/ou valor de um boleto em aberto, no Asaas e no lançamento. */
-async function alterarBoleto(entryId: string, mudanca: { dueDate?: string; value?: number }, confirmar: boolean, quem: string) {
+const FORMAS = ["UNDEFINED", "BOLETO", "PIX", "CREDIT_CARD"];
+
+/** Forma de pagamento: UNDEFINED = o cliente escolhe na fatura (Pix, boleto ou cartão). */
+async function alterarForma(entryId: string, forma: string, confirmar: boolean, quem: string) {
+  if (!FORMAS.includes(forma)) return { entry_id: entryId, ok: false, motivo: `forma inválida (use ${FORMAS.join(", ")})` };
+  return alterarBoleto(entryId, { billingType: forma }, confirmar, quem);
+}
+
+/**
+ * Baixa de cobrança paga POR FORA do Asaas (Pix direto, dinheiro): confirma o recebimento no Asaas
+ * ("recebida em dinheiro", sem avisar o cliente) em vez de remover, e marca o lançamento como pago.
+ * O boleto fica no histórico do Asaas e a conciliação reconhece RECEIVED_IN_CASH.
+ */
+async function receberPorFora(entryId: string, data: string, confirmar: boolean, quem: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(data) || isNaN(Date.parse(data))) return { entry_id: entryId, ok: false, motivo: "data do pagamento inválida (AAAA-MM-DD)" };
+  if (data > hojeBRT()) return { entry_id: entryId, ok: false, motivo: "a data do pagamento está no futuro" };
+  return alterarBoleto(entryId, { recebidoEm: data }, confirmar, quem);
+}
+
+/** Muda vencimento, valor e/ou forma de um boleto em aberto, ou dá baixa dele, no Asaas e no lançamento. */
+async function alterarBoleto(
+  entryId: string,
+  mudanca: { dueDate?: string; value?: number; billingType?: string; recebidoEm?: string },
+  confirmar: boolean,
+  quem: string,
+) {
   const novo = mudanca.dueDate;
 
   let q = db.from("financial_entries")
@@ -258,6 +282,8 @@ async function alterarBoleto(entryId: string, mudanca: { dueDate?: string; value
     entry_id: e.id, payment_id: e.asaas_payment_id, vencimento_atual: e.due_date,
     ...(novo ? { vencimento_novo: novo } : {}),
     ...(mudanca.value !== undefined ? { valor_atual: Number(e.amount), valor_novo: mudanca.value } : {}),
+    ...(mudanca.billingType ? { forma_nova: mudanca.billingType } : {}),
+    ...(mudanca.recebidoEm ? { pago_em: mudanca.recebidoEm } : {}),
   };
   if (e.status === "paid") return { ...base, ok: false, motivo: "lançamento já está pago" };
   if (!e.asaas_payment_id) return { ...base, ok: false, motivo: "lançamento sem boleto no Asaas" };
@@ -280,22 +306,37 @@ async function alterarBoleto(entryId: string, mudanca: { dueDate?: string; value
   if (!["PENDING", "OVERDUE"].includes(p.status)) return { ...base, ok: false, motivo: `situação ${p.status} — só boleto em aberto pode mudar` };
   // Valor só em boleto que ainda não venceu: vencido já tem juros/multa correndo no Asaas.
   if (mudanca.value !== undefined && p.status !== "PENDING") return { ...base, ok: false, motivo: "boleto vencido — o valor não muda por aqui" };
-  if (!confirmar) return { ...base, ok: true, valor: p.value, situacao: p.status };
+  if (!confirmar) return { ...base, ok: true, valor: p.value, situacao: p.status, forma_atual: p.billingType ?? null };
+
+  if (mudanca.recebidoEm) {
+    const r = (await asaasPost(`/payments/${p.id}/receiveInCash`, {
+      paymentDate: mudanca.recebidoEm, value: p.value, notifyCustomer: false,
+    })) as Pay;
+    if (r.status !== "RECEIVED_IN_CASH") return { ...base, ok: false, motivo: `o Asaas não confirmou o recebimento (ficou ${r.status})` };
+    const { error } = await db.from("financial_entries")
+      .update({ status: "paid", paid_date: mudanca.recebidoEm, updated_at: new Date().toISOString() }).eq("id", e.id);
+    if (error) return { ...base, ok: false, motivo: `baixa feita no Asaas, mas o lançamento não: ${error.message}` };
+    return { ...base, ok: true, alterado: true, situacao: r.status };
+  }
 
   const corpo: Record<string, unknown> = {};
   if (novo) corpo.dueDate = novo;
   if (mudanca.value !== undefined) corpo.value = mudanca.value;
+  if (mudanca.billingType) corpo.billingType = mudanca.billingType;
   const atualizado = (await asaasPost(`/payments/${p.id}`, corpo)) as Pay;
   if (novo && atualizado.dueDate !== novo) return { ...base, ok: false, motivo: `o Asaas não aceitou a data (ficou ${atualizado.dueDate})` };
   if (mudanca.value !== undefined && Math.abs(Number(atualizado.value) - mudanca.value) > 0.01) {
     return { ...base, ok: false, motivo: `o Asaas não aceitou o valor (ficou R$ ${Number(atualizado.value).toFixed(2)})` };
+  }
+  if (mudanca.billingType && atualizado.billingType !== mudanca.billingType) {
+    return { ...base, ok: false, motivo: `o Asaas não aceitou a forma (ficou ${atualizado.billingType})` };
   }
   const upd: Record<string, unknown> = { status: "pending" };
   if (novo) upd.due_date = novo;
   if (mudanca.value !== undefined) upd.amount = mudanca.value;
   const { error } = await db.from("financial_entries").update(upd).eq("id", e.id);
   if (error) return { ...base, ok: false, motivo: `boleto mudou no Asaas, mas o lançamento não: ${error.message}` };
-  return { ...base, ok: true, alterado: true, valor: atualizado.value, vencimento: atualizado.dueDate };
+  return { ...base, ok: true, alterado: true, valor: atualizado.value, vencimento: atualizado.dueDate, forma: atualizado.billingType ?? null };
 }
 
 serve(async (req) => {
@@ -307,7 +348,23 @@ serve(async (req) => {
 
     const body = await req.json();
     const action = (body?.action ?? "create") as
-      "create" | "preview_removal" | "cancel" | "status" | "preview_contract_removal" | "cancel_contract_payments" | "update_due_date" | "update_value";
+      "create" | "preview_removal" | "cancel" | "status" | "preview_contract_removal" | "cancel_contract_payments" | "update_due_date" | "update_value"
+      | "update_billing_type" | "receive_in_cash";
+
+    // ── Forma de pagamento / baixa de cobrança paga por fora ─────────────
+    if (action === "update_billing_type" || action === "receive_in_cash") {
+      const itens = (Array.isArray(body?.itens) ? body.itens : []) as { entry_id?: string; billing_type?: string; payment_date?: string }[];
+      if (itens.length === 0) return json({ success: false, error: "itens vazio" }, 400);
+      const resultados = [];
+      for (const it of itens) {
+        try {
+          resultados.push(action === "update_billing_type"
+            ? await alterarForma(String(it.entry_id ?? ""), String(it.billing_type ?? ""), body?.confirmar === true, quem)
+            : await receberPorFora(String(it.entry_id ?? ""), String(it.payment_date ?? hojeBRT()), body?.confirmar === true, quem));
+        } catch (e) { resultados.push({ entry_id: it.entry_id, ok: false, motivo: (e as Error).message }); }
+      }
+      return json({ success: resultados.every((r) => r.ok), resultados });
+    }
 
     // ── Mudar vencimento de boletos em aberto ─────────────────────────────
     if (action === "update_due_date") {
