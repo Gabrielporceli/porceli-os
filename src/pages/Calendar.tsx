@@ -11,7 +11,7 @@ import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { Loader2, GripVertical, Save } from 'lucide-react';
 import { Add, ArrowDown2, ArrowLeft2, ArrowRight2, Book1, Calendar as CalendarIcon, Clock, Edit, ExportSquare, Lock, More2, Refresh, Repeat, Tag, TickCircle, Trash, Unlock, Warning2 } from 'iconsax-react';
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { DragDropContext, Droppable, Draggable, type DropResult } from "@hello-pangea/dnd";
 import { createPortal } from "react-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -1499,16 +1499,28 @@ export default function Calendar() {
                       className="flex w-full items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 transition-colors hover:text-white/70"
                     >
                       Concluídas · {concluidos.length}
-                      <ArrowDown2 size={12} className={cn("transition-transform", !mostrarConcluidas && "-rotate-90")} />
+                      <ArrowDown2 size={12} className={cn("transition-transform duration-300", !mostrarConcluidas && "-rotate-90")} />
                     </button>
+                    <AnimatePresence initial={false}>
                     {mostrarConcluidas && (
-                      <div className="mt-2.5 space-y-1.5">
-                        {concluidos.map((item) => {
+                      <motion.div
+                        key="concluidas"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                      <div className="space-y-1.5 pt-2.5">
+                        {concluidos.map((item, n) => {
                           const cliente = (item as any).clients?.length > 0 ? (item as any).clients.join(', ') : (item as any).client;
                           return (
-                            <button
+                            <motion.button
                               type="button"
                               key={item.id}
+                              initial={{ opacity: 0, y: -6 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.25, ease: "easeOut", delay: 0.05 + n * 0.045 }}
                               onClick={() => { setEditingItem(item); setIsEditActivityModalOpen(true); }}
                               className="flex w-full items-center gap-3 rounded-xl border border-white/[0.04] bg-white/[0.02] px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.05]"
                             >
@@ -1518,11 +1530,13 @@ export default function Calendar() {
                                 <span className="shrink-0 text-[11px] font-semibold text-white/35">{formatTime(item.time)}</span>
                               )}
                               {cliente && <span className="max-w-[130px] shrink-0 truncate text-[11px] font-semibold text-white/35">{cliente}</span>}
-                            </button>
+                            </motion.button>
                           );
                         })}
                       </div>
+                      </motion.div>
                     )}
+                    </AnimatePresence>
                   </div>
                 )}
                 </>
@@ -1539,15 +1553,26 @@ export default function Calendar() {
                 </p>
                 <label
                   className={cn(
-                    "flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pl-2.5 pr-1 text-[10px] font-bold uppercase tracking-wider transition-colors",
+                    "flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pl-2.5 pr-1 text-[10px] font-bold uppercase tracking-wider transition-[color,background-color,border-color] duration-300",
                     selectedDay && isDayLocked(selectedDay)
                       ? "border-red-500/30 bg-red-500/10 text-red-400"
                       : "border-white/[0.08] text-white/50 hover:text-white/80"
                   )}
                   title="Trancar o dia bloqueia novas atividades"
                 >
-                  {selectedDay && isDayLocked(selectedDay) ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-                  {selectedDay && isDayLocked(selectedDay) ? "Trancado" : "Trancar dia"}
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={selectedDay && isDayLocked(selectedDay) ? "trancado" : "aberto"}
+                      initial={{ opacity: 0, y: 4, filter: "blur(2px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, y: -4, filter: "blur(2px)" }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      className="flex items-center gap-1.5"
+                    >
+                      {selectedDay && isDayLocked(selectedDay) ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                      {selectedDay && isDayLocked(selectedDay) ? "Trancado" : "Trancar dia"}
+                    </motion.span>
+                  </AnimatePresence>
                   <Switch
                     checked={selectedDay ? isDayLocked(selectedDay) : false}
                     onCheckedChange={() => selectedDay && toggleLockDay(selectedDay)}
@@ -1556,7 +1581,7 @@ export default function Calendar() {
                 </label>
               </div>
 
-              <div className={`flex flex-col gap-4 ${selectedDay && isDayLocked(selectedDay) ? 'opacity-40 pointer-events-none grayscale' : ''}`}>
+              <div className={`flex flex-col gap-4 transition-[opacity,filter] duration-500 ${selectedDay && isDayLocked(selectedDay) ? 'opacity-40 pointer-events-none grayscale' : ''}`}>
                 <div className="space-y-1.5">
                   <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Título</label>
                   <input

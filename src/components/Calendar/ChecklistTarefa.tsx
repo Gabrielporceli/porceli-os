@@ -109,37 +109,62 @@ export function ProximoItemChecklist({ taskId }: { taskId: string }) {
 
   return (
     <div onClick={parar} className="mt-3 border-t border-white/[0.06] pt-3">
+      <AnimatePresence initial={false} mode="wait">
       {aberto ? (
-        <div className="space-y-1">
+        <motion.div
+          key="aberto"
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={TRANSICAO}
+          className="space-y-1 overflow-hidden"
+        >
           <div className="flex items-center justify-between pl-1">
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">Etapas</span>
             {seta}
           </div>
-          <motion.div initial={{ opacity: 0, y: -4 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.18 }} className="space-y-0.5">
-            {itens.map((i) => (
-              <button
+          <div className="space-y-0.5">
+            {itens.map((i, n) => (
+              <motion.button
                 type="button"
                 key={i.id}
+                initial={{ opacity: 0, y: -6 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.25, ease: "easeOut", delay: 0.06 + n * 0.05 }}
                 disabled={salvando === i.id}
                 onClick={() => alternarNaLista(i)}
                 className="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left text-sm transition-colors hover:bg-white/[0.05]"
               >
                 <Bolinha feito={i.feito} />
                 <span className={cn("transition-colors", i.feito ? "text-white/35 line-through" : "text-white/85")}>{i.texto}</span>
-              </button>
+              </motion.button>
             ))}
-          </motion.div>
-        </div>
+          </div>
+        </motion.div>
       ) : !mostrado ? (
-        <div className="flex items-center justify-between gap-2">
+        <motion.div
+          key="concluido"
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={TRANSICAO}
+          className="flex items-center justify-between gap-2 overflow-hidden"
+        >
           <span className="flex items-center gap-2 pl-1 text-xs font-semibold text-green-400/90">
             <TickCircle size={16} variant="Bold" />
             Checklist concluído
           </span>
           {seta}
-        </div>
+        </motion.div>
       ) : (
-        <div className="flex items-center gap-2 rounded-xl bg-white/[0.04] pr-1.5 transition-colors hover:bg-white/[0.07]">
+        <motion.div
+          key="proximo"
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={TRANSICAO}
+          className="flex items-center gap-2 overflow-hidden rounded-xl bg-white/[0.04] pr-1.5 transition-colors hover:bg-white/[0.07]"
+        >
           <AnimatePresence mode="wait" initial={false}>
             <motion.button
               key={mostrado.id}
@@ -168,12 +193,16 @@ export function ProximoItemChecklist({ taskId }: { taskId: string }) {
             </motion.button>
           </AnimatePresence>
           {seta}
-        </div>
+        </motion.div>
       )}
+      </AnimatePresence>
       {erro && <p className="mt-1 pl-1 text-[11px] text-red-300">Não consegui salvar. Tente de novo.</p>}
     </div>
   );
 }
+
+/** Abrir e fechar partes do card: altura e opacidade juntas, sem corte seco. */
+const TRANSICAO = { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const };
 
 /** Círculo da etapa: vazio, ou verde com ✓ (animado) quando feita. */
 function Bolinha({ feito, hover = false }: { feito: boolean; hover?: boolean }) {
