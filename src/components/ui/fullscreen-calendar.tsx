@@ -252,11 +252,10 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                     <div
                       onClick={() => escolherDia(day)}
                       className={cn(
-                        "relative h-full rounded-[18px] max-lg:rounded-[10px] border flex flex-col cursor-pointer transition-[background-color,filter,border-color] duration-300 overflow-hidden hover:brightness-125 group",
+                        "relative h-full rounded-[18px] max-lg:rounded-[10px] flex flex-col cursor-pointer transition-[background-color,filter] duration-300 overflow-hidden hover:brightness-125 group",
                         compacto && "items-center justify-center gap-1",
-                        selected ? "border-white/60 ring-1 ring-white/25"
-                          : today ? "border-white/35"
-                          : "border-transparent" // dia comum: só a cor, sem contorno
+                        // Sem contorno em nenhum dia: hoje e o dia escolhido são
+                        // marcados no número (pílula), não na borda da célula.
                       )}
                       style={{ background: bg }}
                     >
@@ -264,7 +263,10 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                       {compacto ? (
                         <>
                           <span className={cn("text-base font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/65")}>
-                            {format(day, "d")}
+                            <span className={cn(
+                            "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
+                            today ? "bg-white text-[#2F2D2E]" : selected ? "bg-white/20 text-white" : "",
+                          )}>{format(day, "d")}</span>
                           </span>
                           {isDayLocked?.(day) && (
                             <LockIcon size={8} className="absolute right-1 top-1 text-red-300" />
@@ -272,12 +274,16 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                         </>
                       ) : (
                       <>
-                      <header className="flex items-center justify-between px-2.5 pt-2 shrink-0">
+                      {/* Pílula do número (raio 12) a 6px do canto da célula (raio 18): concêntrica. */}
+                      <header className="flex items-center justify-between px-1.5 pt-1.5 pr-2.5 shrink-0">
                         <span className={cn(
                           "text-sm font-black tabular-nums",
                           selected ? "text-white" : today ? "text-white" : count > 0 ? "text-white" : "text-white/65"
                         )}>
-                          {format(day, "d")}
+                          <span className={cn(
+                            "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
+                            today ? "bg-white text-[#2F2D2E]" : selected ? "bg-white/20 text-white" : "",
+                          )}>{format(day, "d")}</span>
                         </span>
 
                         {isDayLocked?.(day) && !selected && (
