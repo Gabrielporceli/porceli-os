@@ -237,59 +237,27 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                 // Na visão por semana nenhum dia é "de fora": a semana pode cruzar o mês.
                 const outside = !semana && !isSameMonth(day, firstDayCurrentMonth);
 
-                // O roxo enche o quadrado de baixo para cima conforme a quantidade
-                // de atividades: 10 ou mais = cheio. Fundo do dia sempre neutro.
-                const DIA_CHEIO = 10;
-                const enchimento = count === 0 ? 0 : Math.max(0.2, Math.min(count / DIA_CHEIO, 1));
-
+                // Cor chapada por nível (como um mapa de calor): mais atividades, roxo
+                // mais forte. Tons sólidos tirados do roxo da marca (#6829c0).
+                const bg =
+                  count === 0 ? "rgba(255,255,255,0.05)" :
+                  count === 1 ? "#33284a" :
+                  count <= 3  ? "#432c6e" :
+                  count <= 6  ? "#552b96" :
+                                "#6829c0";
                 return (
                   <div key={day.toISOString()} className={cn(compacto ? (semana ? "min-h-[88px]" : "min-h-[54px]") : "", outside && "opacity-30 pointer-events-none")}>
                     <div
                       onClick={() => escolherDia(day)}
                       className={cn(
-                        "relative h-full rounded-2xl border flex flex-col cursor-pointer transition-all overflow-hidden hover:brightness-125 group",
+                        "relative h-full rounded-2xl border flex flex-col cursor-pointer transition-[background-color,filter,border-color] duration-300 overflow-hidden hover:brightness-125 group",
                         compacto && "items-center justify-center gap-1",
                         selected ? "border-white/60 ring-1 ring-white/25"
                           : today ? "border-white/35"
                           : "border-white/[0.06]"
                       )}
-                      style={{ background: enchimento > 0 ? "rgba(14,10,24,0.85)" : "rgba(255,255,255,0.05)" }}
+                      style={{ background: bg }}
                     >
-                      {enchimento > 0 && (
-                        <>
-                          {/* Brilho que sobe da borda de baixo (altura = quantidade de atividades),
-                              com a borda inferior acesa e um quadriculado leve no centro. */}
-                          <div
-                            aria-hidden
-                            className="pointer-events-none absolute inset-0 rounded-[inherit] transition-[box-shadow,background] duration-500"
-                            style={{
-                              // Luz na própria borda (acompanha a curva dos cantos): fina e quase branca
-                              // embaixo, um halo roxo que sobe pelas laterais conforme a quantidade,
-                              // e uma névoa baixa no centro.
-                              background: `radial-gradient(90% ${Math.round(25 + enchimento * 45)}% at 50% 100%, rgba(104,41,192,${(0.22 + 0.22 * enchimento).toFixed(2)}) 0%, transparent 100%)`,
-                              boxShadow: [
-                                "inset 0 0 0 1px rgba(170,140,220,0.08)",
-                                `inset 0 0 ${Math.round(8 + 14 * enchimento)}px rgba(104,41,192,${(0.15 + 0.22 * enchimento).toFixed(2)})`,
-                                `inset 0 -${Math.round(10 + 60 * enchimento)}px ${Math.round(18 + 50 * enchimento)}px -${Math.round(12 + 40 * enchimento)}px rgba(104,41,192,0.8)`,
-                                "inset 0 -9px 12px -6px rgba(134,86,210,0.85)",
-                                "inset 0 -3px 3px -1px rgba(214,200,238,0.75)",
-                              ].join(", "),
-                            }}
-                          />
-                          <div
-                            aria-hidden
-                            className="pointer-events-none absolute inset-0"
-                            style={{
-                              backgroundImage: "linear-gradient(rgba(170,145,215,0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(170,145,215,0.45) 1px, transparent 1px)",
-                              backgroundSize: "16px 16px",
-                              backgroundPosition: "center bottom",
-                              opacity: 0.18 + 0.22 * enchimento,
-                              WebkitMaskImage: "radial-gradient(ellipse 55% 60% at 50% 72%, #000 0%, transparent 100%)",
-                              maskImage: "radial-gradient(ellipse 55% 60% at 50% 72%, #000 0%, transparent 100%)",
-                            }}
-                          />
-                        </>
-                      )}
                       <div className={cn("relative z-[1] flex h-full flex-col", compacto && "items-center justify-center gap-1")}>
                       {compacto ? (
                         <>
