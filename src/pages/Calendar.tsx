@@ -22,7 +22,8 @@ import { parseISO, format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
-import { ChecklistTarefa } from "@/components/Calendar/ChecklistTarefa";
+import { ChecklistTarefa, ProximoItemChecklist } from "@/components/Calendar/ChecklistTarefa";
+import { carregarChecklists, definirChecklist } from "@/components/Calendar/checklistStore";
 import { EditorChecklist } from "@/components/Calendar/EditorChecklist";
 import {
   DropdownMenu,
@@ -575,8 +576,10 @@ export default function Calendar() {
         const combinedDueDate = dateStr + (newEventTime ? `T${newEventTime}:00-03:00` : "");
 
         // Criação rápida - UI Otmista
+        const idProvisorio = `temp_${Date.now()}`;
+        const itensChecklist = newEventChecklist.map((l) => l.trim()).filter(Boolean);
         setNotionTasks(prev => [{
-          id: `temp_${Date.now()}`,
+          id: idProvisorio,
           title: newEventTitle,
           dueDate: combinedDueDate,
           time: newEventTime || undefined,
@@ -587,7 +590,7 @@ export default function Calendar() {
 
         toast({ title: "Sincronizando com Notion..." });
         
-        const { error: notionError } = await supabase.functions.invoke("notion-tasks", {
+        const { data: criada, error: notionError } = await supabase.functions.invoke("notion-tasks", {
           headers: { Authorization: `Bearer ${session.access_token}` },
           body: {
             action: "CREATE_TASK",
@@ -595,11 +598,18 @@ export default function Calendar() {
             dueDate: combinedDueDate,
             client: newEventClient,
             recurrence: recLabel,
-            checklist: newEventChecklist.map((l) => l.trim()).filter(Boolean),
+            checklist: itensChecklist,
           },
         });
 
         if (notionError) throw notionError;
+        // Troca o id provisório pelo da página do Notion: assim a tarefa já abre
+        // com checklist, sem esperar a lista recarregar.
+        if (criada?.id) {
+          setNotionTasks(prev => prev.map(t => t.id === idProvisorio ? { ...t, id: criada.id } : t));
+          if (itensChecklist.length) carregarChecklists([criada.id], true);
+          else definirChecklist(criada.id, []);
+        }
 
         toast({ title: "Tarefa criada no Notion!" });
         fetchNotionTasks();
@@ -1246,6 +1256,10 @@ export default function Calendar() {
             {selectedDay && (() => {
               const dayEvents = getEventsForDay(selectedDay);
               const dayTasks = getNotionTasksForDay(selectedDay);
+              const idsAbertos = dayTasks
+                .filter((t) => !/realizad|conclu|done/i.test(t.status ?? ""))
+                .map((t) => t.id);
+              if (idsAbertos.length) queueMicrotask(() => carregarChecklists(idsAbertos));
 
               const allItems = [
                 ...dayEvents.map(e => {
@@ -1448,6 +1462,7 @@ export default function Calendar() {
                         </span>
                       </div>
                     </div>
+                    {item.type === 'notion' && cardStatus !== 'done' && <ProximoItemChecklist taskId={item.id} />}
                   </DeconstructedCard>
                 </div>
                               );
