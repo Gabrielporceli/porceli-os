@@ -61,7 +61,7 @@ export function DatePicker({ date, setDate, className, placeholder = "Selecione 
                 </Button>
             </PopoverTrigger>
             <PopoverContent
-                className="surface-modal !bg-[#2F2D2E] w-auto p-0 z-[9999999] pointer-events-auto"
+                className="surface-menu w-auto p-0 z-[9999999] pointer-events-auto"
                 align="center"
                 side="bottom"
             >
