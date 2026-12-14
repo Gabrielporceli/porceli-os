@@ -22,6 +22,7 @@ import { parseISO, format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Switch } from "@/components/ui/switch";
+import { ChecklistTarefa } from "@/components/Calendar/ChecklistTarefa";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -247,6 +248,8 @@ export default function Calendar() {
   const [createMeetLink, setCreateMeetLink] = useState(false);
   const [creatingEvent, setCreatingEvent] = useState(false);
   const [newEventClient, setNewEventClient] = useState("");
+  // Checklist da tarefa nova: um item por linha (vira "to-do" dentro da tarefa do Notion).
+  const [newEventChecklist, setNewEventChecklist] = useState("");
   const [recurrenceType, setRecurrenceType] = useState<"" | "single" | "daily" | "weekly" | "biweekly" | "monthly">("");
   const [taskColor, setTaskColor] = useState("purple");
   const [createAsCRMTask, setCreateAsCRMTask] = useState(false);
@@ -590,7 +593,8 @@ export default function Calendar() {
             title: newEventTitle,
             dueDate: combinedDueDate,
             client: newEventClient,
-            recurrence: recLabel
+            recurrence: recLabel,
+            checklist: newEventChecklist.split("\n").map((l) => l.trim()).filter(Boolean),
           },
         });
 
@@ -603,6 +607,7 @@ export default function Calendar() {
       setNewEventTitle("");
       setNewEventTime("");
       setNewEventClient("");
+      setNewEventChecklist("");
       setCreateMeetLink(false);
       setCreateAsCRMTask(false);
       setRecurrenceType("");
@@ -1582,6 +1587,19 @@ export default function Calendar() {
               />
             </div>
 
+            {!createMeetLink && (
+              <div className="space-y-1">
+                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Checklist (opcional)</label>
+                <textarea
+                  rows={3}
+                  placeholder={"Um item por linha"}
+                  value={newEventChecklist}
+                  onChange={(e) => setNewEventChecklist(e.target.value)}
+                  className="w-full resize-none bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/20 rounded-xl px-4 py-2.5 text-sm transition-all outline-none"
+                />
+              </div>
+            )}
+
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Data</label>
@@ -1733,6 +1751,8 @@ export default function Calendar() {
                 </div>
               </div>
             )}
+
+            {editingItem?.type === 'notion' && <ChecklistTarefa taskId={editingItem.id} />}
 
             {(editingItem?.type === 'notion' || editingItem?.type === 'crm') && (
                <div className="space-y-2 pt-1">
