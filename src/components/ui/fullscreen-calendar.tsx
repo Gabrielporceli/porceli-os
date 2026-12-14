@@ -254,8 +254,8 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                       className={cn(
                         "relative h-full rounded-[18px] max-lg:rounded-[10px] flex flex-col cursor-pointer transition-[background-color,filter] duration-300 overflow-hidden hover:brightness-125 group",
                         compacto && "items-center justify-center gap-1",
-                        // Sem contorno em nenhum dia: hoje e o dia escolhido são
-                        // marcados no número (pílula), não na borda da célula.
+                        // Sem contorno nem cor extra em nenhum dia: o dia escolhido
+                        // já se destaca pelos botões de trancar e de adicionar.
                       )}
                       style={{ background: bg }}
                     >
@@ -265,7 +265,6 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                           <span className={cn("text-base font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/65")}>
                             <span className={cn(
                             "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
-                            today || selected ? "bg-black/25 text-white" : "",
                           )}>{format(day, "d")}</span>
                           </span>
                           {isDayLocked?.(day) && (
@@ -274,15 +273,13 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                         </>
                       ) : (
                       <>
-                      {/* Pílula do número (raio 12) a 6px do canto da célula (raio 18): concêntrica. */}
-                      <header className="flex items-center justify-between px-1.5 pt-1.5 pr-2.5 shrink-0">
+                                            <header className="flex items-center justify-between px-1.5 pt-1.5 pr-2.5 shrink-0">
                         <span className={cn(
                           "text-sm font-black tabular-nums",
                           selected ? "text-white" : today ? "text-white" : count > 0 ? "text-white" : "text-white/65"
                         )}>
                           <span className={cn(
                             "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
-                            today || selected ? "bg-black/25 text-white" : "",
                           )}>{format(day, "d")}</span>
                         </span>
 
