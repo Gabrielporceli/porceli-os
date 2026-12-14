@@ -138,7 +138,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
   return (
     <div className="flex flex-1 flex-col">
       {/* Calendar Header */}
-      <div className="flex flex-col space-y-4 p-4 md:flex-row md:items-center md:justify-between md:space-y-0 lg:flex-none border-b border-white/5">
+      <div className="flex flex-col space-y-4 p-4 md:flex-row md:items-center md:justify-between md:space-y-0 lg:flex-none">
         {/* Celular: a cápsula de navegação fica à esquerda e o mês à direita,
             na mesma linha (o mês nem aparecia: era `hidden sm:block`). */}
         <div className="flex items-center justify-between gap-3 md:justify-start md:gap-4">
