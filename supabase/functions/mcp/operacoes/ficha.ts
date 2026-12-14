@@ -3,7 +3,10 @@
 // público, restrições, tom). Quem preenche é a agência ou o dono do negócio;
 // agente nunca grava as respostas: propõe a mudança e o Gabriel aprova. A única
 // escrita é o carimbo de que a tarefa de metas foi criada (script da VPS).
-import { CAMPOS_FICHA, completude, campoVisivel, rotuloDoModelo } from "../../../../src/features/clients/fichaCampos.ts";
+import {
+  CAMPOS_FICHA, camposDoNicho, completude, campoVisivel, custoMaximoPorAssinante, permanenciaMeses, rotuloDoModelo,
+  type NichoFicha,
+} from "../../../../src/features/clients/fichaCampos.ts";
 import { db, Ferramenta, parametros } from "../contexto.ts";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -30,15 +33,27 @@ export const FICHA: Record<string, Ferramenta> = {
     description: "Ficha de negócio de um cliente (só leitura): nicho, onde vende, ticket mediano, custos de cada venda (produto, embalagem, imposto, taxas, entrega, comissão), "
       + "margem bruta (antes do marketing; calculada pelos custos quando eles existem), custo fixo e faturamento do mês, margem depois do custo fixo, lucro atual, "
       + "conversão lead → venda, CPL máximo calculado, recompra e LTV calculado (ticket × compras por cliente), meta, oferta, diferenciais, público, atendimento, restrições (inclusive regras de conselho) "
-      + "e tom de voz. Use antes de planejar, analisar ou escrever para o cliente. Campo vazio = não informado: pergunte, não suponha.",
+      + "e tom de voz; mercado (cidades atendidas, concorrentes, sazonalidade) e posicionamento (história, quem aparece, perfis de referência, objeções, provas); "
+      + "para assinatura/mensalidade: clientes ativos, cancelamento, custo de ativação, meta de payback e o custo máximo de anúncio por cliente novo; "
+      + "e o NICHO do cliente (escolhido no cadastro) com as respostas próprias daquele mercado e o kit do nicho: o que a análise de mercado busca nele "
+      + "(nicho.analise) e o guia de posicionamento e conteúdo pronto (nicho.conteudo_url). "
+      + "Use antes de planejar, analisar ou escrever para o cliente. Campo vazio = não informado: pergunte, não suponha.",
     inputSchema: parametros({ cliente: { type: "string", description: "Nome da empresa ou id do cliente." } }, ["cliente"]),
     executar: async ({ cliente }) => {
       const c = await acharCliente(String(cliente ?? ""));
       const { data: f, error } = await db.from("client_fichas").select("*").eq("client_id", c.id).maybeSingle();
       if (error) throw new Error(error.message);
+      const { data: cli } = await db.from("clients").select("nicho").eq("id", c.id).maybeSingle();
+      const { data: n } = cli?.nicho
+        ? await db.from("nichos").select("slug, nome, perguntas, analise, conteudo_url").eq("slug", cli.nicho).maybeSingle()
+        : { data: null };
+      const nicho = (n as NichoFicha | null) ?? null;
+      const resumoNicho = nicho
+        ? { slug: nicho.slug, nome: nicho.nome, analise: nicho.analise ?? null, conteudo_url: nicho.conteudo_url ?? null }
+        : null;
       if (!f) {
         return {
-          cliente: c.company, ficha: null,
+          cliente: c.company, ficha: null, nicho: resumoNicho,
           aviso: "Sem ficha. Peça ao Gabriel para preencher no cadastro do cliente (ou usar \"Copiar perguntas\" e mandar ao dono do negócio).",
         };
       }
@@ -52,17 +67,28 @@ export const FICHA: Record<string, Ferramenta> = {
         if (v === null || v === undefined || String(v).trim() === "") faltando.push(campo.rotulo);
         else respostas[campo.rotulo] = v;
       }
-      const { respondidos, total } = completude(f as Record<string, unknown>);
+      const doNicho = ((f as Record<string, unknown>).respostas_nicho ?? {}) as Record<string, unknown>;
+      const respostasNicho: Record<string, unknown> = {};
+      for (const campo of camposDoNicho(nicho)) {
+        const v = doNicho[campo.chave.slice("nicho.".length)];
+        if (v === null || v === undefined || String(v).trim() === "") faltando.push(`${nicho!.nome}: ${campo.rotulo}`);
+        else respostasNicho[campo.rotulo] = v;
+      }
+      const { respondidos, total } = completude(f as Record<string, unknown>, nicho);
       const { data: contrato } = await db.from("clients").select("monthly_value").eq("id", c.id).maybeSingle();
       return {
         cliente: c.company,
         cliente_id: c.id,
         valor_mensal_contrato: contrato?.monthly_value != null ? Number(contrato.monthly_value) : null,
         ficha: respostas,
+        nicho: resumoNicho ? { ...resumoNicho, respostas: respostasNicho } : null,
         cpl_maximo: f.cpl_maximo ?? null,
         ltv: f.ltv ?? null,
         // Margem bruta − custo fixo ÷ faturamento: o que sobra de cada venda para o marketing com o mês pago.
         margem_apos_custo_fixo: f.margem_apos_fixo ?? null,
+        // Assinatura: mensalidade × margem × meta de payback − ativação; e 100 ÷ cancelamento mensal.
+        custo_maximo_por_cliente_novo: custoMaximoPorAssinante(f as Record<string, unknown>),
+        permanencia_media_meses: permanenciaMeses(f as Record<string, unknown>),
         respondidos: `${respondidos} de ${total}`,
         nao_informado: faltando,
         preenchida_por: f.preenchido_por ?? null,

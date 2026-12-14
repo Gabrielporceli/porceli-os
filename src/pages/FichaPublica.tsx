@@ -5,7 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
-import { blocosDoModelo, simNaoDaResposta, type CampoFicha } from "@/features/clients/fichaCampos";
+import { blocosDoModelo, simNaoDaResposta, type CampoFicha, type NichoFicha } from "@/features/clients/fichaCampos";
 
 /** Mesmo projeto do cliente Supabase do app (src/integrations/supabase/client.ts). */
 const URL_FUNCAO = "https://dygadnfeoiimmbeqbsvt.supabase.co/functions/v1/ficha-publica";
@@ -29,6 +29,7 @@ export default function FichaPublica() {
   const [estado, setEstado] = useState<"carregando" | "invalido" | "pronto" | "enviando" | "enviado">("carregando");
   const [empresa, setEmpresa] = useState("");
   const [valores, setValores] = useState<Record<string, string>>({});
+  const [nicho, setNicho] = useState<NichoFicha | null>(null);
   const [erro, setErro] = useState("");
 
   useEffect(() => {
@@ -41,6 +42,7 @@ export default function FichaPublica() {
         return;
       }
       setEmpresa(corpo.empresa ?? "");
+      setNicho(corpo.nicho ?? null);
       const v: Record<string, string> = {};
       for (const [k, val] of Object.entries(corpo.respostas ?? {})) v[k] = paraTexto(val);
       setValores(v);
@@ -125,7 +127,7 @@ export default function FichaPublica() {
 
         {(estado === "pronto" || estado === "enviando") && (
           <form onSubmit={enviar} className="space-y-10">
-            {blocosDoModelo(valores.modelo_negocio).map((b) => (
+            {blocosDoModelo(valores.modelo_negocio, nicho).map((b) => (
               <section key={b.titulo} className="space-y-5">
                 <h2 className="border-b border-white/[0.08] pb-2 text-lg font-semibold">{b.titulo}</h2>
                 {b.campos.map((c) => (
