@@ -22,7 +22,7 @@ export type ModeloNegocio = "local" | "servico" | "ecommerce" | "infoproduto" | 
 export const MODELOS: { valor: ModeloNegocio; rotulo: string; exemplo: string }[] = [
   { valor: "local", rotulo: "Negócio local", exemplo: "atende ou entrega na região: hamburgueria, pizzaria, loja física" },
   { valor: "servico", rotulo: "Serviço com agendamento", exemplo: "clínica, estética, consultório, academia, consultoria" },
-  { valor: "ecommerce", rotulo: "Loja online / dropshipping", exemplo: "vende produtos pela internet e envia" },
+  { valor: "ecommerce", rotulo: "Venda online com entrega", exemplo: "loja virtual, farmácia online, dropshipping: vende pela internet e envia" },
   { valor: "infoproduto", rotulo: "Infoproduto", exemplo: "curso, mentoria, e-book, comunidade" },
   { valor: "alto_valor", rotulo: "Venda de alto valor", exemplo: "imóveis, carros, móveis planejados, energia solar" },
   { valor: "b2b", rotulo: "Venda para empresas (B2B)", exemplo: "serviço ou produto vendido para outras empresas" },
