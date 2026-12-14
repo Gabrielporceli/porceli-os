@@ -265,7 +265,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                           <span className={cn("text-base font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/65")}>
                             <span className={cn(
                             "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
-                            today ? "bg-white text-[#2F2D2E]" : selected ? "bg-white/20 text-white" : "",
+                            today || selected ? "bg-black/25 text-white" : "",
                           )}>{format(day, "d")}</span>
                           </span>
                           {isDayLocked?.(day) && (
@@ -282,7 +282,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                         )}>
                           <span className={cn(
                             "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
-                            today ? "bg-white text-[#2F2D2E]" : selected ? "bg-white/20 text-white" : "",
+                            today || selected ? "bg-black/25 text-white" : "",
                           )}>{format(day, "d")}</span>
                         </span>
 
