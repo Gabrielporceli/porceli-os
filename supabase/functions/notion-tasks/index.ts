@@ -293,6 +293,19 @@ serve(async (req) => {
         }
       }
 
+      // Vários checklists numa chamada (card do dia mostra o próximo item). De 3 em 3 para
+      // respeitar o limite do Notion; tarefa que falhar fica de fora.
+      if (body.action === 'GET_CHECKLISTS' && Array.isArray(body.task_ids)) {
+        const ids = [...new Set(body.task_ids.map(String))].filter((id) => /^[0-9a-f-]{32,36}$/i.test(id)).slice(0, 40)
+        const checklists: Record<string, unknown> = {}
+        for (let i = 0; i < ids.length; i += 3) {
+          await Promise.all(ids.slice(i, i + 3).map(async (id) => {
+            try { checklists[id] = await lerChecklist(notionToken, id) } catch { /* fica de fora */ }
+          }))
+        }
+        return new Response(JSON.stringify({ checklists }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+      }
+
       // Marca ou desmarca um item: pelo id do bloco (tela) ou pelo texto do item (robôs e agentes; parte do texto basta,
       // sem diferença de maiúscula e acento).
       if (body.action === 'SET_CHECKLIST_ITEM' && (body.block_id || (body.task_id && body.item))) {
