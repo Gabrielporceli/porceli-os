@@ -1566,19 +1566,23 @@ export default function Calendar() {
                   )}
                   title="Trancar o dia bloqueia novas atividades"
                 >
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={selectedDay && isDayLocked(selectedDay) ? "trancado" : "aberto"}
-                      initial={{ opacity: 0, y: 4, filter: "blur(2px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, y: -4, filter: "blur(2px)" }}
-                      transition={{ duration: 0.2, ease: "easeOut" }}
-                      className="flex items-center gap-1.5"
-                    >
-                      {selectedDay && isDayLocked(selectedDay) ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-                      {selectedDay && isDayLocked(selectedDay) ? "Trancado" : "Trancar dia"}
-                    </motion.span>
-                  </AnimatePresence>
+                  {/* Texto fixo ("Trancar dia") para a pílula não mudar de largura; o estado
+                      aparece na cor, no cadeado e na chave. Só o cadeado troca, no mesmo lugar. */}
+                  <span className="relative flex h-3.5 w-3.5">
+                    <AnimatePresence initial={false}>
+                      <motion.span
+                        key={selectedDay && isDayLocked(selectedDay) ? "trancado" : "aberto"}
+                        initial={{ opacity: 0, scale: 0.6 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        exit={{ opacity: 0, scale: 0.6 }}
+                        transition={{ duration: 0.2, ease: "easeOut" }}
+                        className="absolute inset-0 flex"
+                      >
+                        {selectedDay && isDayLocked(selectedDay) ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                      </motion.span>
+                    </AnimatePresence>
+                  </span>
+                  Trancar dia
                   <Switch
                     checked={selectedDay ? isDayLocked(selectedDay) : false}
                     onCheckedChange={() => selectedDay && toggleLockDay(selectedDay)}
