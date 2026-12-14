@@ -237,15 +237,10 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                 // Na visão por semana nenhum dia é "de fora": a semana pode cruzar o mês.
                 const outside = !semana && !isSameMonth(day, firstDayCurrentMonth);
 
-                // Intensidade do roxo conforme a quantidade de atividades.
-                // Roxo escuro da marca (#6829c0) com rampa forte: níveis nítidos
-                // e dias cheios em roxo sólido, destacando-se do fundo.
-                const bg =
-                  count === 0 ? "rgba(255,255,255,0.05)" :
-                  count === 1 ? "rgba(104,41,192,0.45)" :
-                  count <= 3  ? "rgba(104,41,192,0.68)" :
-                  count <= 6  ? "rgba(104,41,192,0.90)" :
-                                "#6829c0";
+                // O roxo enche o quadrado de baixo para cima conforme a quantidade
+                // de atividades: 10 ou mais = cheio. Fundo do dia sempre neutro.
+                const DIA_CHEIO = 10;
+                const enchimento = count === 0 ? 0 : Math.max(0.12, Math.min(count / DIA_CHEIO, 1));
 
                 return (
                   <div key={day.toISOString()} className={cn(compacto ? (semana ? "min-h-[88px]" : "min-h-[54px]") : "", outside && "opacity-30 pointer-events-none")}>
@@ -258,8 +253,20 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                           : today ? "border-white/35"
                           : "border-white/[0.06]"
                       )}
-                      style={{ background: bg }}
+                      style={{ background: "rgba(255,255,255,0.05)" }}
                     >
+                      {enchimento > 0 && (
+                        <div
+                          aria-hidden
+                          className="pointer-events-none absolute inset-x-0 bottom-0 transition-[height] duration-500 ease-out"
+                          style={{
+                            height: `${enchimento * 100}%`,
+                            background: "linear-gradient(to top, #6829c0 0%, rgba(118,52,214,0.82) 55%, rgba(132,72,230,0.45) 100%)",
+                            boxShadow: enchimento < 1 ? "inset 0 1px 0 rgba(255,255,255,0.18)" : undefined,
+                          }}
+                        />
+                      )}
+                      <div className={cn("relative z-[1] flex h-full flex-col", compacto && "items-center justify-center gap-1")}>
                       {compacto ? (
                         <>
                           <span className={cn("text-base font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/65")}>
@@ -324,6 +331,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                       </div>
                       </>
                       )}
+                      </div>
                     </div>
                   </div>
                 );
