@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Add, CloseCircle } from "iconsax-react";
+import { CloseCircle } from "iconsax-react";
 
 /**
  * Checklist da atividade nova, item a item: escreve no campo "Adicionar item" e
@@ -23,7 +23,7 @@ export function EditorChecklist({
   return (
     <div className="space-y-1.5">
       {itens.map((item, i) => (
-        <div key={i} className="group flex h-10 items-center gap-3 rounded-xl border border-white/[0.12] bg-white/[0.06] pl-3.5 pr-2 transition-colors focus-within:border-[#6829c0]">
+        <div key={i} className="group flex h-10 items-center gap-3 rounded-xl border border-white/[0.12] bg-white/[0.06] pl-3.5 pr-2 transition-colors focus-within:border-white/25">
           <span className="h-4 w-4 shrink-0 rounded-full border border-white/20" aria-hidden />
           <input
             value={item}
@@ -45,8 +45,7 @@ export function EditorChecklist({
           </button>
         </div>
       ))}
-      <div className="flex h-10 items-center gap-3 rounded-xl border border-white/[0.12] bg-white/[0.06] px-3 transition-colors focus-within:border-[#6829c0]">
-        <Add size={18} className="shrink-0 text-[#6829c0]" />
+      <div className="flex h-10 items-center gap-3 rounded-xl border border-white/[0.12] bg-white/[0.06] px-3 transition-colors focus-within:border-white/25">
         <input
           ref={campoNovo}
           value={novo}

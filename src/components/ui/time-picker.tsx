@@ -18,6 +18,7 @@ interface TimePickerProps {
 
 export function TimePicker({ value, onChange, className, placeholder = "00:00" }: TimePickerProps) {
   const [open, setOpen] = React.useState(false);
+  const listaRef = React.useRef<HTMLDivElement>(null);
 
   const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, "0"));
   const minutes = Array.from({ length: 60 }, (_, i) => i.toString().padStart(2, "0"));
@@ -28,6 +29,16 @@ export function TimePicker({ value, onChange, className, placeholder = "00:00" }
   const handleHourSelect = (hour: string) => {
     onChange(`${hour}:${selectedMinute}`);
   };
+
+  // Ao abrir, centraliza a hora e o minuto escolhidos em cada coluna.
+  React.useEffect(() => {
+    if (!open) return;
+    const id = requestAnimationFrame(() => {
+      listaRef.current?.querySelectorAll<HTMLElement>("[data-sel='1']").forEach((el) =>
+        el.scrollIntoView({ block: "center" }));
+    });
+    return () => cancelAnimationFrame(id);
+  }, [open]);
 
   const handleMinuteSelect = (minute: string) => {
     onChange(`${selectedHour}:${minute}`);
@@ -43,34 +54,35 @@ export function TimePicker({ value, onChange, className, placeholder = "00:00" }
             // data-[state=open] sobrescreve pra não pegar o bg-accent cinza
             // que o variant="outline" aplica por padrão quando o popover abre
             // — o botão deve ficar igual, aberto ou fechado.
-            "w-full justify-start text-left font-medium bg-white/[0.03] border-white/[0.05] text-white/70 hover:bg-white/[0.06] hover:border-white/[0.1] hover:text-white data-[state=open]:bg-white/[0.03] data-[state=open]:text-white/70 transition-all rounded-xl h-11 px-4",
+            "w-full justify-start text-left font-medium bg-white/[0.06] border-white/[0.12] text-white hover:bg-white/[0.06] hover:border-white/25 hover:text-white data-[state=open]:bg-white/[0.06] data-[state=open]:border-white/25 data-[state=open]:text-white transition-colors rounded-xl h-10 px-3.5",
             !value && "text-white/40",
             className
           )}
         >
-          <Clock className="mr-2 h-4 w-4 text-primary opacity-60" />
+          <Clock className="mr-2 h-4 w-4 text-white/40" />
           {value || placeholder}
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="surface-modal !bg-[#2F2D2E] w-52 p-0 z-[9999999] overflow-hidden pointer-events-auto"
+        className="surface-menu w-52 p-0 z-[9999999] overflow-hidden pointer-events-auto"
         align="center"
         onWheel={(e) => e.stopPropagation()}
       >
-        <div className="flex h-72 divide-x divide-white/[0.05]">
+        <div ref={listaRef} className="flex h-72 divide-x divide-white/[0.06]">
           <div 
             className="flex-1 overflow-y-auto scrollbar-hide"
             onWheel={(e) => e.stopPropagation()}
           >
-            <div className="flex flex-col p-3 gap-1">
-              <div className="text-[10px] uppercase tracking-wider text-white/40 font-bold mb-3 px-2 text-center">Hora</div>
+            <div className="flex flex-col p-1 gap-0.5">
+              <div className="sticky top-0 z-[1] bg-[#2F2D2E] py-2 text-[11px] uppercase tracking-widest text-white/50 font-bold text-center">Hora</div>
               {hours.map((hour) => (
                 <Button
                   key={hour}
                   variant="ghost"
+                  data-sel={selectedHour === hour ? "1" : undefined}
                   className={cn(
-                    "h-10 px-2 text-sm font-medium hover:bg-[#6829c0]/20 text-white/70 hover:text-white transition-all rounded-[10px]",
-                    selectedHour === hour && "rounded-[10px] bg-[#6829c0] font-semibold text-white shadow-[0_0_15px_rgba(104,41,192,0.4)] hover:bg-[#6829c0] hover:text-white"
+                    "h-9 shrink-0 px-2 text-sm font-medium text-white/70 hover:bg-white/[0.06] hover:text-white/70 transition-colors rounded-xl",
+                    selectedHour === hour && "bg-white/[0.09] hover:bg-white/[0.09]"
                   )}
                   onClick={() => handleHourSelect(hour)}
                 >
@@ -83,15 +95,16 @@ export function TimePicker({ value, onChange, className, placeholder = "00:00" }
             className="flex-1 overflow-y-auto scrollbar-hide"
             onWheel={(e) => e.stopPropagation()}
           >
-            <div className="flex flex-col p-3 gap-1">
-              <div className="text-[10px] uppercase tracking-wider text-white/40 font-bold mb-3 px-2 text-center">Minutos</div>
-              {minutes.filter(m => parseInt(m) % 5 === 0).map((minute) => (
+            <div className="flex flex-col p-1 gap-0.5">
+              <div className="sticky top-0 z-[1] bg-[#2F2D2E] py-2 text-[11px] uppercase tracking-widest text-white/50 font-bold text-center">Minutos</div>
+              {minutes.map((minute) => (
                 <Button
                   key={minute}
                   variant="ghost"
+                  data-sel={selectedMinute === minute ? "1" : undefined}
                   className={cn(
-                    "h-10 px-2 text-sm font-medium hover:bg-[#6829c0]/20 text-white/70 hover:text-white transition-all rounded-[10px]",
-                    selectedMinute === minute && "rounded-[10px] bg-[#6829c0] font-semibold text-white shadow-[0_0_15px_rgba(104,41,192,0.4)] hover:bg-[#6829c0] hover:text-white"
+                    "h-9 shrink-0 px-2 text-sm font-medium text-white/70 hover:bg-white/[0.06] hover:text-white/70 transition-colors rounded-xl",
+                    selectedMinute === minute && "bg-white/[0.09] hover:bg-white/[0.09]"
                   )}
                   onClick={() => handleMinuteSelect(minute)}
                 >

@@ -427,6 +427,16 @@ button:focus-visible,
       0 14px 36px rgba(0, 0, 0, 0.26) !important;
   }
 
+  /* Menus suspensos (Select, seletor de horário): cinza sólido, borda fina,
+     sem o bevel do liquid glass. Raio 16px com respiro de 4px = itens 12px,
+     curvas concêntricas. */
+  .surface-menu {
+    background: #2F2D2E !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
+  }
+
   .surface-flat {
     background: rgba(47, 45, 46, 0.72) !important;
   }
@@ -523,14 +533,13 @@ button:focus-visible,
   .modal-legivel textarea::placeholder {
     color: rgba(255, 255, 255, 0.4);
   }
-  /* Foco no roxo da marca (padrão do design system). A regra acima tem
-     especificidade maior que os focus: do Tailwind, então o foco precisa
-     morar aqui, senão o campo nunca muda de borda dentro de modal. */
+  /* Foco: a borda só clareia (sem cor). A regra acima tem especificidade
+     maior que os focus: do Tailwind, então o foco precisa morar aqui. */
   .modal-legivel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
   .modal-legivel textarea:focus,
   .modal-legivel button[role="combobox"][data-state="open"],
   .modal-legivel button[role="combobox"]:focus-visible {
-    border-color: #6829c0;
+    border-color: rgba(255, 255, 255, 0.25);
   }
 
   /* Claro: quebra o ritmo dos escuros. Texto no cinza da paleta. */

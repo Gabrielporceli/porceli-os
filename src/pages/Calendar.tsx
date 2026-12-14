@@ -24,9 +24,9 @@ import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 
 // Padrão dos formulários em modal (o mesmo que .modal-legivel aplica no index.css):
-// rótulo 11px em maiúsculas a 70%, campo com fundo 6%, borda 12% e foco roxo da marca.
+// rótulo 11px em maiúsculas a 70%, campo com fundo 6%, borda 12%; no foco a borda só clareia.
 const ROTULO_FORM = "text-[11px] font-bold uppercase tracking-widest text-white/70";
-const CAMPO_FORM = "h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white placeholder:text-white/40 transition-colors focus:border-[#6829c0]";
+const CAMPO_FORM = "h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white placeholder:text-white/40 transition-colors focus:border-white/25";
 import { Switch } from "@/components/ui/switch";
 import { ChecklistTarefa, ProximoItemChecklist } from "@/components/Calendar/ChecklistTarefa";
 import { carregarChecklists, definirChecklist } from "@/components/Calendar/checklistStore";
@@ -1566,22 +1566,6 @@ export default function Calendar() {
                   )}
                   title="Trancar o dia bloqueia novas atividades"
                 >
-                  {/* Texto fixo ("Trancar dia") para a pílula não mudar de largura; o estado
-                      aparece na cor, no cadeado e na chave. Só o cadeado troca, no mesmo lugar. */}
-                  <span className="relative flex h-3.5 w-3.5">
-                    <AnimatePresence initial={false}>
-                      <motion.span
-                        key={selectedDay && isDayLocked(selectedDay) ? "trancado" : "aberto"}
-                        initial={{ opacity: 0, scale: 0.6 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.6 }}
-                        transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="absolute inset-0 flex"
-                      >
-                        {selectedDay && isDayLocked(selectedDay) ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-                      </motion.span>
-                    </AnimatePresence>
-                  </span>
                   Trancar dia
                   <Switch
                     checked={selectedDay ? isDayLocked(selectedDay) : false}
@@ -1612,7 +1596,7 @@ export default function Calendar() {
                   <div className="space-y-1.5">
                     <Label className={ROTULO_FORM}>Repetir</Label>
                     <Select value={recurrenceType || "none"} onValueChange={(val) => setRecurrenceType(val === "none" ? "" as any : val as any)}>
-                      <SelectTrigger className="w-full h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white transition-colors focus:border-[#6829c0] data-[state=open]:border-[#6829c0]">
+                      <SelectTrigger className="w-full h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white transition-colors focus:border-white/25 data-[state=open]:border-white/25">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
