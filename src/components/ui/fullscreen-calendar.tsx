@@ -266,13 +266,13 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                               // Luz na própria borda (acompanha a curva dos cantos): fina e quase branca
                               // embaixo, um halo roxo que sobe pelas laterais conforme a quantidade,
                               // e uma névoa baixa no centro.
-                              background: `radial-gradient(90% ${Math.round(25 + enchimento * 45)}% at 50% 100%, rgba(124,58,237,${(0.28 + 0.3 * enchimento).toFixed(2)}) 0%, transparent 100%)`,
+                              background: `radial-gradient(90% ${Math.round(25 + enchimento * 45)}% at 50% 100%, rgba(104,41,192,${(0.22 + 0.22 * enchimento).toFixed(2)}) 0%, transparent 100%)`,
                               boxShadow: [
-                                "inset 0 0 0 1px rgba(196,160,255,0.10)",
-                                `inset 0 0 ${Math.round(8 + 14 * enchimento)}px rgba(124,58,237,${(0.18 + 0.3 * enchimento).toFixed(2)})`,
-                                `inset 0 -${Math.round(10 + 60 * enchimento)}px ${Math.round(18 + 50 * enchimento)}px -${Math.round(12 + 40 * enchimento)}px rgba(118,52,230,0.95)`,
-                                "inset 0 -9px 12px -6px rgba(170,120,255,0.95)",
-                                "inset 0 -3px 3px -1px rgba(238,226,255,0.95)",
+                                "inset 0 0 0 1px rgba(170,140,220,0.08)",
+                                `inset 0 0 ${Math.round(8 + 14 * enchimento)}px rgba(104,41,192,${(0.15 + 0.22 * enchimento).toFixed(2)})`,
+                                `inset 0 -${Math.round(10 + 60 * enchimento)}px ${Math.round(18 + 50 * enchimento)}px -${Math.round(12 + 40 * enchimento)}px rgba(104,41,192,0.8)`,
+                                "inset 0 -9px 12px -6px rgba(134,86,210,0.85)",
+                                "inset 0 -3px 3px -1px rgba(214,200,238,0.75)",
                               ].join(", "),
                             }}
                           />
@@ -280,7 +280,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                             aria-hidden
                             className="pointer-events-none absolute inset-0"
                             style={{
-                              backgroundImage: "linear-gradient(rgba(200,170,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(200,170,255,0.5) 1px, transparent 1px)",
+                              backgroundImage: "linear-gradient(rgba(170,145,215,0.45) 1px, transparent 1px), linear-gradient(90deg, rgba(170,145,215,0.45) 1px, transparent 1px)",
                               backgroundSize: "16px 16px",
                               backgroundPosition: "center bottom",
                               opacity: 0.18 + 0.22 * enchimento,
