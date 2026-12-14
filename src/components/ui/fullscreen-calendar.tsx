@@ -256,7 +256,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                         compacto && "items-center justify-center gap-1",
                         selected ? "border-white/60 ring-1 ring-white/25"
                           : today ? "border-white/35"
-                          : "border-white/[0.06]"
+                          : "border-transparent" // dia comum: só a cor, sem contorno
                       )}
                       style={{ background: bg }}
                     >
