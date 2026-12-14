@@ -17,7 +17,7 @@
  */
 export type TipoCampo = "texto" | "longo" | "reais" | "percentual" | "numero" | "simnao" | "escolha";
 
-export type ModeloNegocio = "local" | "servico" | "ecommerce" | "infoproduto" | "alto_valor" | "b2b";
+export type ModeloNegocio = "local" | "servico" | "ecommerce" | "infoproduto" | "alto_valor" | "b2b" | "recorrente";
 
 export const MODELOS: { valor: ModeloNegocio; rotulo: string; exemplo: string }[] = [
   { valor: "local", rotulo: "Negócio local", exemplo: "atende ou entrega na região: hamburgueria, pizzaria, loja física" },
@@ -26,6 +26,7 @@ export const MODELOS: { valor: ModeloNegocio; rotulo: string; exemplo: string }[
   { valor: "infoproduto", rotulo: "Infoproduto", exemplo: "curso, mentoria, e-book, comunidade" },
   { valor: "alto_valor", rotulo: "Venda de alto valor", exemplo: "imóveis, carros, móveis planejados, energia solar" },
   { valor: "b2b", rotulo: "Venda para empresas (B2B)", exemplo: "serviço ou produto vendido para outras empresas" },
+  { valor: "recorrente", rotulo: "Assinatura / mensalidade", exemplo: "provedor de internet, academia, escola, software, plano" },
 ];
 
 export interface CampoFicha {
@@ -46,6 +47,8 @@ export interface BlocoFicha {
 }
 
 const LOCAIS: ModeloNegocio[] = ["local", "servico", "alto_valor"];
+// Quem cobra mensalidade não "recompra": o lugar da recompra é o bloco Assinatura (cancelamento e payback).
+const COMPRA_AVULSA: ModeloNegocio[] = ["local", "servico", "ecommerce", "infoproduto", "alto_valor", "b2b"];
 
 // 21/11/2026: saíram "Assuntos proibidos" (repetia "Não pode prometer") e "Palavras a evitar" (o dono não
 // sabe responder; vira observação). As colunas ficam no banco com as respostas antigas.
@@ -84,6 +87,15 @@ export const BLOCOS_FICHA: BlocoFicha[] = [
     ],
   },
   {
+    // Mercado (14/12/2026): base da análise de mercado de todo cliente.
+    titulo: "Mercado",
+    campos: [
+      { chave: "regioes_atendidas", rotulo: "Cidades e regiões", pergunta: "Quais cidades e regiões vocês atendem? Em qual delas vendem mais?", tipo: "longo", exemplo: "Cuiabá (70% das vendas), Várzea Grande, Sinop…" },
+      { chave: "concorrentes", rotulo: "Concorrentes", pergunta: "Quem são seus 3 principais concorrentes? O que cada um faz melhor ou pior que você, e quanto cobram?", tipo: "longo" },
+      { chave: "sazonalidade", rotulo: "Épocas fortes e fracas", pergunta: "Em que meses ou épocas do ano você vende mais? E menos?", tipo: "longo", exemplo: "Dezembro forte, fevereiro fraco, volta às aulas…" },
+    ],
+  },
+  {
     // A margem bruta aberta em partes (21/11/2026): o dono raramente sabe a margem de cabeça, mas sabe quanto
     // custa o produto, o imposto e a taxa da maquininha. Com qualquer parte preenchida, o banco calcula a
     // margem bruta = 100 − soma das partes (gatilho ficha_calcula_margem) e a pergunta direta vira reserva.
@@ -94,7 +106,7 @@ export const BLOCOS_FICHA: BlocoFicha[] = [
       { chave: "impostos_percentual", rotulo: "Imposto sobre a venda", pergunta: "Quanto vai de imposto sobre o que você vende? (no Simples, a alíquota da sua faixa)", tipo: "percentual", exemplo: "Ex.: 6" },
       { chave: "taxas_venda_percentual", rotulo: "Taxas para vender", pergunta: "Quanto vai em taxas para vender e receber? (maquininha, Pix, comissão do iFood, da plataforma ou do gateway)", tipo: "percentual", exemplo: "Ex.: 4" },
       { chave: "custo_entrega_percentual", rotulo: "Entrega", pergunta: "Quanto a entrega custa a mais do que o cliente paga de taxa? (motoboy, frete grátis)", tipo: "percentual", exemplo: "Ex.: 3 (0 se o cliente paga tudo)", modelos: ["local", "ecommerce"] },
-      { chave: "comissao_percentual", rotulo: "Comissão de venda", pergunta: "Quanto vai em comissão de vendedor, corretor ou afiliado?", tipo: "percentual", exemplo: "Ex.: 5", modelos: ["servico", "alto_valor", "b2b", "infoproduto"] },
+      { chave: "comissao_percentual", rotulo: "Comissão de venda", pergunta: "Quanto vai em comissão de vendedor, corretor ou afiliado?", tipo: "percentual", exemplo: "Ex.: 5", modelos: ["servico", "alto_valor", "b2b", "infoproduto", "recorrente"] },
     ],
   },
   {
@@ -109,7 +121,7 @@ export const BLOCOS_FICHA: BlocoFicha[] = [
   {
     titulo: "Números",
     campos: [
-      { chave: "ticket_mediano", rotulo: "Ticket mediano", pergunta: "Quanto um cliente costuma gastar numa compra?", tipo: "reais", exemplo: "Ex.: 80" },
+      { chave: "ticket_mediano", rotulo: "Ticket mediano", pergunta: "Quanto um cliente costuma gastar numa compra? (se é mensalidade, o valor médio por mês)", tipo: "reais", exemplo: "Ex.: 80" },
       // Margem BRUTA, antes do marketing: é a que entra no CPL máximo e no ROAS/MER de equilíbrio. A pergunta
       // antiga ("quanto sobra depois de pagar os custos") puxava a margem líquida, bem menor, e fazia campanha
       // boa parecer prejuízo.
@@ -125,9 +137,20 @@ export const BLOCOS_FICHA: BlocoFicha[] = [
     // (ticket × compras por cliente) é calculado, não perguntado.
     titulo: "Recompra",
     campos: [
-      { chave: "recompra_percentual", rotulo: "Recompra", pergunta: "De cada 10 clientes que compram, quantos voltam a comprar?", tipo: "percentual", exemplo: "Ex.: 4 de 10 → 40" },
-      { chave: "compras_por_cliente", rotulo: "Compras por cliente", pergunta: "Somando tudo, quantas vezes um cliente costuma comprar de você?", tipo: "numero", exemplo: "Ex.: 3" },
-      { chave: "intervalo_recompra", rotulo: "Intervalo de recompra", pergunta: "Quem volta, volta depois de quanto tempo?", tipo: "texto", exemplo: "Toda semana, a cada 2 meses, uma vez por ano…" },
+      { chave: "recompra_percentual", rotulo: "Recompra", pergunta: "De cada 10 clientes que compram, quantos voltam a comprar?", tipo: "percentual", exemplo: "Ex.: 4 de 10 → 40", modelos: COMPRA_AVULSA },
+      { chave: "compras_por_cliente", rotulo: "Compras por cliente", pergunta: "Somando tudo, quantas vezes um cliente costuma comprar de você?", tipo: "numero", exemplo: "Ex.: 3", modelos: COMPRA_AVULSA },
+      { chave: "intervalo_recompra", rotulo: "Intervalo de recompra", pergunta: "Quem volta, volta depois de quanto tempo?", tipo: "texto", exemplo: "Toda semana, a cada 2 meses, uma vez por ano…", modelos: COMPRA_AVULSA },
+    ],
+  },
+  {
+    // Assinatura (14/12/2026): para quem cobra mensalidade, o que importa é quanto tempo o cliente fica e em quantos
+    // meses ele se paga. O custo máximo por cliente novo (ticket × margem × meses − ativação) é calculado.
+    titulo: "Assinatura",
+    campos: [
+      { chave: "clientes_ativos", rotulo: "Clientes ativos", pergunta: "Quantos clientes pagam a mensalidade hoje?", tipo: "numero", exemplo: "Ex.: 4000", modelos: ["recorrente"] },
+      { chave: "churn_mensal_percentual", rotulo: "Cancelamento por mês", pergunta: "De cada 100 clientes, quantos cancelam por mês?", tipo: "percentual", exemplo: "Ex.: 2", modelos: ["recorrente"] },
+      { chave: "custo_ativacao", rotulo: "Custo para ativar um cliente", pergunta: "Quanto custa colocar um cliente novo para funcionar? (instalação, equipamento, técnico, comissão)", tipo: "reais", exemplo: "Ex.: 350", modelos: ["recorrente"] },
+      { chave: "payback_meta_meses", rotulo: "Meta de payback", pergunta: "Em quantos meses, no máximo, um cliente novo precisa se pagar?", tipo: "numero", exemplo: "Ex.: 8", modelos: ["recorrente"] },
     ],
   },
   {
@@ -202,11 +225,24 @@ export const BLOCOS_FICHA: BlocoFicha[] = [
     ],
   },
   {
+    // Posicionamento (14/12/2026): base do guia de posicionamento e conteúdo de todo cliente.
+    titulo: "Posicionamento",
+    campos: [
+      { chave: "historia", rotulo: "História", pergunta: "Como o negócio começou? Quem fundou e por quê?", tipo: "longo" },
+      { chave: "quem_aparece", rotulo: "Quem aparece nos vídeos", pergunta: "Quem pode aparecer nos vídeos e falar pela marca? (você, sócio, equipe)", tipo: "texto" },
+      { chave: "frequencia_gravacao", rotulo: "Gravação", pergunta: "Quantas vezes por semana dá para gravar conteúdo? Quem grava e edita hoje?", tipo: "texto" },
+      { chave: "perfis_referencia", rotulo: "Perfis de referência", pergunta: "Que perfis do Instagram você admira, do seu ramo ou de fora dele?", tipo: "longo", exemplo: "@perfil1, @perfil2" },
+      { chave: "objecoes", rotulo: "Dúvidas antes de comprar", pergunta: "Quais dúvidas ou medos o cliente tem antes de comprar? O que mais perguntam?", tipo: "longo" },
+      { chave: "reclamacoes_concorrentes", rotulo: "Reclamações dos concorrentes", pergunta: "Do que os clientes mais reclamam dos seus concorrentes?", tipo: "longo" },
+      { chave: "provas", rotulo: "Provas", pergunta: "O que você já tem para provar que é bom? (depoimentos, números, prêmios, antes e depois)", tipo: "longo" },
+      { chave: "identidade_visual", rotulo: "Identidade visual", pergunta: "Tem logo, cores definidas ou manual de marca? Onde estão os arquivos?", tipo: "texto" },
+    ],
+  },
+  {
     titulo: "Marca",
     campos: [
       { chave: "tom_de_voz", rotulo: "Tom de voz", pergunta: "Como vocês falam com os clientes? (formal, descontraído, com gírias…)", tipo: "longo" },
       { chave: "palavras_usar", rotulo: "Palavras que usam", pergunta: "Palavras ou expressões que a marca gosta de usar", tipo: "texto" },
-      { chave: "concorrentes", rotulo: "Concorrentes", pergunta: "Quem são seus 3 principais concorrentes?", tipo: "longo" },
       { chave: "observacoes", rotulo: "Observações", pergunta: "Tem mais alguma coisa que a agência precisa saber?", tipo: "longo" },
     ],
   },
@@ -223,11 +259,60 @@ export function campoVisivel(c: CampoFicha, modelo: unknown): boolean {
   return typeof modelo === "string" && (c.modelos as string[]).includes(modelo);
 }
 
-/** Os blocos com os campos do modelo; bloco que fica vazio some. */
-export function blocosDoModelo(modelo: unknown): BlocoFicha[] {
-  return BLOCOS_FICHA
+/**
+ * Nicho do cliente (tabela `nichos`): as perguntas próprias daquele mercado, escolhido no cadastro. As respostas ficam
+ * em `client_fichas.respostas_nicho`; na tela e no formulário as chaves levam o prefixo `nicho.` para não colidir com
+ * as da ficha comum.
+ */
+export interface NichoFicha {
+  slug: string;
+  nome: string;
+  perguntas: unknown;
+  conteudo_url?: string | null;
+  analise?: string | null;
+}
+
+export const PREFIXO_NICHO = "nicho.";
+const TIPOS: TipoCampo[] = ["texto", "longo", "reais", "percentual", "numero", "simnao", "escolha"];
+
+/** As perguntas do nicho como campos da ficha (pergunta malformada no banco é ignorada). */
+export function camposDoNicho(nicho: NichoFicha | null | undefined): CampoFicha[] {
+  if (!nicho || !Array.isArray(nicho.perguntas)) return [];
+  return (nicho.perguntas as Record<string, unknown>[])
+    .filter((p) => p && /^[a-z0-9_]+$/.test(String(p.chave ?? "")) && String(p.pergunta ?? "").trim())
+    .map((p) => ({
+      chave: `${PREFIXO_NICHO}${p.chave}`,
+      rotulo: String(p.rotulo ?? p.chave),
+      pergunta: String(p.pergunta),
+      tipo: TIPOS.includes(p.tipo as TipoCampo) ? (p.tipo as TipoCampo) : "texto",
+      exemplo: p.exemplo ? String(p.exemplo) : undefined,
+      opcoes: Array.isArray(p.opcoes) ? (p.opcoes as { valor: string; rotulo: string }[]) : undefined,
+    }));
+}
+
+/**
+ * Os blocos com os campos do modelo e, logo depois de "Negócio", o bloco do nicho; bloco que fica vazio some.
+ */
+export function blocosDoModelo(modelo: unknown, nicho?: NichoFicha | null): BlocoFicha[] {
+  const base = BLOCOS_FICHA
     .map((b) => ({ ...b, campos: b.campos.filter((c) => campoVisivel(c, modelo)) }))
     .filter((b) => b.campos.length > 0);
+  const doNicho = camposDoNicho(nicho);
+  if (!doNicho.length) return base;
+  const i = base.findIndex((b) => b.titulo === "Negócio");
+  base.splice(i < 0 ? base.length : i + 1, 0, { titulo: nicho!.nome, campos: doNicho });
+  return base;
+}
+
+/** Ficha do banco com as respostas do nicho "achatadas" (chave `nicho.xxx`), como a tela usa. */
+export function achatarFicha(f: Record<string, unknown> | null | undefined): Record<string, unknown> {
+  if (!f) return {};
+  const saida: Record<string, unknown> = { ...f };
+  const r = f.respostas_nicho;
+  if (r && typeof r === "object" && !Array.isArray(r)) {
+    for (const [k, v] of Object.entries(r as Record<string, unknown>)) saida[`${PREFIXO_NICHO}${k}`] = v;
+  }
+  return saida;
 }
 
 export function rotuloDoModelo(modelo: unknown): string | null {
@@ -304,11 +389,47 @@ export function ltv(f: Record<string, unknown>): number | null {
   return Math.round(t * n * 100) / 100;
 }
 
+/** Quanto tempo, em meses, um assinante fica em média: 100 ÷ cancelamento mensal (%). */
+export function permanenciaMeses(f: Record<string, unknown>): number | null {
+  const churn = numeroDaResposta(f.churn_mensal_percentual);
+  if (churn === null || churn <= 0) return null;
+  return Math.round((100 / churn) * 10) / 10;
+}
+
+/** Quanto cada assinante deixa por mês para pagar o que custou trazê-lo: mensalidade × margem bruta. */
+function sobraPorMes(f: Record<string, unknown>): number | null {
+  const t = numeroDaResposta(f.ticket_mediano);
+  const m = margemBruta(f);
+  if (t === null || m === null || t <= 0 || m <= 0) return null;
+  return t * (m / 100);
+}
+
+/**
+ * Custo máximo de anúncio por cliente novo para ele se pagar dentro da meta de payback:
+ * mensalidade × margem × meses − custo de ativação. Negativo = nem sem anúncio o cliente se paga na meta.
+ */
+export function custoMaximoPorAssinante(f: Record<string, unknown>): number | null {
+  const sobra = sobraPorMes(f);
+  const meses = numeroDaResposta(f.payback_meta_meses);
+  if (sobra === null || meses === null || meses <= 0) return null;
+  return Math.round((sobra * meses - (numeroDaResposta(f.custo_ativacao) ?? 0)) * 100) / 100;
+}
+
+/** Em quantos meses um cliente novo se paga: (custo de anúncio por cliente + ativação) ÷ (mensalidade × margem). */
+export function paybackMeses(f: Record<string, unknown>, custoAnuncioPorCliente = 0): number | null {
+  const sobra = sobraPorMes(f);
+  if (sobra === null) return null;
+  return Math.round(((custoAnuncioPorCliente + (numeroDaResposta(f.custo_ativacao) ?? 0)) / sobra) * 10) / 10;
+}
+
 /** Quantos campos do modelo do cliente estão respondidos. */
-export function completude(f: Record<string, unknown> | null | undefined): { respondidos: number; total: number } {
-  const campos = CAMPOS_FICHA.filter((c) => campoVisivel(c, f?.modelo_negocio));
+export function completude(
+  ficha: Record<string, unknown> | null | undefined, nicho?: NichoFicha | null,
+): { respondidos: number; total: number } {
+  const campos = [...CAMPOS_FICHA.filter((c) => campoVisivel(c, ficha?.modelo_negocio)), ...camposDoNicho(nicho)];
   const total = campos.length;
-  if (!f) return { respondidos: 0, total };
+  if (!ficha) return { respondidos: 0, total };
+  const f = achatarFicha(ficha);
   const respondidos = campos.filter((c) => {
     const v = f[c.chave];
     return v !== null && v !== undefined && String(v).trim() !== "";
@@ -340,6 +461,30 @@ export function limparRespostas(entrada: Record<string, unknown>): Record<string
   return saida;
 }
 
+/**
+ * As respostas do bloco do nicho, limpas e sem o prefixo, prontas para `respostas_nicho`. Só as perguntas que o
+ * nicho tem; vazio vira ausência. `atuais` preserva o que não veio na entrada (pergunta que saiu do nicho continua
+ * guardada).
+ */
+export function limparRespostasNicho(
+  entrada: Record<string, unknown>, nicho: NichoFicha | null | undefined, atuais?: unknown,
+): Record<string, string | number | boolean> {
+  const saida: Record<string, string | number | boolean> = {};
+  if (atuais && typeof atuais === "object" && !Array.isArray(atuais)) Object.assign(saida, atuais);
+  for (const c of camposDoNicho(nicho)) {
+    if (!(c.chave in entrada)) continue;
+    const k = c.chave.slice(PREFIXO_NICHO.length);
+    const v = entrada[c.chave];
+    let limpo: string | number | boolean | null;
+    if (c.tipo === "simnao") limpo = simNaoDaResposta(v);
+    else if (c.tipo === "reais" || c.tipo === "percentual" || c.tipo === "numero") limpo = numeroDaResposta(v);
+    else limpo = String(v ?? "").trim().slice(0, MAX_TEXTO_FICHA) || null;
+    if (limpo === null) delete saida[k];
+    else saida[k] = limpo;
+  }
+  return saida;
+}
+
 /** Resposta preenchida? `false` (respondeu "não") conta como respondida; vazio não. */
 const respondida = (v: unknown) => v !== null && v !== undefined && String(v).trim() !== "";
 
@@ -351,12 +496,15 @@ const respondida = (v: unknown) => v !== null && v !== undefined && String(v).tr
  * respondeu cansa e faz parecer que ninguém leu. Bloco sem pergunta pendente some.
  * `null` = não há nada a perguntar.
  */
-export function perguntasParaWhatsApp(empresa: string, ficha: Record<string, unknown> | null | undefined, responsavel?: string): string | null {
+export function perguntasParaWhatsApp(
+  empresa: string, fichaBanco: Record<string, unknown> | null | undefined, responsavel?: string, nicho?: NichoFicha | null,
+): string | null {
+  const ficha = achatarFicha(fichaBanco);
   const modelo = ficha?.modelo_negocio;
   const nome = responsavel?.split(" ")[0];
   let n = 0;
   let jaRespondidas = 0;
-  const blocos = blocosDoModelo(modelo)
+  const blocos = blocosDoModelo(modelo, nicho)
     .map((b) => {
       const pendentes = b.campos.filter((c) => {
         if (respondida(ficha?.[c.chave])) { jaRespondidas++; return false; }

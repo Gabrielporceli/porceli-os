@@ -10,7 +10,7 @@
 // Nada do resto do sistema passa por aqui.
 // ─────────────────────────────────────────────────────────────────────────
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
-import { CAMPOS_FICHA, CHAVES_FICHA, limparRespostas } from "../../../src/features/clients/fichaCampos.ts";
+import { CAMPOS_FICHA, CHAVES_FICHA, camposDoNicho, limparRespostas, limparRespostasNicho, type NichoFicha } from "../../../src/features/clients/fichaCampos.ts";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
@@ -29,11 +29,19 @@ const TOKEN = /^[a-f0-9]{48}$/;
 async function fichaDoToken(token: string) {
   if (!TOKEN.test(token)) return null;
   const { data } = await db.from("client_fichas")
-    .select(`id, client_id, link_expira_em, respondido_cliente_em, ${CHAVES_FICHA.join(", ")}`)
+    .select(`id, client_id, link_expira_em, respondido_cliente_em, respostas_nicho, ${CHAVES_FICHA.join(", ")}`)
     .eq("link_token", token).maybeSingle();
   const f = data as Record<string, unknown> | null;
   if (!f || !f.link_expira_em || new Date(String(f.link_expira_em)) < new Date()) return null;
   return f;
+}
+
+/** O nicho do cliente (perguntas próprias do mercado dele), ou null. */
+async function nichoDoCliente(clientId: unknown): Promise<NichoFicha | null> {
+  const { data: c } = await db.from("clients").select("nicho").eq("id", clientId).maybeSingle();
+  if (!c?.nicho) return null;
+  const { data: n } = await db.from("nichos").select("slug, nome, perguntas").eq("slug", c.nicho).maybeSingle();
+  return (n as NichoFicha | null) ?? null;
 }
 
 Deno.serve(async (req) => {
@@ -45,7 +53,13 @@ Deno.serve(async (req) => {
     const { data: c } = await db.from("clients").select("company").eq("id", f.client_id).maybeSingle();
     const respostas: Record<string, unknown> = {};
     for (const k of CHAVES_FICHA) respostas[k] = f[k] ?? null;
-    return json({ empresa: c?.company ?? "", respostas, respondido_em: f.respondido_cliente_em ?? null });
+    const nicho = await nichoDoCliente(f.client_id);
+    const doNicho = (f.respostas_nicho ?? {}) as Record<string, unknown>;
+    for (const c of camposDoNicho(nicho)) respostas[c.chave] = doNicho[c.chave.slice("nicho.".length)] ?? null;
+    return json({
+      empresa: c?.company ?? "", respostas, respondido_em: f.respondido_cliente_em ?? null,
+      nicho: nicho ? { slug: nicho.slug, nome: nicho.nome, perguntas: nicho.perguntas } : null,
+    });
   }
 
   if (req.method === "POST") {
@@ -67,8 +81,13 @@ Deno.serve(async (req) => {
       const v = limpas[k];
       if (typeof v === "number" && (v < 0 || v > 100)) return json({ erro: "Percentuais vão de 0 a 100." }, 400);
     }
+    const nicho = await nichoDoCliente(f.client_id);
+    const respostasNicho = limparRespostasNicho(corpo.respostas, nicho, f.respostas_nicho);
     const { error } = await db.from("client_fichas")
-      .update({ ...limpas, preenchido_por: "cliente", respondido_cliente_em: new Date().toISOString() })
+      .update({
+        ...limpas, respostas_nicho: respostasNicho,
+        preenchido_por: "cliente", respondido_cliente_em: new Date().toISOString(),
+      })
       .eq("id", f.id);
     if (error) return json({ erro: "Não consegui salvar. Tente de novo em instantes." }, 500);
     return json({ ok: true });
