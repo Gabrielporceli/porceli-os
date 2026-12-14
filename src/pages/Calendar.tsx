@@ -1191,10 +1191,14 @@ export default function Calendar() {
                   {event.clients && event.clients.length > 0 && (
                     <p className="text-white/70 text-xs mt-1 truncate">{event.clients[0]}</p>
                   )}
-                  <div className="flex items-center gap-1.5 mt-3 text-white/80">
-                    <Clock className="w-3.5 h-3.5 text-primary" />
-                    <span className="text-xs font-bold">{event.time || 'Dia todo'}</span>
-                  </div>
+                  {/* Sem horário (dia todo) não mostra nada; com horário, relógio no
+                      mesmo tom do texto (o roxo escuro sumia no fundo). */}
+                  {event.time && (
+                    <div className="flex items-center gap-1.5 mt-3 text-white/70">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span className="text-xs font-bold">{event.time}</span>
+                    </div>
+                  )}
                   <div className="mt-3 h-1 rounded-full bg-white/10 overflow-hidden">
                     <div className={cn(
                       "h-full rounded-full",
@@ -1473,8 +1477,8 @@ export default function Calendar() {
                       {/* Hora só em atividade com horário; tarefa do dia não mostra nada. */}
                       {item.time && !item.isAllDay && (
                         <div className="flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-primary" />
-                          <span className="text-xs font-bold text-white">{formatTime(item.time)}</span>
+                          <Clock className="w-3.5 h-3.5 text-white/50" />
+                          <span className="text-xs font-bold text-white/70">{formatTime(item.time)}</span>
                         </div>
                       )}
                       {nomeCliente && (
