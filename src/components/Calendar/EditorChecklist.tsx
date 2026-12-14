@@ -7,7 +7,7 @@ import { Add, CloseCircle } from "iconsax-react";
  * "to-do" dentro da tarefa do Notion.
  */
 export function EditorChecklist({
-  itens, onChange, compacto = false,
+  itens, onChange,
 }: { itens: string[]; onChange: (itens: string[]) => void; compacto?: boolean }) {
   const [novo, setNovo] = useState("");
   const campoNovo = useRef<HTMLInputElement>(null);
@@ -20,12 +20,11 @@ export function EditorChecklist({
     campoNovo.current?.focus();
   };
 
-  const altura = compacto ? "h-9" : "h-10";
   return (
     <div className="space-y-1.5">
       {itens.map((item, i) => (
-        <div key={i} className="flex items-center gap-2">
-          <span className="h-4 w-4 shrink-0 rounded border border-white/25" aria-hidden />
+        <div key={i} className="group flex h-10 items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] pl-3.5 pr-2 focus-within:border-white/40">
+          <span className="h-4 w-4 shrink-0 rounded-full border border-white/30" aria-hidden />
           <input
             value={item}
             onChange={(e) => onChange(itens.map((x, j) => (j === i ? e.target.value : x)))}
@@ -34,20 +33,20 @@ export function EditorChecklist({
               if (e.key === "Enter") { e.preventDefault(); campoNovo.current?.focus(); }
             }}
             aria-label={`Item ${i + 1}`}
-            className={`w-full bg-white/[0.03] border border-white/[0.06] focus:border-white/40 text-white text-sm ${altura} rounded-xl px-3 transition-all outline-none`}
+            className="min-w-0 flex-1 !bg-transparent !border-0 !shadow-none !p-0 !h-auto text-sm text-white outline-none"
           />
           <button
             type="button"
             onClick={() => onChange(itens.filter((_, j) => j !== i))}
-            className="shrink-0 text-white/30 transition-colors hover:text-white/70"
+            className="shrink-0 text-white/25 opacity-0 transition-all hover:text-white/70 group-hover:opacity-100 focus:opacity-100"
             title="Remover item"
           >
             <CloseCircle size={16} />
           </button>
         </div>
       ))}
-      <div className="flex items-center gap-2">
-        <Add size={16} className="shrink-0 text-white/35" />
+      <div className="flex h-10 items-center gap-3 rounded-xl border border-dashed border-white/[0.12] px-3 transition-colors hover:border-white/25 focus-within:border-solid focus-within:border-white/40">
+        <Add size={18} className="shrink-0 text-white/40" />
         <input
           ref={campoNovo}
           value={novo}
@@ -56,10 +55,11 @@ export function EditorChecklist({
             if (e.key === "Enter") { e.preventDefault(); e.stopPropagation(); adicionar(); }
           }}
           onBlur={adicionar}
-          placeholder={itens.length ? "Adicionar outro item" : "Adicionar item (Enter para o próximo)"}
-          className={`w-full bg-white/[0.03] border border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/30 text-sm ${altura} rounded-xl px-3 transition-all outline-none`}
+          placeholder={itens.length ? "Adicionar outro item" : "Adicionar item"}
+          className="min-w-0 flex-1 !bg-transparent !border-0 !shadow-none !p-0 !h-auto text-sm text-white placeholder:text-white/35 outline-none"
         />
       </div>
+      {itens.length === 0 && <p className="px-1 text-[11px] text-white/30">Enter adiciona e já abre o próximo.</p>}
     </div>
   );
 }
