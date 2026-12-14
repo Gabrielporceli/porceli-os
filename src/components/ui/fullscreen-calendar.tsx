@@ -199,6 +199,8 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
           deixando "pontas" escuras nos 4 cantos (o recorte entre a curva do
           card e o canto quadrado do clip). O card interno já se auto-clipa. */}
       <div className="lg:flex lg:flex-auto lg:flex-col min-h-0">
+        {/* Curvas concêntricas: raio do quadro (24px) = raio da célula + respiro
+              (18 + 6 no desktop, 10 + 14 no celular). Senão sobra um trecho reto no canto. */}
         <div className="surface-flat no-elevation rounded-3xl overflow-hidden flex flex-col h-full isolate">
           {/* Compacto: alterna entre o mês inteiro e só a semana do dia escolhido. */}
           {compacto && (
@@ -250,7 +252,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                     <div
                       onClick={() => escolherDia(day)}
                       className={cn(
-                        "relative h-full rounded-2xl border flex flex-col cursor-pointer transition-[background-color,filter,border-color] duration-300 overflow-hidden hover:brightness-125 group",
+                        "relative h-full rounded-[18px] max-lg:rounded-[10px] border flex flex-col cursor-pointer transition-[background-color,filter,border-color] duration-300 overflow-hidden hover:brightness-125 group",
                         compacto && "items-center justify-center gap-1",
                         selected ? "border-white/60 ring-1 ring-white/25"
                           : today ? "border-white/35"
