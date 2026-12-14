@@ -31,7 +31,7 @@ function Dica({ active, payload, formatar }: any) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload as Ponto;
   return (
-    <div className="rounded-lg border border-white/10 bg-[#2F2D2E] px-2.5 py-1.5 text-xs shadow-xl">
+    <div className="whitespace-nowrap rounded-xl border border-white/10 bg-[#2F2D2E] shadow-xl px-2.5 py-1.5 text-xs">
       {p.label && <span className="text-white/50">{p.label} · </span>}
       <span className="font-semibold text-white">{formatar ? formatar(p.value) : p.value.toFixed(1)}</span>
     </div>
@@ -94,8 +94,12 @@ export function MiniSparklineCard({
             <Tooltip
               content={<Dica formatar={formatar} />}
               cursor={{ stroke: 'rgba(255,255,255,0.15)', strokeWidth: 1 }}
+              // Fica DENTRO da área do gráfico (o card corta o que passa da borda):
+              // presa no topo da curva e sem sair pelos lados.
               wrapperStyle={{ outline: 'none', zIndex: 20 }}
-              allowEscapeViewBox={{ x: false, y: true }}
+              position={{ y: 0 }}
+              allowEscapeViewBox={{ x: false, y: false }}
+              offset={12}
             />
             <Area
               type="monotone"
