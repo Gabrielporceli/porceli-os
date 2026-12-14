@@ -16,7 +16,7 @@ function proximaOcorrencia(data: string, tipo: Recorrencia): string {
   return d.toISOString().split("T")[0];
 }
 
-async function criarAtividade(a: { titulo: string; data: string; hora?: string; cliente?: string; recorrencia?: Recorrencia; reuniao_meet?: boolean }) {
+async function criarAtividade(a: { titulo: string; data: string; hora?: string; cliente?: string; recorrencia?: Recorrencia; reuniao_meet?: boolean; checklist?: string[] }) {
   exigir(a.titulo?.trim(), "Título obrigatório.");
   exigir(a.data, "Data obrigatória (YYYY-MM-DD).");
   if (a.reuniao_meet) {
@@ -31,8 +31,26 @@ async function criarAtividade(a: { titulo: string; data: string; hora?: string; 
   const r = await invocar("notion-tasks", {
     action: "CREATE_TASK", title: a.titulo, dueDate: a.data + (a.hora ? `T${a.hora}:00-03:00` : ""),
     client: a.cliente ?? "", recurrence: a.recorrencia ? ROTULO[a.recorrencia] : undefined,
+    checklist: Array.isArray(a.checklist) ? a.checklist : undefined,
   });
-  return { passos: ["tarefa criada no Notion"], resposta: r };
+  const passos = ["tarefa criada no Notion"];
+  if (Array.isArray(a.checklist) && a.checklist.length) passos.push(`checklist com ${a.checklist.length} itens`);
+  return { passos, tarefa_id: r?.id ?? null };
+}
+
+async function checklistAtividade(a: { tarefa_id: string }) {
+  exigir(a.tarefa_id, "tarefa_id é obrigatório");
+  const r = await invocar("notion-tasks", { action: "GET_CHECKLIST", task_id: a.tarefa_id });
+  // deno-lint-ignore no-explicit-any
+  const itens = (r?.itens ?? []) as any[];
+  return { itens, feitos: `${itens.filter((i) => i.feito).length} de ${itens.length}` };
+}
+
+async function marcarItemChecklist(a: { tarefa_id: string; item: string; feito?: boolean }) {
+  exigir(a.tarefa_id, "tarefa_id é obrigatório");
+  exigir(a.item?.trim(), "item é obrigatório (o texto do item, ou parte dele)");
+  await invocar("notion-tasks", { action: "SET_CHECKLIST_ITEM", task_id: a.tarefa_id, item: a.item, checked: a.feito !== false });
+  return checklistAtividade({ tarefa_id: a.tarefa_id });
 }
 
 async function editarAtividade(a: {
@@ -132,12 +150,23 @@ export const AGENDA: Record<string, Ferramenta> = {
     executar: listarAgenda,
   },
   criar_atividade: {
-    description: "Cria uma atividade como a tela Calendário: sem reunião vira tarefa no Notion (com cliente e recorrência opcionais); com reuniao_meet: true vira evento de 1 h no Google Agenda com link do Meet. Fuso de São Paulo.",
+    description: "Cria uma atividade como a tela Calendário: sem reunião vira tarefa no Notion (com cliente, recorrência e checklist opcionais; devolve tarefa_id); com reuniao_meet: true vira evento de 1 h no Google Agenda com link do Meet. Fuso de São Paulo.",
     inputSchema: parametros({
       titulo: { type: "string" }, data: { type: "string", description: "YYYY-MM-DD" }, hora: { type: "string", description: "HH:mm" },
       cliente: { type: "string", description: "Nome do cliente (etiqueta no Notion)." }, recorrencia, reuniao_meet: { type: "boolean" },
+      checklist: { type: "array", items: { type: "string" }, description: "Itens para marcar dentro da tarefa (só tarefa do Notion)." },
     }, ["titulo", "data"]),
     executar: criarAtividade,
+  },
+  checklist_atividade: {
+    description: "Checklist de uma tarefa do Notion: itens, quais estão feitos e o total (ex.: 2 de 5).",
+    inputSchema: parametros({ tarefa_id: { type: "string" } }, ["tarefa_id"]),
+    executar: checklistAtividade,
+  },
+  marcar_item_checklist: {
+    description: "Marca (ou desmarca, feito: false) um item do checklist de uma tarefa do Notion. item = o texto do item ou parte dele, sem diferença de maiúscula e acento.",
+    inputSchema: parametros({ tarefa_id: { type: "string" }, item: { type: "string" }, feito: { type: "boolean" } }, ["tarefa_id", "item"]),
+    executar: marcarItemChecklist,
   },
   editar_atividade: {
     description: "Edita evento do Google (tipo google: título, data+hora) ou tarefa do Notion (tipo notion: título, data/hora, cliente, recorrência, status).",

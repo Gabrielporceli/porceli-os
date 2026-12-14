@@ -55,6 +55,8 @@ const ROTULOS: Record<string, string> = {
   criar_atividade: "Criou atividade",
   editar_atividade: "Editou atividade",
   concluir_tarefa: "Concluiu tarefa",
+  checklist_atividade: "Consultou o checklist",
+  marcar_item_checklist: "Marcou item do checklist",
   excluir_atividade: "Excluiu atividade",
   criar_nota: "Criou nota",
   editar_nota: "Editou nota",

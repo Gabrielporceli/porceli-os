@@ -6,6 +6,34 @@ const corsHeaders = {
   'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
 }
 
+/** Checklist: até 30 itens de texto, cada um com até 200 caracteres. */
+function limparChecklist(v: unknown): string[] {
+  if (!Array.isArray(v)) return []
+  return v.map((x) => String(x ?? '').trim().slice(0, 200)).filter(Boolean).slice(0, 30)
+}
+
+function blocoToDo(texto: string) {
+  return { object: 'block', type: 'to_do', to_do: { rich_text: [{ type: 'text', text: { content: texto } }], checked: false } }
+}
+
+const normalizar = (t: string) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim()
+
+/** Os blocos "to-do" da página da tarefa, na ordem (até 100). */
+async function lerChecklist(token: string, pageId: string): Promise<{ id: string; texto: string; feito: boolean }[]> {
+  const r = await fetch(`https://api.notion.com/v1/blocks/${pageId}/children?page_size=100`, {
+    headers: { 'Authorization': `Bearer ${token}`, 'Notion-Version': '2022-06-28' },
+  })
+  const d = await r.json()
+  if (d.object === 'error') throw new Error(d.message)
+  return (d.results ?? [])
+    .filter((b: any) => b.type === 'to_do')
+    .map((b: any) => ({
+      id: b.id,
+      texto: (b.to_do?.rich_text ?? []).map((t: any) => t.plain_text ?? t.text?.content ?? '').join(''),
+      feito: !!b.to_do?.checked,
+    }))
+}
+
 function extractTitle(properties: any): string {
   for (const key of Object.keys(properties)) {
     const prop = properties[key]
@@ -184,6 +212,7 @@ serve(async (req) => {
       
       // Ação de criar tarefa
       if (body.action === 'CREATE_TASK') {
+        const checklist = limparChecklist(body.checklist)
         try {
           const dbRes = await fetch(`https://api.notion.com/v1/databases/${databaseId}`, {
             headers: {
@@ -239,19 +268,58 @@ serve(async (req) => {
             },
             body: JSON.stringify({
               parent: { database_id: databaseId },
-              properties
+              properties,
+              // Checklist (14/12/2026): itens "to-do" dentro da página da tarefa.
+              ...(checklist.length ? { children: checklist.map(blocoToDo) } : {}),
             })
           })
           const createData = await createRes.json()
           if (createData.object === 'error') throw new Error(createData.message)
 
-          return new Response(JSON.stringify({ success: true }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+          return new Response(JSON.stringify({ success: true, id: createData.id }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
         } catch (e: any) {
           return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
         }
       }
 
       // Ação de atualizar tarefa
+      // Checklist da tarefa: os blocos "to-do" da página, na ordem.
+      if (body.action === 'GET_CHECKLIST' && body.task_id) {
+        try {
+          const itens = await lerChecklist(notionToken, String(body.task_id))
+          return new Response(JSON.stringify({ itens }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        } catch (e: any) {
+          return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        }
+      }
+
+      // Marca ou desmarca um item: pelo id do bloco (tela) ou pelo texto do item (robôs e agentes; parte do texto basta,
+      // sem diferença de maiúscula e acento).
+      if (body.action === 'SET_CHECKLIST_ITEM' && (body.block_id || (body.task_id && body.item))) {
+        try {
+          let blockId = body.block_id ? String(body.block_id) : null
+          if (!blockId) {
+            const itens = await lerChecklist(notionToken, String(body.task_id))
+            const alvo = normalizar(String(body.item))
+            const achados = itens.filter((i) => normalizar(i.texto).includes(alvo))
+            if (achados.length !== 1) {
+              throw new Error(achados.length ? `mais de um item com "${body.item}"` : `item não encontrado: "${body.item}". Itens: ${itens.map((i) => i.texto).join(" | ")}`)
+            }
+            blockId = achados[0].id
+          }
+          const r = await fetch(`https://api.notion.com/v1/blocks/${blockId}`, {
+            method: 'PATCH',
+            headers: { 'Authorization': `Bearer ${notionToken}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' },
+            body: JSON.stringify({ to_do: { checked: body.checked !== false } }),
+          })
+          const d = await r.json()
+          if (d.object === 'error') throw new Error(d.message)
+          return new Response(JSON.stringify({ success: true, id: blockId, feito: body.checked !== false }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        } catch (e: any) {
+          return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        }
+      }
+
       if (body.action === 'UPDATE_TASK' && body.task_id) {
         let updateRes;
         
