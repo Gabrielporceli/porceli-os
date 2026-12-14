@@ -9,9 +9,9 @@ import { DeconstructedCard } from "@/components/ui/deconstructed-card";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 
 import { Loader2, GripVertical, Save } from 'lucide-react';
-import { Add, ArrowLeft2, ArrowRight2, Book1, Calendar as CalendarIcon, Clock, Edit, ExportSquare, Lock, More2, Refresh, Repeat, Tag, TickCircle, Trash, Unlock, Warning2 } from 'iconsax-react';
+import { Add, ArrowDown2, ArrowLeft2, ArrowRight2, Book1, Calendar as CalendarIcon, Clock, Edit, ExportSquare, Lock, More2, Refresh, Repeat, Tag, TickCircle, Trash, Unlock, Warning2 } from 'iconsax-react';
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { DragDropContext, Droppable, Draggable, type DropResult } from "@hello-pangea/dnd";
 import { createPortal } from "react-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -248,6 +248,8 @@ export default function Calendar() {
   const [newEventTime, setNewEventTime] = useState("");
   const [newEventDate, setNewEventDate] = useState("");
   const [createMeetLink, setCreateMeetLink] = useState(false);
+  // Modal do dia: lista de concluídas aberta ou recolhida.
+  const [mostrarConcluidas, setMostrarConcluidas] = useState(true);
   const [creatingEvent, setCreatingEvent] = useState(false);
   const [newEventClient, setNewEventClient] = useState("");
   // Checklist da tarefa nova, item a item (vira "to-do" dentro da tarefa do Notion).
@@ -1207,7 +1209,7 @@ export default function Calendar() {
       {/* Modal do Dia Selecionado */}
       <Dialog open={selectedDay !== null} onOpenChange={(open) => !open && setSelectedDay(null)}>
         <DialogContent
-          className="sm:max-w-[820px] h-[85vh] text-white !overflow-hidden"
+          className="sm:max-w-[880px] h-[85vh] text-white !overflow-hidden"
           chip={
             <DialogTitle className="truncate font-semibold tracking-tight">
               {selectedDay} de {MONTHS[currentDate.getMonth()]}
@@ -1348,20 +1350,37 @@ export default function Calendar() {
                 return <p className="text-sm text-white/50 text-center py-4">Nenhum evento neste dia.</p>;
               }
 
+              // A fazer em cima (cards, arrastáveis); concluídas embaixo, em linhas compactas.
+              const statusDe = (item: any): 'done' | 'ongoing' | 'pending' =>
+                item.status === 'Realizado' || item.status === 'done' || isPastMeeting(item)
+                  ? 'done'
+                  : item.status === 'Em andamento' || isOngoing(item) ? 'ongoing' : 'pending';
+              const pendentes = sortedItems.filter((i) => statusDe(i) !== 'done');
+              const concluidos = sortedItems.filter((i) => statusDe(i) === 'done');
+
               const handleDragEnd = (result: DropResult) => {
                 if (!result.destination) return;
-                const reordered = [...sortedItems];
+                const reordered = [...pendentes];
                 const [moved] = reordered.splice(result.source.index, 1);
                 reordered.splice(result.destination.index, 0, moved);
-                saveActivityOrder(key, reordered.map(i => i.id));
+                saveActivityOrder(key, [...reordered, ...concluidos].map(i => i.id));
               };
 
               return (
+                <>
+                <p className="mb-3 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                  A fazer · {pendentes.length}
+                </p>
+                {pendentes.length === 0 && (
+                  <p className="mb-2 flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-4 py-3 text-sm text-white/55">
+                    <TickCircle size={16} variant="Bold" className="text-green-400" /> Tudo feito por hoje.
+                  </p>
+                )}
                 <DragDropContext onDragEnd={handleDragEnd}>
                   <Droppable droppableId="day-activities">
                     {(provided) => (
                       <div ref={provided.innerRef} {...provided.droppableProps} className="space-y-3">
-                        {sortedItems.map((item, index) => (
+                        {pendentes.map((item, index) => (
                           <Draggable key={item.id} draggableId={item.id} index={index}>
                             {(prov, snapshot) => {
                               const cardStatus: 'done' | 'ongoing' | 'pending' =
@@ -1452,15 +1471,12 @@ export default function Calendar() {
                           <span className="text-xs font-bold text-white">{formatTime(item.time)}</span>
                         </div>
                       )}
-                      <div className="flex min-w-0 items-center gap-1.5">
-                        <Tag className="w-3.5 h-3.5 flex-shrink-0 text-white/50" />
-                        <span className={cn(
-                          "truncate max-w-[200px] text-xs font-semibold",
-                          nomeCliente ? "text-white/80" : "text-white/45"
-                        )}>
-                          {nomeCliente || 'Sem cliente'}
-                        </span>
-                      </div>
+                      {nomeCliente && (
+                        <div className="flex min-w-0 items-center gap-1.5">
+                          <Tag className="w-3.5 h-3.5 flex-shrink-0 text-white/50" />
+                          <span className="truncate max-w-[220px] text-xs font-semibold text-white/80">{nomeCliente}</span>
+                        </div>
+                      )}
                     </div>
                     {item.type === 'notion' && cardStatus !== 'done' && <ProximoItemChecklist taskId={item.id} />}
                   </DeconstructedCard>
@@ -1475,99 +1491,166 @@ export default function Calendar() {
                     )}
                   </Droppable>
                 </DragDropContext>
+                {concluidos.length > 0 && (
+                  <div className="mt-6">
+                    <button
+                      type="button"
+                      onClick={() => setMostrarConcluidas((v) => !v)}
+                      className="flex w-full items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 transition-colors hover:text-white/70"
+                    >
+                      Concluídas · {concluidos.length}
+                      <ArrowDown2 size={12} className={cn("transition-transform duration-300", !mostrarConcluidas && "-rotate-90")} />
+                    </button>
+                    <AnimatePresence initial={false}>
+                    {mostrarConcluidas && (
+                      <motion.div
+                        key="concluidas"
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                      <div className="space-y-1.5 pt-2.5">
+                        {concluidos.map((item, n) => {
+                          const cliente = (item as any).clients?.length > 0 ? (item as any).clients.join(', ') : (item as any).client;
+                          return (
+                            <motion.button
+                              type="button"
+                              key={item.id}
+                              initial={{ opacity: 0, y: -6 }}
+                              animate={{ opacity: 1, y: 0 }}
+                              transition={{ duration: 0.25, ease: "easeOut", delay: 0.05 + n * 0.045 }}
+                              onClick={() => { setEditingItem(item); setIsEditActivityModalOpen(true); }}
+                              className="flex w-full items-center gap-3 rounded-xl border border-white/[0.04] bg-white/[0.02] px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.05]"
+                            >
+                              <TickCircle size={16} variant="Bold" className="shrink-0 text-green-400/80" />
+                              <span className="min-w-0 flex-1 truncate text-sm text-white/50 line-through decoration-white/20">{item.title}</span>
+                              {item.time && !(item as any).isAllDay && (
+                                <span className="shrink-0 text-[11px] font-semibold text-white/35">{formatTime(item.time)}</span>
+                              )}
+                              {cliente && <span className="max-w-[130px] shrink-0 truncate text-[11px] font-semibold text-white/35">{cliente}</span>}
+                            </motion.button>
+                          );
+                        })}
+                      </div>
+                      </motion.div>
+                    )}
+                    </AnimatePresence>
+                  </div>
+                )}
+                </>
               );
             })()}
             </div>
             </div>
 
-            {/* Direita: formulário + trancar dia */}
-            <div className="w-full md:w-[300px] shrink-0 md:overflow-y-auto custom-scrollbar p-4 md:p-5 flex flex-col gap-4">
-
-              {/* Trancar dia */}
-              <div className={`flex items-center justify-between p-3 rounded-xl border transition-all ${selectedDay && isDayLocked(selectedDay) ? 'bg-red-500/10 border-red-500/30' : 'bg-white/[0.03] border-white/[0.05]'}`}>
-                <div className="flex items-center gap-2">
-                  {selectedDay && isDayLocked(selectedDay)
-                    ? <Lock className="w-4 h-4 text-red-400" />
-                    : <Unlock className="w-4 h-4 text-white/60" />}
-                  <span className={`text-xs font-bold uppercase tracking-wider ${selectedDay && isDayLocked(selectedDay) ? 'text-red-400' : 'text-white/70'}`}>
-                    {selectedDay && isDayLocked(selectedDay) ? 'Dia Trancado' : 'Trancar Dia'}
-                  </span>
-                </div>
-                <Switch
-                  checked={selectedDay ? isDayLocked(selectedDay) : false}
-                  onCheckedChange={() => selectedDay && toggleLockDay(selectedDay)}
-                  className="scale-75"
-                />
+            {/* Direita: formulário (rótulo em cima de cada campo, sem caixas dentro de caixas) */}
+            <div className="w-full md:w-[330px] shrink-0 md:overflow-y-auto custom-scrollbar p-4 md:p-5 flex flex-col gap-5">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-sm font-semibold text-white/90">
+                  {createMeetLink ? "Novo evento no Google" : "Nova atividade"}
+                </p>
+                <label
+                  className={cn(
+                    "flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pl-2.5 pr-1 text-[10px] font-bold uppercase tracking-wider transition-[color,background-color,border-color] duration-300",
+                    selectedDay && isDayLocked(selectedDay)
+                      ? "border-red-500/30 bg-red-500/10 text-red-400"
+                      : "border-white/[0.08] text-white/50 hover:text-white/80"
+                  )}
+                  title="Trancar o dia bloqueia novas atividades"
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={selectedDay && isDayLocked(selectedDay) ? "trancado" : "aberto"}
+                      initial={{ opacity: 0, y: 4, filter: "blur(2px)" }}
+                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+                      exit={{ opacity: 0, y: -4, filter: "blur(2px)" }}
+                      transition={{ duration: 0.2, ease: "easeOut" }}
+                      className="flex items-center gap-1.5"
+                    >
+                      {selectedDay && isDayLocked(selectedDay) ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
+                      {selectedDay && isDayLocked(selectedDay) ? "Trancado" : "Trancar dia"}
+                    </motion.span>
+                  </AnimatePresence>
+                  <Switch
+                    checked={selectedDay ? isDayLocked(selectedDay) : false}
+                    onCheckedChange={() => selectedDay && toggleLockDay(selectedDay)}
+                    className="scale-[0.6] -my-1"
+                  />
+                </label>
               </div>
 
-              {/* Formulário */}
-              <div className={`space-y-3 ${selectedDay && isDayLocked(selectedDay) ? 'opacity-40 pointer-events-none grayscale' : ''}`}>
-                <p className="text-[10px] font-bold text-white/60 uppercase tracking-[0.15em]">
-                  {createMeetLink ? "Novo evento no Google" : "Nova tarefa no Notion"}
-                </p>
+              <div className={`flex flex-col gap-4 transition-[opacity,filter] duration-500 ${selectedDay && isDayLocked(selectedDay) ? 'opacity-40 pointer-events-none grayscale' : ''}`}>
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Título</label>
+                  <input
+                    type="text"
+                    placeholder="O que precisa ser feito"
+                    className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/30 h-10 rounded-xl px-3.5 transition-all outline-none text-sm"
+                    value={newEventTitle}
+                    onChange={(e) => setNewEventTitle(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleCreateActivity(false)}
+                  />
+                </div>
 
-                <input
-                  type="text"
-                  placeholder="Título da atividade"
-                  className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/35 h-10 rounded-xl px-3 transition-all outline-none text-sm"
-                  value={newEventTitle}
-                  onChange={(e) => setNewEventTitle(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleCreateActivity(false)}
-                />
+                <div className="grid grid-cols-2 gap-3">
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Horário</label>
+                    <TimePicker value={newEventTime} onChange={(time) => setNewEventTime(time)} />
+                  </div>
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Repetir</label>
+                    <Select value={recurrenceType || "none"} onValueChange={(val) => setRecurrenceType(val === "none" ? "" as any : val as any)}>
+                      <SelectTrigger className="w-full bg-white/[0.03] border-white/[0.08] text-white/80 h-10 rounded-xl text-sm">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        <SelectItem value="none">Nunca</SelectItem>
+                        <SelectItem value="daily">Diária</SelectItem>
+                        <SelectItem value="weekly">Semanal</SelectItem>
+                        <SelectItem value="biweekly">Quinzenal</SelectItem>
+                        <SelectItem value="monthly">Mensal</SelectItem>
+                      </SelectContent>
+                    </Select>
+                  </div>
+                </div>
 
-                <TimePicker value={newEventTime} onChange={(time) => setNewEventTime(time)} />
-
-                <input
-                  type="text"
-                  placeholder="Cliente (opcional)"
-                  className="w-full bg-white/[0.03] border border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/35 h-10 rounded-xl px-3 transition-all outline-none text-sm"
-                  value={newEventClient}
-                  onChange={(e) => setNewEventClient(e.target.value)}
-                  onKeyDown={(e) => e.key === 'Enter' && handleCreateActivity(false)}
-                />
+                <div className="space-y-1.5">
+                  <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Cliente</label>
+                  <input
+                    type="text"
+                    placeholder="Opcional"
+                    className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/30 h-10 rounded-xl px-3.5 transition-all outline-none text-sm"
+                    value={newEventClient}
+                    onChange={(e) => setNewEventClient(e.target.value)}
+                    onKeyDown={(e) => e.key === 'Enter' && handleCreateActivity(false)}
+                  />
+                </div>
 
                 {!createMeetLink && (
-                  <div className="space-y-1.5 p-3 bg-white/[0.03] border border-white/[0.05] rounded-xl">
-                    <label className="text-[10px] font-bold text-white/60 uppercase tracking-[0.2em]">Checklist (opcional)</label>
-                    <EditorChecklist itens={newEventChecklist} onChange={setNewEventChecklist} compacto />
+                  <div className="space-y-1.5">
+                    <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Checklist</label>
+                    <EditorChecklist itens={newEventChecklist} onChange={setNewEventChecklist} />
                   </div>
                 )}
 
-                <div className="space-y-1.5 p-3 bg-white/[0.03] border border-white/[0.05] rounded-xl">
-                  <label className="text-[10px] font-bold text-white/60 uppercase tracking-[0.2em]">Recorrência</label>
-                  <Select value={recurrenceType || "none"} onValueChange={(val) => setRecurrenceType(val === "none" ? "" as any : val as any)}>
-                    <SelectTrigger className="w-full bg-white/[0.03] border-white/[0.08] text-white/80 h-9 text-sm">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="none">Nunca</SelectItem>
-                      <SelectItem value="daily">Diária</SelectItem>
-                      <SelectItem value="weekly">Semanal</SelectItem>
-                      <SelectItem value="biweekly">Quinzenal</SelectItem>
-                      <SelectItem value="monthly">Mensal</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-
-                <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.05] rounded-xl">
-                  <div>
-                    <Label className="text-xs font-bold text-white/70 uppercase tracking-wider cursor-pointer" onClick={() => setCreateMeetLink(!createMeetLink)}>Google Meet</Label>
-                    <p className="text-white/50 text-[11px] mt-0.5">{createMeetLink ? "Evento com link Meet" : "Salvar no Notion"}</p>
-                  </div>
+                <label className="flex cursor-pointer items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+                  <span>
+                    <span className="block text-xs font-bold text-white/75">Reunião no Google Meet</span>
+                    <span className="block text-[11px] text-white/45">{createMeetLink ? "Cria o evento com link no Google Agenda" : "Desligado: salva como tarefa no Notion"}</span>
+                  </span>
                   <Switch checked={createMeetLink} onCheckedChange={setCreateMeetLink} />
-                </div>
+                </label>
 
-                <motion.div
+                <LiquidGlassButton
+                  tint="primary"
+                  disabled={creatingEvent || !newEventTitle.trim()}
+                  onClick={() => handleCreateActivity(false)}
+                  className="w-full h-11 text-xs font-bold uppercase tracking-widest"
                 >
-                  <LiquidGlassButton
-                    tint="primary"
-                    disabled={creatingEvent || !newEventTitle.trim()}
-                    onClick={() => handleCreateActivity(false)}
-                    className="w-full h-10 text-xs font-bold uppercase tracking-widest"
-                  >
-                    {creatingEvent ? <Loader2 className="w-4 h-4 animate-spin" /> : "Adicionar"}
-                  </LiquidGlassButton>
-                </motion.div>
+                  {creatingEvent ? <Loader2 className="w-4 h-4 animate-spin" /> : "Adicionar"}
+                </LiquidGlassButton>
               </div>
             </div>
 

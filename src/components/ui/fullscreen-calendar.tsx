@@ -237,22 +237,20 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                 // Na visão por semana nenhum dia é "de fora": a semana pode cruzar o mês.
                 const outside = !semana && !isSameMonth(day, firstDayCurrentMonth);
 
-                // Intensidade do roxo conforme a quantidade de atividades.
-                // Roxo escuro da marca (#6829c0) com rampa forte: níveis nítidos
-                // e dias cheios em roxo sólido, destacando-se do fundo.
+                // Cor chapada por nível (como um mapa de calor): mais atividades, roxo
+                // mais forte. Tons sólidos tirados do roxo da marca (#6829c0).
                 const bg =
                   count === 0 ? "rgba(255,255,255,0.05)" :
-                  count === 1 ? "rgba(104,41,192,0.45)" :
-                  count <= 3  ? "rgba(104,41,192,0.68)" :
-                  count <= 6  ? "rgba(104,41,192,0.90)" :
+                  count === 1 ? "#33284a" :
+                  count <= 3  ? "#432c6e" :
+                  count <= 6  ? "#552b96" :
                                 "#6829c0";
-
                 return (
                   <div key={day.toISOString()} className={cn(compacto ? (semana ? "min-h-[88px]" : "min-h-[54px]") : "", outside && "opacity-30 pointer-events-none")}>
                     <div
                       onClick={() => escolherDia(day)}
                       className={cn(
-                        "relative h-full rounded-2xl border flex flex-col cursor-pointer transition-all overflow-hidden hover:brightness-125 group",
+                        "relative h-full rounded-2xl border flex flex-col cursor-pointer transition-[background-color,filter,border-color] duration-300 overflow-hidden hover:brightness-125 group",
                         compacto && "items-center justify-center gap-1",
                         selected ? "border-white/60 ring-1 ring-white/25"
                           : today ? "border-white/35"
@@ -260,6 +258,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                       )}
                       style={{ background: bg }}
                     >
+                      <div className={cn("relative z-[1] flex h-full flex-col", compacto && "items-center justify-center gap-1")}>
                       {compacto ? (
                         <>
                           <span className={cn("text-base font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/65")}>
@@ -324,6 +323,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                       </div>
                       </>
                       )}
+                      </div>
                     </div>
                   </div>
                 );
