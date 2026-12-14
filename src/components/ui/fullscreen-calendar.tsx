@@ -240,7 +240,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                 // O roxo enche o quadrado de baixo para cima conforme a quantidade
                 // de atividades: 10 ou mais = cheio. Fundo do dia sempre neutro.
                 const DIA_CHEIO = 10;
-                const enchimento = count === 0 ? 0 : Math.max(0.12, Math.min(count / DIA_CHEIO, 1));
+                const enchimento = count === 0 ? 0 : Math.max(0.2, Math.min(count / DIA_CHEIO, 1));
 
                 return (
                   <div key={day.toISOString()} className={cn(compacto ? (semana ? "min-h-[88px]" : "min-h-[54px]") : "", outside && "opacity-30 pointer-events-none")}>
@@ -253,18 +253,42 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                           : today ? "border-white/35"
                           : "border-white/[0.06]"
                       )}
-                      style={{ background: "rgba(255,255,255,0.05)" }}
+                      style={{ background: enchimento > 0 ? "rgba(14,10,24,0.85)" : "rgba(255,255,255,0.05)" }}
                     >
                       {enchimento > 0 && (
-                        <div
-                          aria-hidden
-                          className="pointer-events-none absolute inset-x-0 bottom-0 transition-[height] duration-500 ease-out"
-                          style={{
-                            height: `${enchimento * 100}%`,
-                            background: "linear-gradient(to top, #6829c0 0%, rgba(118,52,214,0.82) 55%, rgba(132,72,230,0.45) 100%)",
-                            boxShadow: enchimento < 1 ? "inset 0 1px 0 rgba(255,255,255,0.18)" : undefined,
-                          }}
-                        />
+                        <>
+                          {/* Brilho que sobe da borda de baixo (altura = quantidade de atividades),
+                              com a borda inferior acesa e um quadriculado leve no centro. */}
+                          <div
+                            aria-hidden
+                            className="pointer-events-none absolute inset-0 rounded-[inherit] transition-[box-shadow,background] duration-500"
+                            style={{
+                              // Luz na própria borda (acompanha a curva dos cantos): fina e quase branca
+                              // embaixo, um halo roxo que sobe pelas laterais conforme a quantidade,
+                              // e uma névoa baixa no centro.
+                              background: `radial-gradient(90% ${Math.round(25 + enchimento * 45)}% at 50% 100%, rgba(124,58,237,${(0.28 + 0.3 * enchimento).toFixed(2)}) 0%, transparent 100%)`,
+                              boxShadow: [
+                                "inset 0 0 0 1px rgba(196,160,255,0.10)",
+                                `inset 0 0 ${Math.round(8 + 14 * enchimento)}px rgba(124,58,237,${(0.18 + 0.3 * enchimento).toFixed(2)})`,
+                                `inset 0 -${Math.round(10 + 60 * enchimento)}px ${Math.round(18 + 50 * enchimento)}px -${Math.round(12 + 40 * enchimento)}px rgba(118,52,230,0.95)`,
+                                "inset 0 -9px 12px -6px rgba(170,120,255,0.95)",
+                                "inset 0 -3px 3px -1px rgba(238,226,255,0.95)",
+                              ].join(", "),
+                            }}
+                          />
+                          <div
+                            aria-hidden
+                            className="pointer-events-none absolute inset-0"
+                            style={{
+                              backgroundImage: "linear-gradient(rgba(200,170,255,0.5) 1px, transparent 1px), linear-gradient(90deg, rgba(200,170,255,0.5) 1px, transparent 1px)",
+                              backgroundSize: "16px 16px",
+                              backgroundPosition: "center bottom",
+                              opacity: 0.18 + 0.22 * enchimento,
+                              WebkitMaskImage: "radial-gradient(ellipse 55% 60% at 50% 72%, #000 0%, transparent 100%)",
+                              maskImage: "radial-gradient(ellipse 55% 60% at 50% 72%, #000 0%, transparent 100%)",
+                            }}
+                          />
+                        </>
                       )}
                       <div className={cn("relative z-[1] flex h-full flex-col", compacto && "items-center justify-center gap-1")}>
                       {compacto ? (
