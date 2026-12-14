@@ -281,7 +281,10 @@ export default function LeadsKanban() {
   };
 
   const isInteractiveTarget = (target: EventTarget | null) => {
-    if (!(target instanceof HTMLElement)) return false;
+    // Element, não HTMLElement: o clique costuma cair no <svg> do ícone, que
+    // não é HTMLElement. Antes isso virava "fundo", o pan capturava o ponteiro
+    // e o clique nunca chegava ao botão (o menu da coluna não abria).
+    if (!(target instanceof Element)) return false;
     return !!target.closest(
       [
         "button",
