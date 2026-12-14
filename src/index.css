@@ -523,6 +523,15 @@ button:focus-visible,
   .modal-legivel textarea::placeholder {
     color: rgba(255, 255, 255, 0.4);
   }
+  /* Foco no roxo da marca (padrão do design system). A regra acima tem
+     especificidade maior que os focus: do Tailwind, então o foco precisa
+     morar aqui, senão o campo nunca muda de borda dentro de modal. */
+  .modal-legivel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+  .modal-legivel textarea:focus,
+  .modal-legivel button[role="combobox"][data-state="open"],
+  .modal-legivel button[role="combobox"]:focus-visible {
+    border-color: #6829c0;
+  }
 
   /* Claro: quebra o ritmo dos escuros. Texto no cinza da paleta. */
   .surface-light {
