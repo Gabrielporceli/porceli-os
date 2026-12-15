@@ -138,7 +138,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
   return (
     <div className="flex flex-1 flex-col">
       {/* Calendar Header */}
-      <div className="flex flex-col space-y-4 p-4 md:flex-row md:items-center md:justify-between md:space-y-0 lg:flex-none border-b border-white/5">
+      <div className="flex flex-col space-y-4 p-4 md:flex-row md:items-center md:justify-between md:space-y-0 lg:flex-none">
         {/* Celular: a cápsula de navegação fica à esquerda e o mês à direita,
             na mesma linha (o mês nem aparecia: era `hidden sm:block`). */}
         <div className="flex items-center justify-between gap-3 md:justify-start md:gap-4">
@@ -199,6 +199,8 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
           deixando "pontas" escuras nos 4 cantos (o recorte entre a curva do
           card e o canto quadrado do clip). O card interno já se auto-clipa. */}
       <div className="lg:flex lg:flex-auto lg:flex-col min-h-0">
+        {/* Curvas concêntricas: raio do quadro (24px) = raio da célula + respiro
+              (18 + 6 no desktop, 10 + 14 no celular). Senão sobra um trecho reto no canto. */}
         <div className="surface-flat no-elevation rounded-3xl overflow-hidden flex flex-col h-full isolate">
           {/* Compacto: alterna entre o mês inteiro e só a semana do dia escolhido. */}
           {compacto && (
@@ -250,11 +252,10 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                     <div
                       onClick={() => escolherDia(day)}
                       className={cn(
-                        "relative h-full rounded-2xl border flex flex-col cursor-pointer transition-[background-color,filter,border-color] duration-300 overflow-hidden hover:brightness-125 group",
+                        "relative h-full rounded-[18px] max-lg:rounded-[10px] flex flex-col cursor-pointer transition-[background-color,filter] duration-300 overflow-hidden hover:brightness-125 group",
                         compacto && "items-center justify-center gap-1",
-                        selected ? "border-white/60 ring-1 ring-white/25"
-                          : today ? "border-white/35"
-                          : "border-white/[0.06]"
+                        // Sem contorno nem cor extra em nenhum dia: o dia escolhido
+                        // já se destaca pelos botões de trancar e de adicionar.
                       )}
                       style={{ background: bg }}
                     >
@@ -262,7 +263,9 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                       {compacto ? (
                         <>
                           <span className={cn("text-base font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/65")}>
-                            {format(day, "d")}
+                            <span className={cn(
+                            "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
+                          )}>{format(day, "d")}</span>
                           </span>
                           {isDayLocked?.(day) && (
                             <LockIcon size={8} className="absolute right-1 top-1 text-red-300" />
@@ -270,12 +273,14 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                         </>
                       ) : (
                       <>
-                      <header className="flex items-center justify-between px-2.5 pt-2 shrink-0">
+                                            <header className="flex items-center justify-between px-1.5 pt-1.5 pr-2.5 shrink-0">
                         <span className={cn(
                           "text-sm font-black tabular-nums",
                           selected ? "text-white" : today ? "text-white" : count > 0 ? "text-white" : "text-white/65"
                         )}>
-                          {format(day, "d")}
+                          <span className={cn(
+                            "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
+                          )}>{format(day, "d")}</span>
                         </span>
 
                         {isDayLocked?.(day) && !selected && (
