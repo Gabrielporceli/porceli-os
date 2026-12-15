@@ -4,37 +4,78 @@ import { supabase } from "@/integrations/supabase/client";
 /**
  * Checklists das tarefas do Notion, compartilhados entre o card do dia (próximo
  * item) e o modal de editar (lista inteira): marcar num lugar aparece no outro.
+ *
+ * Ler o checklist é uma chamada ao Notion por tarefa, e ela demora. Por isso:
+ * - o último checklist lido fica guardado no aparelho e aparece na hora;
+ * - o Calendário busca os do mês assim que carrega, antes de alguém abrir o dia;
+ * - cada tarefa é relida uma vez por sessão, em segundo plano, para pegar o que
+ *   mudou no Notion.
  */
 export type ItemChecklist = { id: string; texto: string; feito: boolean };
 
-let cache: Record<string, ItemChecklist[]> = {};
+const CHAVE = "porceli:checklists:v1";
+/** Teto do GET_CHECKLISTS por chamada (a função corta em 40). */
+const LOTE = 40;
+
+function lerGuardado(): Record<string, ItemChecklist[]> {
+  try {
+    const bruto = localStorage.getItem(CHAVE);
+    const dados = bruto ? JSON.parse(bruto) : null;
+    return dados && typeof dados === "object" ? dados : {};
+  } catch {
+    return {};
+  }
+}
+
+let cache: Record<string, ItemChecklist[]> = typeof localStorage === "undefined" ? {} : lerGuardado();
+/** Tarefas já relidas no Notion nesta sessão. */
+const frescos = new Set<string>();
 const pedidos = new Set<string>();
 const ouvintes = new Set<() => void>();
 
-const avisar = () => { cache = { ...cache }; ouvintes.forEach((f) => f()); };
+let gravacao: ReturnType<typeof setTimeout> | null = null;
+function guardar() {
+  if (gravacao) clearTimeout(gravacao);
+  gravacao = setTimeout(() => {
+    try { localStorage.setItem(CHAVE, JSON.stringify(cache)); } catch { /* cheio ou bloqueado: segue só em memória */ }
+  }, 500);
+}
+
+const avisar = () => { cache = { ...cache }; ouvintes.forEach((f) => f()); guardar(); };
 
 /** Tarefa ainda sendo salva no Notion (UI otimista): não tem página para ler. */
 export const tarefaProvisoria = (id: string) => id.startsWith("temp_");
 
 export function definirChecklist(taskId: string, itens: ItemChecklist[]) {
   cache[taskId] = itens;
+  frescos.add(taskId);
   avisar();
 }
 
-/** Busca, em uma chamada só, os checklists das tarefas que ainda não estão no cache. */
+/**
+ * Busca no Notion os checklists que ainda não foram relidos nesta sessão (ou
+ * todos, com `forcar`). O que já está guardado continua na tela enquanto isso.
+ */
 export async function carregarChecklists(ids: string[], forcar = false): Promise<boolean> {
-  const faltam = ids.filter((id) => !tarefaProvisoria(id) && (forcar || (!(id in cache) && !pedidos.has(id))));
+  const faltam = [...new Set(ids)].filter((id) => !tarefaProvisoria(id) && !pedidos.has(id) && (forcar || !frescos.has(id)));
   if (!faltam.length) return true;
   faltam.forEach((id) => pedidos.add(id));
   try {
-    const { data, error } = await supabase.functions.invoke("notion-tasks", {
-      body: { action: "GET_CHECKLISTS", task_ids: faltam },
-    });
-    if (error || data?.error) return false;
-    const listas = (data?.checklists ?? {}) as Record<string, ItemChecklist[]>;
-    for (const id of faltam) if (listas[id]) cache[id] = listas[id];
-    avisar();
-    return faltam.every((id) => listas[id]);
+    const lotes: string[][] = [];
+    for (let i = 0; i < faltam.length; i += LOTE) lotes.push(faltam.slice(i, i + LOTE));
+    let tudo = true;
+    for (const lote of lotes) {
+      const { data, error } = await supabase.functions.invoke("notion-tasks", {
+        body: { action: "GET_CHECKLISTS", task_ids: lote },
+      });
+      if (error || data?.error) { tudo = false; continue; }
+      const listas = (data?.checklists ?? {}) as Record<string, ItemChecklist[]>;
+      for (const id of lote) {
+        if (listas[id]) { cache[id] = listas[id]; frescos.add(id); } else tudo = false;
+      }
+      avisar();
+    }
+    return tudo;
   } finally {
     faltam.forEach((id) => pedidos.delete(id));
   }

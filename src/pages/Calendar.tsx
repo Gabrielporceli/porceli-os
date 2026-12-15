@@ -752,6 +752,20 @@ export default function Calendar() {
     if (googleConnected) fetchGoogleEvents();
   }, [currentDate, googleConnected]);
 
+  // Checklists do mês buscados assim que as tarefas chegam, antes de alguém
+  // abrir o dia: ler no Notion leva segundos, e esperar a abertura do modal
+  // deixava as etapas aparecendo bem depois do resto do card. Hoje primeiro,
+  // depois os dias mais próximos.
+  useEffect(() => {
+    const mes = `${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, "0")}`;
+    const hoje = Date.now();
+    const ids = notionTasks
+      .filter((t) => t.dueDate?.startsWith(mes) && !/realizad|conclu|done/i.test(t.status ?? ""))
+      .sort((a, b) => Math.abs(Date.parse(a.dueDate!) - hoje) - Math.abs(Date.parse(b.dueDate!) - hoje))
+      .map((t) => t.id);
+    if (ids.length) carregarChecklists(ids);
+  }, [notionTasks, currentDate]);
+
   const handleConnectGoogle = async () => {
     setConnectingGoogle(true);
     try {
