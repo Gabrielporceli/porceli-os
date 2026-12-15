@@ -427,6 +427,34 @@ button:focus-visible,
       0 14px 36px rgba(0, 0, 0, 0.26) !important;
   }
 
+  /* Menus suspensos (Select, seletor de horário): cinza sólido, borda fina,
+     sem o bevel do liquid glass. Raio 16px com respiro de 4px = itens 12px,
+     curvas concêntricas. */
+  .surface-menu {
+    background: #2F2D2E !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
+  }
+
+  /* REGRA DE CANTOS CONCÊNTRICOS em todo menu suspenso do sistema:
+     raio da caixa = raio do item + respiro. Caixa 16px, respiro 4px, item
+     12px. Vale para Select (listbox) e para Dropdown/Context/Menubar (menu),
+     mesmo que alguma tela passe outra classe de raio. */
+  [data-radix-popper-content-wrapper] > [role="menu"],
+  [data-radix-popper-content-wrapper] > [role="listbox"] {
+    border-radius: 1rem !important;
+  }
+  [data-radix-popper-content-wrapper] > [role="menu"] {
+    padding: 4px !important;
+  }
+  [role="menu"] [role="menuitem"],
+  [role="menu"] [role="menuitemcheckbox"],
+  [role="menu"] [role="menuitemradio"],
+  [role="listbox"] [role="option"] {
+    border-radius: 12px !important;
+  }
+
   .surface-flat {
     background: rgba(47, 45, 46, 0.72) !important;
   }
@@ -522,6 +550,14 @@ button:focus-visible,
   .modal-legivel input::placeholder,
   .modal-legivel textarea::placeholder {
     color: rgba(255, 255, 255, 0.4);
+  }
+  /* Foco: a borda só clareia (sem cor). A regra acima tem especificidade
+     maior que os focus: do Tailwind, então o foco precisa morar aqui. */
+  .modal-legivel input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):focus,
+  .modal-legivel textarea:focus,
+  .modal-legivel button[role="combobox"][data-state="open"],
+  .modal-legivel button[role="combobox"]:focus-visible {
+    border-color: rgba(255, 255, 255, 0.25);
   }
 
   /* Claro: quebra o ritmo dos escuros. Texto no cinza da paleta. */
@@ -1298,8 +1334,10 @@ button:focus-visible,
   font-size: 0.75rem !important;
 }
 
-/* Force text white for selection */
-[aria-selected="true"] {
+/* Texto branco no dia selecionado do calendário de datas. Era global e
+   deixava o item escolhido dos menus em branco, fora do tom dos outros. */
+.rdp [aria-selected="true"],
+.rdp-day_selected {
   color: white !important;
 }
 

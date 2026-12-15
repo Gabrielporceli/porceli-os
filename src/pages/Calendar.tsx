@@ -21,6 +21,12 @@ import { TimePicker } from "@/components/ui/time-picker";
 import { parseISO, format } from "date-fns";
 import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+
+// Padrão dos formulários em modal (o mesmo que .modal-legivel aplica no index.css):
+// rótulo 11px em maiúsculas a 70%, campo com fundo 6%, borda 12%; no foco a borda só clareia.
+const ROTULO_FORM = "text-[11px] font-bold uppercase tracking-widest text-white/70";
+const CAMPO_FORM = "h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white placeholder:text-white/40 transition-colors focus:border-white/25";
 import { Switch } from "@/components/ui/switch";
 import { ChecklistTarefa, ProximoItemChecklist } from "@/components/Calendar/ChecklistTarefa";
 import { carregarChecklists, definirChecklist } from "@/components/Calendar/checklistStore";
@@ -1199,10 +1205,14 @@ export default function Calendar() {
                   {event.clients && event.clients.length > 0 && (
                     <p className="text-white/70 text-xs mt-1 truncate">{event.clients[0]}</p>
                   )}
-                  <div className="flex items-center gap-1.5 mt-3 text-white/80">
-                    <Clock className="w-3.5 h-3.5 text-primary" />
-                    <span className="text-xs font-bold">{event.time || 'Dia todo'}</span>
-                  </div>
+                  {/* Sem horário (dia todo) não mostra nada; com horário, relógio no
+                      mesmo tom do texto (o roxo escuro sumia no fundo). */}
+                  {event.time && (
+                    <div className="flex items-center gap-1.5 mt-3 text-white/70">
+                      <Clock className="w-3.5 h-3.5" />
+                      <span className="text-xs font-bold">{event.time}</span>
+                    </div>
+                  )}
                   <div className="mt-3 h-1 rounded-full bg-white/10 overflow-hidden">
                     <div className={cn(
                       "h-full rounded-full",
@@ -1481,8 +1491,8 @@ export default function Calendar() {
                       {/* Hora só em atividade com horário; tarefa do dia não mostra nada. */}
                       {item.time && !item.isAllDay && (
                         <div className="flex items-center gap-1.5">
-                          <Clock className="w-3.5 h-3.5 text-primary" />
-                          <span className="text-xs font-bold text-white">{formatTime(item.time)}</span>
+                          <Clock className="w-3.5 h-3.5 text-white/50" />
+                          <span className="text-xs font-bold text-white/70">{formatTime(item.time)}</span>
                         </div>
                       )}
                       {nomeCliente && (
@@ -1562,7 +1572,7 @@ export default function Calendar() {
             {/* Direita: formulário (rótulo em cima de cada campo, sem caixas dentro de caixas) */}
             <div className="w-full md:w-[330px] shrink-0 md:overflow-y-auto custom-scrollbar p-4 md:p-5 flex flex-col gap-5">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-white/90">
+                <p className="text-sm font-semibold text-white">
                   {createMeetLink ? "Novo evento no Google" : "Nova atividade"}
                 </p>
                 <label
@@ -1570,23 +1580,11 @@ export default function Calendar() {
                     "flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pl-2.5 pr-1 text-[10px] font-bold uppercase tracking-wider transition-[color,background-color,border-color] duration-300",
                     selectedDay && isDayLocked(selectedDay)
                       ? "border-red-500/30 bg-red-500/10 text-red-400"
-                      : "border-white/[0.08] text-white/50 hover:text-white/80"
+                      : "border-white/10 text-white/50 hover:text-white/70"
                   )}
                   title="Trancar o dia bloqueia novas atividades"
                 >
-                  <AnimatePresence mode="wait" initial={false}>
-                    <motion.span
-                      key={selectedDay && isDayLocked(selectedDay) ? "trancado" : "aberto"}
-                      initial={{ opacity: 0, y: 4, filter: "blur(2px)" }}
-                      animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-                      exit={{ opacity: 0, y: -4, filter: "blur(2px)" }}
-                      transition={{ duration: 0.2, ease: "easeOut" }}
-                      className="flex items-center gap-1.5"
-                    >
-                      {selectedDay && isDayLocked(selectedDay) ? <Lock className="w-3.5 h-3.5" /> : <Unlock className="w-3.5 h-3.5" />}
-                      {selectedDay && isDayLocked(selectedDay) ? "Trancado" : "Trancar dia"}
-                    </motion.span>
-                  </AnimatePresence>
+                  Trancar dia
                   <Switch
                     checked={selectedDay ? isDayLocked(selectedDay) : false}
                     onCheckedChange={() => selectedDay && toggleLockDay(selectedDay)}
@@ -1597,11 +1595,11 @@ export default function Calendar() {
 
               <div className={`flex flex-col gap-4 transition-[opacity,filter] duration-500 ${selectedDay && isDayLocked(selectedDay) ? 'opacity-40 pointer-events-none grayscale' : ''}`}>
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Título</label>
-                  <input
+                  <Label className={ROTULO_FORM}>Título</Label>
+                  <Input
                     type="text"
                     placeholder="O que precisa ser feito"
-                    className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/30 h-10 rounded-xl px-3.5 transition-all outline-none text-sm"
+                    className={CAMPO_FORM}
                     value={newEventTitle}
                     onChange={(e) => setNewEventTitle(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleCreateActivity(false)}
@@ -1610,13 +1608,13 @@ export default function Calendar() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Horário</label>
+                    <Label className={ROTULO_FORM}>Horário</Label>
                     <TimePicker value={newEventTime} onChange={(time) => setNewEventTime(time)} />
                   </div>
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Repetir</label>
+                    <Label className={ROTULO_FORM}>Repetir</Label>
                     <Select value={recurrenceType || "none"} onValueChange={(val) => setRecurrenceType(val === "none" ? "" as any : val as any)}>
-                      <SelectTrigger className="w-full bg-white/[0.03] border-white/[0.08] text-white/80 h-10 rounded-xl text-sm">
+                      <SelectTrigger className="w-full h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white transition-colors focus:border-white/25 data-[state=open]:border-white/25">
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -1631,11 +1629,11 @@ export default function Calendar() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Cliente</label>
-                  <input
+                  <Label className={ROTULO_FORM}>Cliente</Label>
+                  <Input
                     type="text"
                     placeholder="Opcional"
-                    className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/30 h-10 rounded-xl px-3.5 transition-all outline-none text-sm"
+                    className={CAMPO_FORM}
                     value={newEventClient}
                     onChange={(e) => setNewEventClient(e.target.value)}
                     onKeyDown={(e) => e.key === 'Enter' && handleCreateActivity(false)}
@@ -1644,15 +1642,15 @@ export default function Calendar() {
 
                 {!createMeetLink && (
                   <div className="space-y-1.5">
-                    <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Checklist</label>
+                    <Label className={ROTULO_FORM}>Checklist</Label>
                     <EditorChecklist itens={newEventChecklist} onChange={setNewEventChecklist} />
                   </div>
                 )}
 
-                <label className="flex cursor-pointer items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+                <label className="flex cursor-pointer items-center justify-between gap-3 border-t border-white/10 pt-4">
                   <span>
-                    <span className="block text-xs font-bold text-white/75">Reunião no Google Meet</span>
-                    <span className="block text-[11px] text-white/45">{createMeetLink ? "Cria o evento com link no Google Agenda" : "Desligado: salva como tarefa no Notion"}</span>
+                    <span className="block text-sm font-semibold text-white">Reunião no Google Meet</span>
+                    <span className="block text-xs text-white/50">{createMeetLink ? "Cria o evento com link no Google Agenda" : "Desligado: salva como tarefa no Notion"}</span>
                   </span>
                   <Switch checked={createMeetLink} onCheckedChange={setCreateMeetLink} />
                 </label>
