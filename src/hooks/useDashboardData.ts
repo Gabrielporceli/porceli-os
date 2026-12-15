@@ -313,6 +313,9 @@ export function useDashboardData() {
       const dt = new Date(today.getFullYear(), today.getMonth() - (qtd - 1 - k), 1);
       return { m: dt.getMonth(), y: dt.getFullYear() };
     });
+  // Rótulo curto do mês para o tooltip das curvas ("nov/26").
+  const rotuloMes = (m: number, y: number) =>
+    `${new Date(y, m, 1).toLocaleDateString("pt-BR", { month: "short" }).replace(".", "")}/${String(y).slice(2)}`;
 
   const noMes = (dateStr: string | undefined, m: number, y: number) => {
     if (!dateStr) return false;
@@ -330,11 +333,12 @@ export function useDashboardData() {
 
   // Comparativo: variação % de cada mês contra o anterior (7 meses → 6 pontos).
   const comparativoTrend = (() => {
-    const fat = ultimosMeses(7).map(({ m, y }) => faturamentoDoMes(m, y));
+    const meses = ultimosMeses(7);
+    const fat = meses.map(({ m, y }) => faturamentoDoMes(m, y));
     return fat.slice(1).map((atual, k) => {
       const anterior = fat[k];
       const v = anterior > 0 ? ((atual - anterior) / anterior) * 100 : atual > 0 ? 100 : 0;
-      return { value: v };
+      return { value: v, label: rotuloMes(meses[k + 1].m, meses[k + 1].y) };
     });
   })();
 
@@ -350,7 +354,7 @@ export function useDashboardData() {
       porCliente.set(id, (porCliente.get(id) || 0) + v);
     }
     const maior = Math.max(0, ...porCliente.values());
-    return { value: totalMes > 0 ? (maior / totalMes) * 100 : 0 };
+    return { value: totalMes > 0 ? (maior / totalMes) * 100 : 0, label: rotuloMes(m, y) };
   });
 
   // Churn MENSAL (logo churn): dos clientes com contrato recorrente valendo no
@@ -371,7 +375,7 @@ export function useDashboardData() {
       );
       if (!segue) perdidos++;
     });
-    return { value: ativos.size > 0 ? (perdidos / ativos.size) * 100 : 0 };
+    return { value: ativos.size > 0 ? (perdidos / ativos.size) * 100 : 0, label: rotuloMes(m, y) };
   });
   // O número do card é a MÉDIA mensal do período — um mês só é ruidoso
   // demais com essa quantidade de clientes (1 saída já vale ~10%).

@@ -276,7 +276,7 @@ export function RevenueYoYChart({
               content={({ active, payload, label }) => {
                 if (active && payload && payload.length) {
                   return (
-                    <div className="rounded-xl border border-white/10 bg-black/80 backdrop-blur-xl p-4 shadow-2xl min-w-[200px]">
+                    <div className="rounded-xl border border-white/10 bg-[#2F2D2E] shadow-xl p-4 min-w-[200px]">
                       <div className="text-sm font-semibold text-white mb-3.5 pb-2 border-b border-white/10">
                         {label}
                       </div>

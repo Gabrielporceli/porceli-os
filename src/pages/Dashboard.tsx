@@ -178,6 +178,9 @@ export default function Dashboard() {
         flat
         title="Comparativo mensal"
         value={pct(d.variacaoComparativoMensal)}
+        description="Variação mês a mês · 6 meses"
+        linhaZero
+        formatar={(v) => pct(v)}
         trend={d.variacaoComparativoMensal >= 0 ? "up" : "down"}
         data={d.comparativoTrend}
         className="h-full col-span-2 max-md:order-[11] xl:col-start-5 xl:row-start-6"
@@ -188,6 +191,8 @@ export default function Dashboard() {
         flat
         title="Churn médio/mês"
         value={`${d.churnRate.toFixed(1)}%`}
+        description="Média de 6 meses"
+        formatar={(v) => `${v.toFixed(1)}%`}
         // Churn subindo é ruim: verde só se a curva caiu no período.
         trend={d.churnTrend[d.churnTrend.length - 1].value <= d.churnTrend[0].value ? "up" : "down"}
         data={d.churnTrend}
@@ -197,6 +202,8 @@ export default function Dashboard() {
         flat
         title="Concentração"
         value={`${d.concentracaoReceita.toFixed(1)}%`}
+        description="Maior cliente · 6 meses"
+        formatar={(v) => `${v.toFixed(1)}%`}
         trend={d.concentracaoReceita <= 30 ? "up" : "down"}
         color={d.concentracaoReceita <= 30 ? "#22c55e" : "#ef4444"}
         data={d.concentracaoTrend}
