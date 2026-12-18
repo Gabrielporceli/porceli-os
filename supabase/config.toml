@@ -141,3 +141,6 @@ verify_jwt = false
 # segredo do gatilho por conta própria (ver o cabeçalho da função).
 [functions.avisar-aprovacao]
 verify_jwt = false
+
+[functions.notes-sync-auto]
+verify_jwt = false
