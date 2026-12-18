@@ -15,6 +15,13 @@ CRM  ──(notes-sync)──►  repositório Git  ──(pull)──►  pasta
          escreve                              espelho só de leitura
 ```
 
+**A cópia é automática desde 18/12/2026.** O texto já fica salvo no banco a cada
+edição; a função `notes-sync-auto`, chamada pelo cron `notas-backup-github` a cada
+2 minutos, copia para o repositório toda nota pendente que está parada há mais de
+2 minutos (inclusive as criadas por agentes ou por SQL, e as que mudaram de pasta,
+apagando o arquivo do caminho antigo). O botão de sincronizar continua existindo,
+mas ninguém precisa usá-lo.
+
 O plugin Obsidian Git ficou com `autoSaveInterval: 0` — ele só puxa. A pasta
 local continua sendo um jeito de ler as notas fora do sistema, mas o que você
 escrever lá **não volta** e será sobrescrito na próxima gravação daquela nota.
