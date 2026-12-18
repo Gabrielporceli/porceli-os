@@ -90,6 +90,7 @@ async function concluirTarefa(a: { tarefa_id: string }) {
     await invocar("notion-tasks", {
       action: "CREATE_TASK", title: tarefa.title, dueDate: proxima + (tarefa.time ? `T${tarefa.time}:00-03:00` : ""),
       client: tarefa.clients?.[0] ?? "", recurrence: tarefa.recurrence,
+      copiar_checklist_de: a.tarefa_id,
     });
     passos.push(`próxima ocorrência criada para ${proxima}`);
   }
