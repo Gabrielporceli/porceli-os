@@ -735,7 +735,8 @@ export default function Calendar() {
                 title: task.title,
                 dueDate: nextDate + (task.time ? `T${task.time}:00-03:00` : ""),
                 client: clientsStr,
-                recurrence: task.recurrence
+                recurrence: task.recurrence,
+                copiar_checklist_de: task.id
               },
             });
             toast({ title: "Próxima ocorrência criada!", description: `Agendada para ${format(parseISO(nextDate), 'dd/MM/yyyy')}` });

@@ -212,7 +212,17 @@ serve(async (req) => {
       
       // Ação de criar tarefa
       if (body.action === 'CREATE_TASK') {
-        const checklist = limparChecklist(body.checklist)
+        let checklist = limparChecklist(body.checklist)
+        // Próxima ocorrência de tarefa recorrente: leva o checklist da anterior,
+        // todo desmarcado (18/12/2026 — "Check-up campanhas dos clientes").
+        // Falha ao ler não impede criar a tarefa.
+        if (!checklist.length && body.copiar_checklist_de) {
+          try {
+            checklist = limparChecklist((await lerChecklist(notionToken, String(body.copiar_checklist_de))).map((i) => i.texto))
+          } catch (e) {
+            console.error('copiar checklist', e)
+          }
+        }
         try {
           const dbRes = await fetch(`https://api.notion.com/v1/databases/${databaseId}`, {
             headers: {
