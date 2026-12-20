@@ -32,6 +32,7 @@ import {
 } from "@/hooks/useScheduledMessages";
 import { useClients } from "@/hooks/useClients";
 import { PillTabs } from "@/components/ui/pill-tabs";
+import { PillMarca } from "@/components/ui/pill-marca";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -57,11 +58,11 @@ function formatDateTimeBRT(iso: string): string {
   });
 }
 
-const STATUS_CONFIG: Record<MessageStatus, { label: string; icon: React.ElementType; className: string }> = {
-  pending:   { label: "Agendada",  icon: Clock,         className: "bg-amber-500/20 text-white border-transparent" },
-  sent:      { label: "Enviada",   icon: TickCircle,  className: "bg-green-500/20 text-white border-transparent" },
-  failed:    { label: "Falhou",    icon: Warning2,   className: "bg-red-500/20 text-white border-transparent" },
-  cancelled: { label: "Cancelada", icon: Forbidden,           className: "bg-white/10 text-white/70 border-transparent" },
+const STATUS_CONFIG: Record<MessageStatus, { label: string; icon: React.ElementType; className: string; tom: 'roxo' | 'cinza' | 'vermelho' }> = {
+  pending:   { label: "Agendada",  icon: Clock,         className: "bg-amber-500/20 text-white border-transparent", tom: "cinza" },
+  sent:      { label: "Enviada",   icon: TickCircle,  className: "bg-green-500/20 text-white border-transparent", tom: "roxo" },
+  failed:    { label: "Falhou",    icon: Warning2,   className: "bg-red-500/20 text-white border-transparent", tom: "vermelho" },
+  cancelled: { label: "Cancelada", icon: Forbidden,           className: "bg-white/10 text-white/70 border-transparent", tom: "cinza" },
 };
 
 const RECIPIENT_LABELS: Record<RecipientType, string> = {
@@ -279,6 +280,7 @@ function MessageRow({ msg, index, onCancel, isCancelling, onDelete, isDeleting }
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.03 }}
+      data-pill-area
       className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 hover:bg-white/[0.03] transition-all duration-300 group"
     >
       <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">
@@ -306,9 +308,7 @@ function MessageRow({ msg, index, onCancel, isCancelling, onDelete, isDeleting }
       <div className="flex items-center justify-between sm:contents pl-12 sm:pl-0">
         {/* Data e status */}
         <div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 sm:gap-1.5 flex-shrink-0">
-          <span className={cn("text-[11px] px-2 py-0.5 rounded-full border font-medium whitespace-nowrap", cfg.className)}>
-            {cfg.label}
-          </span>
+          <PillMarca tom={cfg.tom}>{cfg.label}</PillMarca>
           <span className="text-white/50 text-xs whitespace-nowrap">
             {formatDateTimeBRT(msg.status === "sent" && msg.sent_at ? msg.sent_at : msg.scheduled_at)}
           </span>
@@ -394,7 +394,7 @@ export default function ScheduledMessages() {
         <div className="p-6 border-b border-white/[0.06] flex items-center justify-between">
           <div>
             <h3 className="text-lg font-semibold text-white tracking-tight">Mensagens</h3>
-            <p className="text-white/50 text-sm mt-0.5">{filtered.length} mensagem{filtered.length !== 1 ? "ns" : ""}</p>
+            <p className="text-white/50 text-sm mt-0.5">{filtered.length} {filtered.length === 1 ? "mensagem" : "mensagens"}</p>
           </div>
         </div>
 

@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { Badge } from "@/components/ui/badge";
+import { PillMarca } from "@/components/ui/pill-marca";
 import { Add as Plus, ArrowDown2, ArrowRight2, DollarCircle, TrendDown, TrendUp, Warning2, Trash} from 'iconsax-react';
 import { FinancialKPIs } from "@/components/Financial/FinancialKPIs";
 import { FinancialHeader } from "@/components/Financial/FinancialHeader";
@@ -457,7 +458,7 @@ export default function Financial() {
               {normalEntries.map((entry) => {
                 const statusTag = getStatusTag(entry);
                 return (
-                  <div key={entry.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8 p-4 sm:p-6 hover:bg-white/[0.03] transition-all duration-300 group">
+                  <div key={entry.id} data-pill-area className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8 p-4 sm:p-6 hover:bg-white/[0.03] transition-all duration-300 group">
                     <h4 className="text-white font-semibold text-sm w-full sm:w-1/3 min-w-0 truncate shrink-0">{entry.name}</h4>
                     {/* Celular: Valor e Vencimento lado a lado, Referência
                         embaixo; antes cada campo ocupava uma linha inteira. */}
@@ -475,13 +476,10 @@ export default function Financial() {
                         <p className="text-sm font-medium text-white/70">{formatDateBR(entry.due_date)}</p>
                       </div>
                     </div>
-                    <div className="flex gap-2">
-                      {entry.status === 'pending' ? (
-                        <motion.div className="w-full sm:w-auto">
-                          <button type="button" onClick={() => handleMarkAsPaid(entry.id)} disabled={isMarkingAsPaid} className="acao-vidro">Confirmar</button>
-                        </motion.div>
-                      ) : (
-                        <span className="text-green-500/50 font-semibold text-sm tracking-tight">Pago</span>
+                    <div className="flex items-center justify-between gap-3 sm:justify-end">
+                      <PillMarca tom={entry.status === 'paid' ? 'roxo' : 'cinza'}>{statusTag.label}</PillMarca>
+                      {entry.status === 'pending' && (
+                        <button type="button" onClick={() => handleMarkAsPaid(entry.id)} disabled={isMarkingAsPaid} className="acao-vidro">Confirmar</button>
                       )}
                     </div>
                   </div>
@@ -538,7 +536,7 @@ export default function Financial() {
             return (
               <div className="divide-y divide-white/[0.06] lista-limitada">
                 {filteredExpenses.map((expense) => (
-                  <div key={expense.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 hover:bg-white/[0.03] transition-all duration-300 group">
+                  <div key={expense.id} data-pill-area className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 hover:bg-white/[0.03] transition-all duration-300 group">
                     <div className="w-full sm:w-1/3 min-w-0 sm:pr-6">
                       <h4 className="text-white font-semibold text-sm truncate">{expense.description}</h4>
                       {expense.category && (
@@ -567,15 +565,12 @@ export default function Financial() {
                         <p className="text-sm font-semibold text-white">{formatCurrency(Number(expense.amount))}</p>
                       </div>
                     </div>
-                    <div className="flex gap-2">
-                      {expense.status === 'pending' ? (
-                        <motion.div className="flex-1 sm:flex-none">
-                          <button type="button" onClick={() => handlePayExpense(expense.id)} disabled={isPaying} className="acao-vidro">Pagar</button>
-                        </motion.div>
-                      ) : (
-                        <span className="text-green-500/50 font-semibold text-sm tracking-tight">Pago</span>
+                    <div className="flex items-center gap-3 sm:justify-end">
+                      <PillMarca className="max-sm:mr-auto" tom={expense.status === 'paid' ? 'roxo' : 'cinza'}>{expense.status === 'paid' ? 'Pago' : 'Em aberto'}</PillMarca>
+                      {expense.status === 'pending' && (
+                        <button type="button" onClick={() => handlePayExpense(expense.id)} disabled={isPaying} className="acao-vidro">Pagar</button>
                       )}
-                      <motion.div className="flex-1 sm:flex-none">
+                      <motion.div>
                         <button type="button" onClick={() => handleDeleteExpense(expense.id, expense.description)} disabled={isDeleting} title="Excluir" aria-label="Excluir" className="acao-vidro so-icone perigo"><Trash size={14} /></button>
                       </motion.div>
                     </div>

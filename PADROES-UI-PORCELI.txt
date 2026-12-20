@@ -324,7 +324,9 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
 
 20. PILL DE SITUAÇÃO (ui/pill-marca.tsx)
 ------------------------------------------------------------
-  Situação de cliente, contrato ou atividade usa <PillMarca>, com a miniatura da logo.
-  Roxo: valendo agora (Ativo, Andamento). Cinza: a vencer, concluído, inativo.
-  Vermelho: só Vencido. Fica parada; gira uma vez quando o texto muda ou quando o
-  mouse entra no card, que precisa ter o atributo data-pill-area.
+  Situação de cliente, contrato, atividade, fatura, despesa ou mensagem agendada usa
+  <PillMarca>, com a miniatura da logo. Roxo: valendo ou deu certo (Ativo, Andamento,
+  Pago, Enviada). Cinza: esperando ou encerrado (A vencer, Em aberto, Agendada, Concluído,
+  Inativo, Cancelada). Vermelho: só problema (Vencido, Falhou). Fica parada; gira uma vez
+  quando o texto muda ou quando o mouse entra no card ou na linha, que precisa ter o
+  atributo data-pill-area.
