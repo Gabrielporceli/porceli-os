@@ -237,12 +237,12 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                 const outside = !semana && !isSameMonth(day, firstDayCurrentMonth);
 
                 // Cor chapada por nível (como um mapa de calor): mais atividades, roxo
-                // mais forte. Tons sólidos tirados do roxo da marca (#6829c0).
+                // mais forte. É o #6829c0 da marca só escurecido: mesmo matiz e mesma saturação.
                 const bg =
                   count === 0 ? "rgba(255,255,255,0.05)" :
-                  count === 1 ? "#33284a" :
-                  count <= 3  ? "#432c6e" :
-                  count <= 6  ? "#552b96" :
+                  count === 1 ? "#32145d" :
+                  count <= 3  ? "#441b7e" :
+                  count <= 6  ? "#5622a0" :
                                 "#6829c0";
                 return (
                   <div key={day.toISOString()} className={cn(compacto ? (semana ? "min-h-[88px]" : "min-h-[54px]") : "", outside && "opacity-30 pointer-events-none")}>
