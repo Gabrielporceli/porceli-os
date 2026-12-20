@@ -52,7 +52,7 @@ export function FundoQuadrados() {
 
     const pintar = (alvo: Element) => {
       const cor = corDoComponente(alvo);
-      l.style.setProperty("--luz", cor ?? "rgba(255, 255, 255, 0.5)");
+      l.style.setProperty("--luz", cor ?? "rgba(255, 255, 255, 0.3)");
     };
 
     const acender = (alvo: Element) => {
