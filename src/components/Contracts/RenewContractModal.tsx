@@ -135,43 +135,38 @@ export function RenewContractModal({ isOpen, contract, onClose, onConfirm, isPen
             >
                     {/* Content */}
                     <div className="overflow-y-auto custom-scrollbar p-6" style={{ maxHeight: '65vh' }}>
-                        <style>{`
-                            .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-                            .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-                            .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(234, 179, 8, 0.2); border-radius: 10px; }
-                        `}</style>
 
                         <form id="renew-contract-form" onSubmit={handleSubmit} className="space-y-8">
                             {/* Current Contract Info */}
-                            <div className="bg-white/[0.02] border border-white/[0.05] rounded-2xl p-5 space-y-4">
+                            <div className="bg-white/[0.06] rounded-2xl p-5 space-y-4">
                                 <div className="flex items-center justify-between">
-                                    <span className="text-white/40 text-[10px] font-black uppercase tracking-widest">Contrato Vigente</span>
+                                    <span className="text-white/50 text-[11px] font-black uppercase tracking-widest">Contrato Vigente</span>
                                     <DocumentText className="w-4 h-4 text-white/20" />
                                 </div>
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
                                     <div className="space-y-1">
-                                        <p className="text-[10px] text-white/20 uppercase font-black tracking-widest">Plano</p>
+                                        <p className="text-[11px] text-white/20 uppercase font-black tracking-widest">Plano</p>
                                         <p className="text-sm font-bold text-white">{contract.type}</p>
                                     </div>
                                     <div className="space-y-1">
-                                        <p className="text-[10px] text-white/20 uppercase font-black tracking-widest">Valor</p>
+                                        <p className="text-[11px] text-white/20 uppercase font-black tracking-widest">Valor</p>
                                         <p className="text-sm font-bold text-white">{new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(contract.monthlyValue)}</p>
                                     </div>
                                     <div className="space-y-1">
-                                        <p className="text-[10px] text-white/20 uppercase font-black tracking-widest">Pagamento</p>
+                                        <p className="text-[11px] text-white/20 uppercase font-black tracking-widest">Pagamento</p>
                                         <p className="text-sm font-bold text-white">Dia {contract.payment_day || contract.paymentDay || 1}</p>
                                     </div>
                                     <div className="space-y-1">
-                                        <p className="text-[10px] text-white/20 uppercase font-black tracking-widest">Expiração</p>
+                                        <p className="text-[11px] text-white/20 uppercase font-black tracking-widest">Expiração</p>
                                         <p className="text-sm font-bold text-yellow-500/90">{new Date(contract.endDate).toLocaleDateString('pt-BR')}</p>
                                     </div>
                                 </div>
                             </div>
 
-                            <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/[0.05] rounded-xl">
+                            <div className="flex items-center justify-between p-4 bg-white/[0.06] rounded-xl">
                                 <div className="space-y-0.5">
                                     <Label className="text-white font-medium">Pagamento Único</Label>
-                                    <p className="text-white/40 text-xs text-balance">
+                                    <p className="text-white/50 text-xs text-balance">
                                         Cobra o valor total de uma vez, na data de início — em vez de mensalmente.
                                     </p>
                                 </div>
@@ -188,7 +183,7 @@ export function RenewContractModal({ isOpen, contract, onClose, onConfirm, isPen
                                         id="type"
                                         value={formData.type}
                                         onChange={(e) => handleInputChange('type', e.target.value)}
-                                        className="bg-white/[0.03] border-white/[0.05] text-white rounded-xl h-12 focus:border-yellow-500/50 transition-all font-medium"
+                                        className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-12 focus:border-white/40 transition-all font-medium"
                                         required
                                     />
                                 </div>
@@ -198,14 +193,14 @@ export function RenewContractModal({ isOpen, contract, onClose, onConfirm, isPen
                                         {singlePayment ? "Valor Total (R$)" : "Novo Valor Mensal (R$)"}
                                     </Label>
                                     <div className="relative group">
-                                        <DollarCircle className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 group-focus-within:text-yellow-500 transition-colors" />
+                                        <DollarCircle className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-white/20 group-focus-within:text-white transition-colors" />
                                         <Input
                                             id="monthlyValue"
                                             type="text"
                                             value={formData.monthlyValue}
                                             onChange={handleMonthlyValueChange}
                                             onBlur={handleMonthlyValueBlur}
-                                            className="bg-white/[0.03] border-white/[0.05] text-white rounded-xl h-12 pl-10 focus:border-yellow-500/50 transition-all font-bold"
+                                            className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-12 pl-10 focus:border-white/40 transition-all font-bold"
                                             required
                                         />
                                     </div>
@@ -228,7 +223,7 @@ export function RenewContractModal({ isOpen, contract, onClose, onConfirm, isPen
                                                 else if (val < 1 && e.target.value !== "") handleInputChange('paymentDay', "1");
                                                 else handleInputChange('paymentDay', e.target.value);
                                             }}
-                                            className="bg-white/[0.03] border-white/[0.05] text-white rounded-xl h-12 focus:border-yellow-500/50 transition-all font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                                            className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-12 focus:border-white/40 transition-all font-medium [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                                             required
                                         />
                                     </div>
@@ -240,7 +235,7 @@ export function RenewContractModal({ isOpen, contract, onClose, onConfirm, isPen
                                         type="url"
                                         value={formData.contract_url}
                                         onChange={(e) => handleInputChange('contract_url', e.target.value)}
-                                        className="bg-white/[0.03] border-white/[0.05] text-white rounded-xl h-12 focus:border-yellow-500/50 transition-all font-medium"
+                                        className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-12 focus:border-white/40 transition-all font-medium"
                                         placeholder="https://..."
                                     />
                                 </div>
@@ -279,9 +274,9 @@ export function RenewContractModal({ isOpen, contract, onClose, onConfirm, isPen
                                 singlePayment={singlePayment}
                             />
 
-                            <div className="flex items-start gap-4 p-5 rounded-2xl bg-yellow-500/5 border border-yellow-500/10">
-                                <Warning2 className="w-5 h-5 text-yellow-500/60 mt-0.5 shrink-0" />
-                                <p className="text-[11px] text-white/40 leading-relaxed font-medium">
+                            <div className="flex items-start gap-4 p-5 rounded-2xl bg-white/[0.06]">
+                                <Warning2 className="w-5 h-5 text-white/70 mt-0.5 shrink-0" />
+                                <p className="text-[11px] text-white/50 leading-relaxed font-medium">
                                     Esta ação criará um <span className="text-white/70">novo contrato ativo</span>. O contrato anterior <span className="text-white/70">permanecerá ativo</span> até seu término. Novas faturas financeiras serão geradas automaticamente.
                                 </p>
                             </div>
@@ -289,7 +284,7 @@ export function RenewContractModal({ isOpen, contract, onClose, onConfirm, isPen
                     </div>
 
                     {/* Footer fixo */}
-                    <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+                    <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
                         <motion.div>
                             <button type="button" onClick={onClose} disabled={isPending} className="acao-texto">Cancelar</button>
                         </motion.div>

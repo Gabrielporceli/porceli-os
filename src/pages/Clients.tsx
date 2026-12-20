@@ -4,7 +4,6 @@ import { PageLoader } from "@/components/ui/PageLoader";
 import { usePageReady } from "@/hooks/usePageReady";
 import { NewClientModal } from "@/components/Clients/NewClientModal";
 import { EditClientModal } from "@/components/Clients/EditClientModal";
-import { ClientFilters } from "@/components/Clients/ClientFilters";
 import { DeleteClientDialog } from "@/components/Clients/DeleteClientDialog";
 import { ClientsHeader } from "@/components/Clients/ClientsHeader";
 import { ClientsSearch } from "@/components/Clients/ClientsSearch";
@@ -62,15 +61,12 @@ export default function Clients() {
   const queryClient = useQueryClient();
 
   const [isNewClientModalOpen, setIsNewClientModalOpen] = useState(false);
-  const [isFiltersOpen, setIsFiltersOpen] = useState(false);
   const [editingClient, setEditingClient] = useState<Client | null>(null);
   const [deletingClient, setDeletingClient] = useState<ClientForComponent | null>(null);
   const [searchTerm, setSearchTerm] = useState("");
   const [activeFilters, setActiveFilters] = useState({
     status: [] as string[],
     plan: [] as string[],
-    contractPeriod: { start: "", end: "" },
-    location: ""
   });
 
   const [planColors, setPlanColors] = useState<Record<string, string>>({});
@@ -181,38 +177,31 @@ export default function Clients() {
     startDate: client.startDate,
   }));
 
-  const filteredClients = transformedClients.filter(client => {
-    const matchesSearch = client.company.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         client.responsible.toLowerCase().includes(searchTerm.toLowerCase());
-
-    const matchesStatus = activeFilters.status.length === 0 || 
-                         client.tags.some(tag => activeFilters.status.includes(tag));
-
-    const matchesPlan = activeFilters.plan.length === 0 || 
-                       (client.plan && activeFilters.plan.includes(client.plan));
-
-    const matchesLocation = !activeFilters.location || 
-                           client.address.toLowerCase().includes(activeFilters.location.toLowerCase());
-
-    const matchesPeriod = (!activeFilters.contractPeriod.start || client.contractEnd >= activeFilters.contractPeriod.start) &&
-                         (!activeFilters.contractPeriod.end || client.contractEnd <= activeFilters.contractPeriod.end);
-
-    return matchesSearch && matchesStatus && matchesPlan && matchesLocation && matchesPeriod;
+  // A busca olha empresa, responsável e endereço, sem ligar para acento.
+  const simples = (t?: string | null) => (t ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const termo = simples(searchTerm.trim());
+  const filteredClients = transformedClients.filter((client) => {
+    const { status, plan } = activeFilters;
+    return (
+      [client.company, client.responsible, client.address].some((t) => simples(t).includes(termo)) &&
+      (status.length === 0 || client.tags.some((tag) => status.includes(tag))) &&
+      (plan.length === 0 || (!!client.plan && plan.includes(client.plan)))
+    );
   });
 
   if (isLoading) {
     return (
       <div className="space-y-6 md:space-y-8 animate-fade-in">
-        <div className="h-8 bg-Porceli-gray-700 rounded animate-pulse" />
-        <div className="h-12 bg-Porceli-gray-700 rounded animate-pulse" />
+        <div className="h-8 bg-white/[0.06] rounded animate-pulse" />
+        <div className="h-12 bg-white/[0.06] rounded animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-24 bg-Porceli-gray-700 rounded animate-pulse" />
+            <div key={i} className="h-24 bg-white/[0.06] rounded animate-pulse" />
           ))}
         </div>
         <div className="space-y-4">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="h-20 bg-Porceli-gray-700 rounded animate-pulse" />
+            <div key={i} className="h-20 bg-white/[0.06] rounded animate-pulse" />
           ))}
         </div>
       </div>
@@ -236,7 +225,10 @@ export default function Clients() {
       <ClientsSearch
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
-        onFiltersOpen={() => setIsFiltersOpen(true)}
+        status={activeFilters.status}
+        onStatusChange={(status) => setActiveFilters((f) => ({ ...f, status }))}
+        plan={activeFilters.plan}
+        onPlanChange={(plan) => setActiveFilters((f) => ({ ...f, plan }))}
         onNewClient={() => setIsNewClientModalOpen(true)}
       />
 
@@ -247,7 +239,7 @@ export default function Clients() {
       <div className="surface-flat order-last hidden p-5 md:order-none md:block">
         <div className="flex items-center gap-2 mb-3">
           <span className="text-white font-semibold text-sm">Mapa de Clientes</span>
-          <span className="text-xs text-white/40 bg-white/5 px-2 py-0.5 rounded-full">
+          <span className="text-xs text-white/50 bg-white/[0.06] px-2 py-0.5 rounded-full">
             {clients.filter((c: any) => c.latitude && c.longitude).length} no mapa
           </span>
         </div>
@@ -356,13 +348,6 @@ export default function Clients() {
         onSave={handleEditClient}
         onPlanColorChange={handlePlanColorChange}
         planColors={planColors}
-      />
-
-      <ClientFilters
-        isOpen={isFiltersOpen}
-        onClose={() => setIsFiltersOpen(false)}
-        filters={activeFilters}
-        onFiltersChange={setActiveFilters}
       />
 
       <DeleteClientDialog

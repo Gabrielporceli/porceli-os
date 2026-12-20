@@ -178,13 +178,13 @@ export function MenuComandos({ editor, titulos, teclaRef }: Props) {
   return createPortal(
     <div
       ref={listaRef}
-      className="fixed z-[9999] max-h-[280px] w-64 overflow-y-auto rounded-2xl border border-white/10 bg-[#17171c]/95 p-1.5 shadow-2xl backdrop-blur-xl scrollbar-hide"
+      className="fixed z-[9999] max-h-[280px] w-64 overflow-y-auto rounded-2xl bg-[#343133] p-1.5 shadow-2xl backdrop-blur-xl scrollbar-hide"
       style={{
         left: esquerda,
         ...(abreAcima ? { bottom: window.innerHeight - gatilho.y + 24 } : { top: gatilho.y + 6 }),
       }}
     >
-      <p className="px-2 pb-1 pt-0.5 text-[10px] font-black uppercase tracking-widest text-white/30">
+      <p className="px-2 pb-1 pt-0.5 text-[11px] font-black uppercase tracking-widest text-white/50">
         {gatilho.tipo === "[[" ? "Link de nota" : "Inserir"}
       </p>
       {itens.map((item, i) => {
@@ -202,12 +202,12 @@ export function MenuComandos({ editor, titulos, teclaRef }: Props) {
               i === indice ? "bg-white/10" : "hover:bg-white/[0.06]"
             )}
           >
-            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-white/60">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-white/[0.06] text-white/70">
               <Icone size={14} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[13px] font-semibold text-white">{item.rotulo}</span>
-              {item.dica && <span className="block truncate text-[10px] text-white/35">{item.dica}</span>}
+              <span className="block truncate text-sm font-semibold text-white">{item.rotulo}</span>
+              {item.dica && <span className="block truncate text-[11px] text-white/50">{item.dica}</span>}
             </span>
           </button>
         );

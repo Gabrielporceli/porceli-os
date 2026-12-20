@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { usePageReady } from '@/hooks/usePageReady';
+import { toast } from 'sonner';
+import { ConfirmarExclusao } from '@/features/notes/ConfirmarExclusao';
 import { FunnelCanvas } from '@/features/funnel-maps/components/funnel/FunnelCanvas';
 import { Toolbar } from '@/features/funnel-maps/components/funnel/Toolbar';
 import { useFunnelMaps } from '@/features/funnel-maps/hooks/useFunnelMaps';
@@ -18,6 +20,7 @@ export default function FunnelMaps() {
   const { maps, isLoading, createMap, updateMap, deleteMap } = useFunnelMaps();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [saved, setSaved] = useState(true);
+  const [excluindo, setExcluindo] = useState(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const initialized = useRef(false);
 
@@ -79,6 +82,7 @@ export default function FunnelMaps() {
   }, [createMap]);
 
   const handleDelete = useCallback(async () => {
+    setExcluindo(false);
     if (!activeMap || maps.length <= 1) return;
     await deleteMap(activeMap.id);
     setActiveId(maps.find((m) => m.id !== activeMap.id)?.id ?? null);
@@ -95,7 +99,8 @@ export default function FunnelMaps() {
         const created = await createMap(imported.name, { nodes: imported.nodes, edges: imported.edges });
         setActiveId(created.id);
       } catch (err) {
-        alert(err instanceof Error ? err.message : 'Falha ao importar arquivo.');
+        console.error('Erro ao importar mapa de funil:', err);
+        toast.error('Não deu para importar', { description: 'Confira se é um arquivo exportado desta página.' });
       }
     },
     [createMap],
@@ -123,7 +128,8 @@ export default function FunnelMaps() {
       const top = el.getBoundingClientRect().top + window.scrollY - (Number(el.dataset.shift) || 0);
       if (window.innerWidth >= 768) {
         // Desktop: as colunas ocupam a mesma faixa da barra lateral (16px do topo,
-        // 16px do fundo), então a paleta fica do tamanho dela.
+        // 16px do fundo), então a paleta fica do tamanho dela. O mesmo desconto vale
+        // embaixo (marginBottom), senão o respiro da página sobra e cria rolagem.
         setBoxShift(16 - top);
         setBoxHeight(Math.max(420, window.innerHeight - 16 - 16));
       } else {
@@ -139,7 +145,7 @@ export default function FunnelMaps() {
   if (!isReady || !activeMap) return <PageLoader />;
 
   return (
-    <div ref={boxRef} data-shift={boxShift} style={{ height: boxHeight ?? 'calc(100vh - 180px)', marginTop: boxShift }}>
+    <div ref={boxRef} data-shift={boxShift} style={{ height: boxHeight ?? 'calc(100vh - 180px)', marginTop: boxShift, marginBottom: boxShift }}>
       <FunnelCanvas
         key={activeMap.id}
         nodes={activeMap.nodes}
@@ -153,11 +159,17 @@ export default function FunnelMaps() {
             onRename={handleRename}
             onSwitch={handleSwitch}
             onNew={handleNew}
-            onDelete={handleDelete}
+            onDelete={() => setExcluindo(true)}
             onExport={handleExport}
             onImport={handleImport}
           />
         }
+      />
+      <ConfirmarExclusao
+        rotulo="mapa"
+        titulo={excluindo ? activeMap.name : null}
+        onCancelar={() => setExcluindo(false)}
+        onConfirmar={handleDelete}
       />
     </div>
   );

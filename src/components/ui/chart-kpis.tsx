@@ -30,7 +30,7 @@ export function ChartKpis({ items, className }: { items: ChartKpi[]; className?:
           <div className="flex items-center gap-1.5 sm:gap-2.5">
             <div className="h-10 w-0.5 shrink-0 rounded-full sm:h-12" style={{ backgroundColor: kpi.color }} />
             <div className="flex min-w-0 flex-col gap-1.5 sm:gap-2">
-              <div className="text-[11px] font-medium leading-tight text-white/40 sm:text-sm">{kpi.label}</div>
+              <div className="text-[11px] font-medium leading-tight text-white/50 sm:text-sm">{kpi.label}</div>
               <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2.5">
                 <span className="whitespace-nowrap text-sm font-semibold leading-none tracking-tight text-white sm:text-2xl sm:tracking-normal">
                   {kpi.value}

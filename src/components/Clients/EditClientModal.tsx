@@ -114,32 +114,13 @@ export function EditClientModal({
         className="text-white max-w-3xl max-h-[85vh] !overflow-hidden"
         chip={<DialogTitle className="truncate font-semibold tracking-tight">Editar Cliente</DialogTitle>}
       >
-        <style>{`
-          .custom-scrollbar::-webkit-scrollbar {
-            width: 8px;
-          }
-          .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-          }
-          .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #6829c0;
-            border-radius: 4px;
-          }
-          .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #6B21D3;
-          }
-          .custom-scrollbar {
-            scrollbar-width: thin;
-            scrollbar-color: #6829c0 transparent;
-          }
-        `}</style>
 
         {/* Content with Custom Scrollbar */}
         <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
           <form id="edit-client-form" onSubmit={handleSubmit} className="p-6 space-y-8">
             {/* Informações Básicas */}
             <div className="space-y-6">
-              <h3 className="text-[11px] font-black text-white/40 uppercase tracking-[0.2em] border-b border-white/[0.05] pb-2">
+              <h3 className="text-[11px] font-black text-white/50 uppercase tracking-widest border-b border-white/[0.06] pb-2">
                 Informações Básicas
               </h3>
 
@@ -150,7 +131,7 @@ export function EditClientModal({
                     id="company"
                     value={formData.company}
                     onChange={(e) => handleChange("company", e.target.value)}
-                    className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
                     placeholder="Ex: Tech Solutions LTDA"
                     required
                   />
@@ -162,7 +143,7 @@ export function EditClientModal({
                     id="cnpj"
                     value={formData.cnpj}
                     onChange={(e) => handleChange("cnpj", e.target.value)}
-                    className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
                     placeholder="00.000.000/0000-00"
                     required
                   />
@@ -174,7 +155,7 @@ export function EditClientModal({
                     id="responsible"
                     value={formData.responsible}
                     onChange={(e) => handleChange("responsible", e.target.value)}
-                    className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
                     placeholder="Nome do responsável"
                     required
                   />
@@ -186,7 +167,7 @@ export function EditClientModal({
                     id="phone"
                     value={formData.phone}
                     onChange={(e) => handleChange("phone", e.target.value)}
-                    className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
                     placeholder="(11) 99999-9999"
                     required
                   />
@@ -199,7 +180,7 @@ export function EditClientModal({
                     type="email"
                     value={formData.email}
                     onChange={(e) => handleChange("email", e.target.value)}
-                    className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
                     placeholder="cliente@empresa.com"
                     required
                   />
@@ -212,7 +193,7 @@ export function EditClientModal({
                     type="text"
                     value={formData.grupoId || ""}
                     onChange={(e) => handleChange("grupoId", e.target.value)}
-                    className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
                     placeholder="ID do grupo"
                   />
                 </div>
@@ -221,7 +202,7 @@ export function EditClientModal({
 
             {/* Endereço */}
             <div className="space-y-6">
-              <h3 className="text-[11px] font-black text-white/40 uppercase tracking-[0.2em] border-b border-white/[0.05] pb-2">
+              <h3 className="text-[11px] font-black text-white/50 uppercase tracking-widest border-b border-white/[0.06] pb-2">
                 Localização
               </h3>
 
@@ -231,7 +212,7 @@ export function EditClientModal({
                   id="address"
                   value={formData.address}
                   onChange={(e) => handleChange("address", e.target.value)}
-                  className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 rounded-xl transition-all resize-none"
+                  className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 rounded-xl transition-all resize-none"
                   rows={3}
                   placeholder="Endereço completo do cliente"
                 />
@@ -242,7 +223,7 @@ export function EditClientModal({
           </div>
 
           {/* Footer fixo */}
-          <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+          <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
             <motion.div>
               <button type="button" onClick={onClose} className="acao-texto">Cancelar</button>
             </motion.div>

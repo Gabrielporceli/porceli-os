@@ -14,7 +14,7 @@ export function NodeIncoming({
   if (!incoming || incoming.length === 0) return null;
 
   return (
-    <div className={`space-y-1 border-b ${tone.strip} ${className}`}>
+    <div className={`space-y-1 ${tone.strip} ${className}`}>
       {incoming.map((i) => (
         <div key={i.edgeId} className="flex items-center gap-1.5 text-[10px]">
           <span className={`min-w-0 flex-1 truncate ${tone.caption}`} title={i.sourceLabel}>

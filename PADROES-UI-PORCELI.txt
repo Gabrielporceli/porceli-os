@@ -10,11 +10,32 @@ BASE: PALETA E SUPERFÍCIES
 -------------------------------------------------------------------------------
 
 Paleta
-  - #2F2D2E  cinza grafite: a cor padrão das superfícies.
+  - #343133  cinza principal: a cor dos cards de vidro vista na tela.
   - #F4F4F4  cinza claro: uso pontual, para contraste.
+  - #121212  fundo da tela e do terminal dos agentes.
   - #6829C0  roxo: SÓ em card de destaque e em detalhe pequeno (ver regra 7).
+  Nenhum outro cinza cheio, e nenhum puxando para o azul.
+
+Tons de branco sobre o escuro (não inventar intermediário)
+  - texto: 100% título e valor · 70% leitura · 50% rótulo e placeholder ·
+    20% só ícone inativo
+  - preenchimento: 3% área dentro do card · 6% campo e botão · 10% escolhido ·
+    20% forte
+  - linha: 6% · 10% · 20% · 40% (foco)
+
+Tamanho de texto (só estes seis)
+  - 11px  rótulo em caixa alta, selo, contador ...... text-[11px]
+  - 12px  apoio, legenda, data ...................... text-xs
+  - 14px  leitura, campo, botão, linha de lista ..... text-sm
+  - 18px  título de card, seção e janela ............ text-lg
+  - 24px  valor, número (18 em tela estreita) ....... text-lg xl:text-2xl
+  - 30px  o valor principal da tela ................. text-3xl
+  Rótulo em caixa alta leva sempre tracking-widest. Campo de digitar usa 16px no
+  celular (menos que isso o iPhone dá zoom). Ficam fora: os desenhos do mapa de
+  funil, o terminal dos agentes e os subtítulos de dentro das notas.
 
 Superfícies (cards, painéis, modais) — todas com:
+  - janela (modal) rola sem mostrar a barra; já vale para todas, não precisa de classe
   - desfoque de fundo: backdrop-filter: blur(20px) saturate(180%) brightness(1.12)
   - cantos: border-radius 24px (1.5rem)
   - sem `border`: a borda é um contorno interno (inset 0 0 0 1px rgba(255,255,255,.06))
@@ -23,7 +44,7 @@ Superfícies (cards, painéis, modais) — todas com:
 
   Fundo de cada superfície:
   - cinza escuro (padrão) .. rgba(47, 45, 46, .72)
-  - cinza claro ............ rgba(244, 244, 244, .78), texto #2F2D2E
+  - cinza claro ............ rgba(244, 244, 244, .78), texto #343133
   - roxo (destaque) ........ rgba(104, 41, 192, .85)
   - vidro .................. translúcido, sem cor própria (só o desfoque e o bisel)
 
@@ -62,7 +83,7 @@ Evita: "Cancelar" vermelho e "Salvar" roxo com o mesmo peso visual.
 Regra: em listas, ação por linha é ícone (círculo de vidro de 32px).
 Excluir só fica vermelho no hover.
 
-  - círculo 32×32, ícone 14px, branco a 65% (branco no hover)
+  - círculo 32×32, ícone 14px, branco a 70% (branco no hover)
   - "Excluir" neutro em repouso; no hover: ícone rosa claro e fundo vermelho a 14%
   - o nome da ação vai no title/tooltip
 
@@ -80,16 +101,22 @@ Evita: cada tela com um seletor feito à mão, cada um com um estilo.
 
 
 -------------------------------------------------------------------------------
-5. INTERRUPTOR (TOGGLE)
+5. INTERRUPTOR (TOGGLE) E CAIXA DE MARCAR
 -------------------------------------------------------------------------------
-Regra: um desenho só.
+Regra: um desenho só de cada, em vidro (Liquid Glass).
 
-  - trilho 44×24, bolinha branca 20 (2px de folga)
-  - transição de 300ms ease-out
-  - ligado = vidro roxo; desligado = branco a 12%
-  - sem mola, sem esticar a bolinha, sem som
+  Interruptor (ui/switch)
+  - trilho 64×28, pílula branca que vira uma gota de vidro enquanto atravessa
+  - clicar, arrastar ou dar um peteleco; teclado também
+  - ligado = roxo; desligado = cinza; ação perigosa = vermelho
+  - dentro de pílula pequena: altura={18}, nunca scale
 
-Evita: tamanhos diferentes por tela, interruptor reduzido com scale.
+  Caixa de marcar (ui/checkbox; só o desenho: ui/marca-vidro)
+  - 22px, canto de 30%, sem borda: cinza claro quando vazia, roxa com ✓ quando marcada
+  - no clique o vidro incha com luz BRANCA, nunca azul
+  - notas e mapa de funil usam a versão em CSS (.marca-css)
+
+Evita: tamanhos diferentes por tela, caixa ou interruptor desenhado à mão.
 
 
 -------------------------------------------------------------------------------
@@ -100,7 +127,7 @@ transparente, texto branco e ícone na mesma cor, mais forte. Sem borda, sem
 bisel.
 
   - fundo: a cor do status a 20% (ex.: verde-500/20)
-  - texto: branco a 90%
+  - texto: branco
   - ícone: a cor do status, tom mais claro (ex.: verde-300)
   - 11px, cantos totalmente arredondados
 
@@ -113,7 +140,7 @@ Evita: texto colorido com borda colorida, que parece botão e cansa a leitura.
 Regra: roxo nunca em texto, borda, foco ou barra de rolagem.
 
   - foco: anel branco a 40%
-  - barra de rolagem: branco a 14% (22% no hover)
+  - barra de rolagem: branco a 10% (20% no hover)
   - link/ação de texto ("Limpar filtro"): ação de texto neutra, não roxa
   - roxo permitido: fundo de botão principal, card de destaque, ícone,
     interruptor ligado
@@ -272,3 +299,42 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
       · área das linhas medida até o fim da tela: a página não rola, só a
         tabela;
       · no celular, onde a tabela vira cards, volta a rolar com a página.
+
+
+18. ABERTURA DOS MENUS (select, menu de ações, calendário e horário)
+------------------------------------------------------------
+  O próprio botão vira o menu: leva um tranco para baixo, cresce em volta do
+  lugar dele, passa um pouco acima e assenta. Fechar é o menu voltando a ser
+  botão, e o texto reaparece saindo do desfoque. Cor e cantos são os do menu.
+  Já vem pronto em Select, DropdownMenu e Popover (ui/menu-fluido.tsx e
+  ui/campo-vivo.ts): não colocar outra animação de abrir ou fechar por cima.
+  Texto dentro do botão sempre num elemento (<span>), nunca solto.
+  Menu não tem borda: só o fundo e a sombra. Lista que rola dentro dele some aos
+  poucos na ponta que ainda tem item escondido (ui/esmaecer.ts); título de coluna
+  fica fora da parte que rola.
+
+
+19. CAMPOS SEM BORDA (texto, lista de escolha, data, horário)
+------------------------------------------------------------
+  Só o preenchimento cinza; em foco ou aberto o fundo clareia. A luz do vidro
+  fica para o que é peça: cards e botões. A caixa de marcar também não tem borda. Input,
+  Textarea e SelectTrigger já vêm assim; campo feito à mão leva a classe .campo-vidro.
+  Campos lado a lado têm a mesma altura.
+
+
+20. PILL DE SITUAÇÃO (ui/pill-marca.tsx)
+------------------------------------------------------------
+  Situação de cliente, contrato, atividade, fatura, despesa ou mensagem agendada usa
+  <PillMarca>, com a miniatura da logo. Roxo: valendo ou deu certo (Ativo, Andamento,
+  Pago, Enviada). Cinza: esperando ou encerrado (A vencer, Em aberto, Agendada, Concluído,
+  Inativo, Cancelada). Vermelho: só problema (Vencido, Falhou). Fica parada; gira uma vez
+  quando o texto muda ou quando o mouse entra no card ou na linha, que precisa ter o
+  atributo data-pill-area.
+
+
+21. GRÁFICOS, CAIXAS E TELAS DE FORA
+------------------------------------------------------------
+  Gráfico: a série principal é #6829C0 cheio; as de comparação são linhas #F4F4F4, mais
+  apagadas quanto mais distantes. Caixa dentro de card ou janela: branco a 6%, hover 10%,
+  sem borda. Login, 404 e ficha do cliente usam o mesmo fundo (appBackgroundStyle) e o
+  conteúdo em card cinza.

@@ -84,7 +84,7 @@ function useSideNavWallpaper(ref: React.RefObject<HTMLElement>, enabled: boolean
 /** Número de aprovações pendentes no canto do ícone "Agentes". */
 function BolinhaAprovacoes({ n }: { n: number }) {
   return (
-    <span className="pointer-events-none absolute -right-1 -top-1 z-20 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#6829c0] px-1 text-[9px] font-black tabular-nums text-white shadow-[0_0_8px_rgba(104,41,192,0.8)]">
+    <span className="pointer-events-none absolute -right-1 -top-1 z-20 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#6829c0] px-1 text-[11px] font-black tabular-nums text-white shadow-[0_0_8px_rgba(104,41,192,0.8)]">
       {n > 9 ? "9+" : n}
     </span>
   );
@@ -666,7 +666,7 @@ export const Header = () => {
                         className="flex h-10 w-10 shrink-0 snap-center items-center justify-center"
                       >
                         <span className="relative">
-                          <Icon className={cn("h-5 w-5 transition-colors duration-500", isHighlighted ? "lqg-text text-white" : avisoAgentes(item.url) ? "text-[#a78bfa]" : "text-white/40")} />
+                          <Icon className={cn("h-5 w-5 transition-colors duration-500", isHighlighted ? "lqg-text text-white" : avisoAgentes(item.url) ? "text-white" : "text-white/50")} />
                           {avisoAgentes(item.url) > 0 && <BolinhaAprovacoes n={avisoAgentes(item.url)} />}
                         </span>
                         <span className="sr-only">{item.title}{avisoAgentes(item.url) > 0 && ` (${avisoAgentes(item.url)} aprovações pendentes)`}</span>
@@ -683,7 +683,7 @@ export const Header = () => {
           <div className="flex shrink-0 items-center pl-1.5">
             <button
               onClick={() => logout()}
-              className="p-1.5 text-white/40 transition-all duration-300 hover:text-red-500"
+              className="p-1.5 text-white/50 transition-all duration-300 hover:text-red-500"
               title="Sair"
             >
               <Logout className="h-5 w-5" />
@@ -749,14 +749,14 @@ export const Header = () => {
                     className="group relative isolate z-10 flex h-10 w-10 shrink-0 transform-gpu items-center justify-center rounded-full will-change-transform md:h-11 md:w-11"
                   >
                     {!isActive && (
-                      <span className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-white/5 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                      <span className="pointer-events-none absolute inset-0 -z-10 rounded-full bg-white/[0.06] opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
                     )}
                     {!isActive && avisoAgentes(item.url) > 0 && (
                       <span className="pointer-events-none absolute inset-0 -z-10 animate-pulse rounded-full bg-[#6829c0]/35 shadow-[0_0_16px_rgba(104,41,192,0.6)]" />
                     )}
                     <Icon className={cn(
                       "relative z-10 h-4 w-4 transition-colors sm:h-[18px] sm:w-[18px]",
-                      isActive ? "lqg-text text-white" : avisoAgentes(item.url) ? "text-[#c4b5fd]" : "text-white/40 group-hover:text-white/70"
+                      isActive ? "lqg-text text-white" : avisoAgentes(item.url) ? "text-white" : "text-white/50 group-hover:text-white/70"
                     )} />
                     {avisoAgentes(item.url) > 0 && <BolinhaAprovacoes n={avisoAgentes(item.url)} />}
                     <span className="sr-only">{item.title}{avisoAgentes(item.url) > 0 && ` (${avisoAgentes(item.url)} aprovações pendentes)`}</span>
@@ -772,7 +772,7 @@ export const Header = () => {
         <div className="flex w-full shrink-0 items-center justify-center">
           <button
             onClick={() => logout()}
-            className="p-2 text-white/40 transition-all duration-300 hover:text-red-500"
+            className="p-2 text-white/50 transition-all duration-300 hover:text-red-500"
             title="Sair"
           >
             <Logout className="h-5 w-5" />

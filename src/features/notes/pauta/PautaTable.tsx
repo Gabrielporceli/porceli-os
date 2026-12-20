@@ -12,6 +12,7 @@ import { useMemo, useState } from "react";
 import { ExportSquare, SearchNormal1, Trash } from "iconsax-react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
+import { MarcaVidro } from "@/components/ui/marca-vidro";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePauta, type Ideia } from "./usePauta";
@@ -48,7 +49,7 @@ function Celula({
       rows={2}
       placeholder={placeholder}
       className={cn(
-        "w-full resize-none bg-transparent leading-snug outline-none placeholder:text-white/20 focus:bg-white/[0.04]",
+        "w-full resize-none bg-transparent leading-snug outline-none placeholder:text-white/50 focus:bg-white/[0.03]",
         className
       )}
     />
@@ -69,7 +70,7 @@ function Filtro({
   const TODOS = "__todos__";
   return (
     <Select value={valor ?? TODOS} onValueChange={(v) => onTrocar(v === TODOS ? null : v)}>
-      <SelectTrigger className="h-9 w-auto min-w-[10rem] gap-2 rounded-full border-0 bg-white/[0.06] px-3.5 py-0 text-xs font-medium text-white/80 transition-colors hover:bg-white/10 focus:ring-0 focus:ring-offset-0 data-[state=open]:bg-white/10">
+      <SelectTrigger className="h-9 w-auto min-w-[10rem] gap-2 rounded-full border-0 bg-white/[0.06] px-3.5 py-0 text-xs font-medium text-white/70 transition-colors hover:bg-white/10 focus:ring-0 focus:ring-offset-0 data-[state=open]:bg-white/10">
         <SelectValue />
       </SelectTrigger>
       <SelectContent>
@@ -95,20 +96,17 @@ function Linha({
   onAbrir: (id: string) => void;
 }) {
   return (
-    <tr className={cn("group border-b border-white/[0.04]", ideia.feito && "opacity-45")}>
+    <tr className={cn("group border-b border-white/[0.06]", ideia.feito && "opacity-45")}>
       <td className="px-3 py-2 align-top">
         <button
           type="button"
           onClick={() => onAtualizar(ideia.id, { feito: !ideia.feito })}
           title={ideia.feito ? "Marcar como não feito" : "Marcar como feito"}
-          className={cn(
-            "mt-1 grid h-4 w-4 place-content-center rounded border text-[10px] transition-colors",
-            ideia.feito
-              ? "border-primary bg-primary text-white"
-              : "border-white/25 hover:border-white/50"
-          )}
+          role="checkbox"
+          aria-checked={ideia.feito}
+          className="mt-0.5 block rounded-[30%]"
         >
-          {ideia.feito ? "OK" : ""}
+          <MarcaVidro marcada={ideia.feito} tamanho={18} />
         </button>
       </td>
 
@@ -119,20 +117,20 @@ function Linha({
           onClick={() => onAbrir(ideia.id)}
           title="Abrir roteiro"
           className={cn(
-            "block w-full rounded-lg px-1 py-0.5 text-left text-sm leading-snug text-white/85 transition-colors hover:bg-white/[0.06]",
+            "block w-full rounded-lg px-1 py-0.5 text-left text-sm leading-snug text-white transition-colors hover:bg-white/[0.06]",
             ideia.feito && "line-through",
-            !ideia.gancho && "text-white/25"
+            !ideia.gancho && "text-white/20"
           )}
         >
           {ideia.gancho || "Qual é o gancho?"}
           {ideia.roteiro && (
-            <span className="ml-2 rounded-full bg-white/[0.08] px-1.5 py-0.5 align-middle text-[9px] font-bold uppercase tracking-wider text-white/45 no-underline">
+            <span className="ml-2 rounded-full bg-white/[0.06] px-1.5 py-0.5 align-middle text-[11px] font-bold uppercase tracking-widest text-white/50 no-underline">
               roteiro
             </span>
           )}
         </button>
         {ideia.observacao && (
-          <span className="mt-0.5 block text-[10px] uppercase tracking-wider text-white/25">
+          <span className="mt-0.5 block text-[11px] uppercase tracking-widest text-white/20">
             {ideia.observacao}
           </span>
         )}
@@ -143,7 +141,7 @@ function Linha({
           valor={ideia.categoria}
           onMudar={(v) => onAtualizar(ideia.id, { categoria: v })}
           placeholder="sem categoria"
-          className="text-xs text-white/60"
+          className="text-xs text-white/70"
         />
       </td>
 
@@ -157,7 +155,7 @@ function Linha({
           <SelectTrigger
             className={cn(
               "h-7 w-full gap-1 rounded-lg border-0 bg-transparent px-1 py-0 text-xs hover:bg-white/[0.06] focus:ring-0 focus:ring-offset-0 data-[state=open]:bg-white/[0.06]",
-              ideia.formato ? "text-white/70" : "text-white/25"
+              ideia.formato ? "text-white/70" : "text-white/20"
             )}
           >
             <SelectValue />
@@ -181,12 +179,12 @@ function Linha({
                pode redirecionar esta aba. */
             rel="noopener noreferrer"
             title={ideia.referencia}
-            className="inline-block text-white/35 transition-colors hover:text-primary"
+            className="inline-block text-white/50 transition-colors hover:text-primary"
           >
             <Icon as={ExportSquare} size={14} />
           </a>
         ) : (
-          <span className="text-white/15">—</span>
+          <span className="text-white/20">—</span>
         )}
       </td>
 
@@ -195,7 +193,7 @@ function Linha({
           type="button"
           onClick={() => onRemover(ideia.id)}
           title="Excluir"
-          className="rounded-lg p-1 text-transparent transition-colors group-hover:text-white/30 hover:!text-rose-300"
+          className="rounded-lg p-1 text-transparent transition-colors group-hover:text-white/50 hover:!text-rose-300"
         >
           <Icon as={Trash} size={13} />
         </button>
@@ -234,19 +232,19 @@ export function PautaTable({ ideias, isLoading, criar, atualizar, remover }: Pro
   const feitos = ideias.filter((i) => i.feito).length;
 
   if (isLoading) {
-    return <p className="p-6 text-sm text-white/40">carregando a pauta…</p>;
+    return <p className="p-6 text-sm text-white/50">carregando a pauta…</p>;
   }
 
   return (
     <div className="space-y-3">
       <div className="surface-flat flex flex-wrap items-center gap-2 p-3.5">
-        <div className="flex min-w-[160px] flex-1 items-center gap-2 rounded-full bg-white/[0.04] px-3 py-1.5">
-          <Icon as={SearchNormal1} size={15} className="text-white/35" />
+        <div className="flex min-w-[160px] flex-1 items-center gap-2 rounded-full bg-white/[0.03] px-3 py-1.5">
+          <Icon as={SearchNormal1} size={15} className="text-white/50" />
           <input
             value={busca}
             onChange={(e) => setBusca(e.target.value)}
             placeholder="Buscar gancho…"
-            className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/25 outline-none"
+            className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/50 outline-none"
           />
         </div>
 
@@ -272,7 +270,7 @@ export function PautaTable({ ideias, isLoading, criar, atualizar, remover }: Pro
             "rounded-full px-3 py-1.5 text-xs transition-colors",
             verFeitos
               ? "bg-white/90 font-bold text-black"
-              : "bg-white/[0.04] text-white/45 hover:text-white/80"
+              : "bg-white/[0.03] text-white/50 hover:text-white"
           )}
         >
           {verFeitos ? "ocultar" : "mostrar"} {feitos} feito{feitos === 1 ? "" : "s"}
@@ -289,7 +287,7 @@ export function PautaTable({ ideias, isLoading, criar, atualizar, remover }: Pro
 
       {visiveis.length === 0 ? (
         <section className="surface-flat p-5">
-          <p className="py-12 text-center text-sm text-white/40">
+          <p className="py-12 text-center text-sm text-white/50">
             {ideias.length === 0 ? "A pauta está vazia." : "Nada com esse filtro."}
           </p>
         </section>
@@ -298,7 +296,7 @@ export function PautaTable({ ideias, isLoading, criar, atualizar, remover }: Pro
           <div className="overflow-x-auto">
             <table className="w-full min-w-[720px] text-sm">
               <thead>
-                <tr className="border-b border-white/[0.08] text-[10px] uppercase tracking-widest text-white/35">
+                <tr className="border-b border-white/[0.06] text-[11px] uppercase tracking-widest text-white/50">
                   <th className="w-10 px-3 py-2.5" />
                   <th className="px-2 py-2.5 text-left font-black">Gancho</th>
                   <th className="w-40 px-2 py-2.5 text-left font-black">Categoria</th>
@@ -317,7 +315,7 @@ export function PautaTable({ ideias, isLoading, criar, atualizar, remover }: Pro
         </section>
       )}
 
-      <p className="px-1 text-[11px] text-white/25">
+      <p className="px-1 text-[11px] text-white/20">
         {visiveis.length} de {ideias.length} · clique no gancho pra abrir o roteiro
       </p>
 

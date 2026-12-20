@@ -551,7 +551,7 @@ function CanvasInner({ nodes: initialNodes, edges: initialEdges, onChange, heade
       type: 'pathEdge',
       // Taxa do cenário ativo, pro selinho no meio da linha.
       data: { ...e.data, rate: rateFor(e.data as never, scenario) },
-      markerEnd: { type: MarkerType.ArrowClosed, color: '#6829c0' },
+      markerEnd: { type: MarkerType.ArrowClosed, color: '#6829C0' },
     }));
   }, [edges, nodes, scenario]);
 
@@ -563,7 +563,7 @@ function CanvasInner({ nodes: initialNodes, edges: initialEdges, onChange, heade
 
       <div className="flex min-w-0 flex-1 flex-col gap-3">
         {header}
-        <div className="liquid-glass no-elevation flex min-h-0 flex-1 overflow-hidden rounded-2xl">
+        <div className="liquid-glass no-elevation flex min-h-0 flex-1 overflow-hidden rounded-3xl">
           <div className="relative min-w-0 flex-1" ref={wrapperRef} onDrop={onDrop} onDragOver={onDragOver}>
             <FunnelActionsContext.Provider value={actions}>
               <ReactFlow
@@ -615,8 +615,8 @@ function CanvasInner({ nodes: initialNodes, edges: initialEdges, onChange, heade
                 </Panel>
                 <AlignGuides x={guides.x} y={guides.y} />
                 <Controls showInteractive={false} />
-                <MiniMap pannable zoomable maskColor="rgba(0,0,0,0.35)" nodeColor="rgba(255,255,255,0.22)" nodeBorderRadius={6} />
-                <Background variant={BackgroundVariant.Dots} gap={GRID} size={1.4} color="#2a2a30" />
+                <MiniMap pannable zoomable maskColor="rgba(0,0,0,0.35)" nodeColor="rgba(255,255,255,0.2)" nodeBorderRadius={6} />
+                <Background variant={BackgroundVariant.Dots} gap={GRID} size={1.4} color="rgba(255,255,255,0.1)" />
               </ReactFlow>
             </FunnelActionsContext.Provider>
 

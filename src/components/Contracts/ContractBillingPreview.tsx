@@ -30,7 +30,7 @@ export function ContractBillingPreview({ startDate, endDate, paymentDay, value, 
 
   if (items.length === 0) {
     return (
-      <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 text-xs text-amber-500/80 font-medium">
+      <div className="p-4 rounded-xl bg-white/[0.06] text-xs text-white/70 font-medium">
         Nenhuma cobrança seria gerada com essas datas — confira o período do contrato.
       </div>
     );
@@ -44,30 +44,30 @@ export function ContractBillingPreview({ startDate, endDate, paymentDay, value, 
     <div className="space-y-2">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <CalendarTick className="w-3.5 h-3.5 text-white/30" />
+          <CalendarTick className="w-3.5 h-3.5 text-white/50" />
           <Label>Preview das Cobranças ({items.length})</Label>
         </div>
         {items.length > 1 && (
-          <span className="text-[10px] text-white/40 font-bold uppercase tracking-widest">
+          <span className="text-[11px] text-white/50 font-bold uppercase tracking-widest">
             Total {currency(total)}
           </span>
         )}
       </div>
 
-      <div className="rounded-xl border border-white/[0.05] bg-white/[0.02] divide-y divide-white/[0.05] overflow-hidden">
+      <div className="rounded-xl bg-white/[0.06] divide-y divide-white/[0.06] overflow-hidden">
         {visible.map((item, idx) => (
           <div key={`${item.dueDate}-${idx}`} className="flex items-center justify-between px-4 py-2.5">
-            <span className="text-white/60 text-xs font-medium capitalize">
+            <span className="text-white/70 text-xs font-medium capitalize">
               {singlePayment ? formatDate(item.dueDate) : item.reference}
             </span>
             <div className="flex items-center gap-3">
-              <span className="text-white/30 text-[11px]">{formatDate(item.dueDate)}</span>
+              <span className="text-white/50 text-[11px]">{formatDate(item.dueDate)}</span>
               <span className="text-white text-xs font-bold">{currency(item.amount)}</span>
             </div>
           </div>
         ))}
         {hiddenCount > 0 && (
-          <div className="px-4 py-2 text-center text-[11px] text-white/30 font-medium">
+          <div className="px-4 py-2 text-center text-[11px] text-white/50 font-medium">
             + {hiddenCount} cobrança{hiddenCount > 1 ? 's' : ''} até {formatDate(items[items.length - 1].dueDate)}
           </div>
         )}

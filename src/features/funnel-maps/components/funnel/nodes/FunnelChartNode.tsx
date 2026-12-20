@@ -8,8 +8,8 @@ import { useFunnelActions } from '../funnelContext';
 
 type FunnelChartProps = NodeProps & { data: { chart?: FunnelChartData; scenario?: Scenario } };
 
-// Do roxo claro ao escuro: cada etapa um tom mais fundo, como o funil do Dashboard.
-const SHADES = ['#8B5CF6', '#7C4DE0', '#6829C0', '#5A22A8', '#4A1D8F', '#3D1877'];
+// Do roxo da marca ao mais fundo, os mesmos tons dos dias do Calendário.
+const SHADES = ['#6829C0', '#6225A7', '#58218C', '#4A1C6E', '#3F185E', '#34144D'];
 
 const pct = (v: number) => `${v >= 10 ? Math.round(v * 100) : Math.round(v * 1000) / 10}%`;
 
@@ -23,9 +23,9 @@ function FunnelChartNodeImpl({ id, data }: FunnelChartProps) {
   const width = (s: FunnelStage) => Math.max(14, (s.people / max) * 100);
 
   return (
-    <div className="group w-[24rem] cursor-grab select-none rounded-2xl border border-black/10 bg-[#F4F4F4] p-4 text-[#2F2D2E] shadow-lg shadow-black/40">
+    <div className="group w-[24rem] cursor-grab select-none rounded-2xl bg-[#F4F4F4] p-4 text-[#343133] shadow-lg shadow-black/40">
       <div className="mb-3 flex items-center gap-2">
-        <span className="flex-1 text-[10px] font-black uppercase tracking-widest text-[#2F2D2E]/50">Funil</span>
+        <span className="flex-1 text-[10px] font-black uppercase tracking-widest text-[#343133]/50">Funil</span>
         <span className="rounded-md bg-[#6829C0] px-1.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white">
           {scenarioLabel}
         </span>
@@ -33,14 +33,14 @@ function FunnelChartNodeImpl({ id, data }: FunnelChartProps) {
           type="button"
           onClick={() => deleteNode(id)}
           title="Remover"
-          className="nodrag nopan text-[#2F2D2E]/40 opacity-0 transition-opacity hover:text-red-600 group-hover:opacity-100"
+          className="nodrag nopan text-[#343133]/40 opacity-0 transition-opacity hover:text-red-600 group-hover:opacity-100"
         >
           <X size={13} />
         </button>
       </div>
 
       {stages.length === 0 ? (
-        <p className="py-6 text-center text-xs text-[#2F2D2E]/50">Adicione e ligue cards no mapa para ver o funil.</p>
+        <p className="py-6 text-center text-xs text-[#343133]/50">Adicione e ligue cards no mapa para ver o funil.</p>
       ) : (
         <div className="space-y-0.5">
           {stages.map((s, i) => {
@@ -57,7 +57,7 @@ function FunnelChartNodeImpl({ id, data }: FunnelChartProps) {
                   <p className="flex items-baseline gap-1.5">
                     <span className="text-sm font-black tabular-nums tracking-tight">{formatNumber(s.people)}</span>
                     {i > 0 && (
-                      <span className="text-[10px] text-[#2F2D2E]/55">
+                      <span className="text-[10px] text-[#343133]/55">
                         {s.fromPrevious !== undefined ? `${pct(s.fromPrevious)} da etapa anterior` : ''}
                       </span>
                     )}
@@ -74,11 +74,11 @@ function FunnelChartNodeImpl({ id, data }: FunnelChartProps) {
 
       {stages.length > 1 && stages[0].people > 0 && (
         <div className="mt-3 flex items-center justify-between gap-2 border-t border-black/[0.08] pt-2.5 text-[10px]">
-          <span className="font-black uppercase tracking-widest text-[#2F2D2E]/50">
+          <span className="font-black uppercase tracking-widest text-[#343133]/50">
             {totalSales !== undefined ? 'Visitas → vendas' : 'Do topo ao fim'}
           </span>
           <span>
-            <span className="text-[#2F2D2E]/55">
+            <span className="text-[#343133]/55">
               {formatNumber(stages[stages.length - 1].people)} de {formatNumber(stages[0].people)} ·{' '}
             </span>
             <span className="text-xs font-black tabular-nums">{pct(stages[stages.length - 1].shareOfTop)}</span>

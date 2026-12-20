@@ -1,12 +1,14 @@
 'use client'
 import React, { useState } from 'react';
-import { motion, AnimatePresence, useMotionValue, useTransform } from 'framer-motion';
-import { ArrowRight, Eye, EyeSlash, Lock, Sms } from 'iconsax-react';
-import { Input } from '@/components/ui/input';
+import { motion, useMotionValue, useTransform } from 'framer-motion';
+import { Eye, EyeSlash, Lock, Sms } from 'iconsax-react';
+import { Checkbox } from '@/components/ui/checkbox';
 import { useAuth } from '@/hooks/useAuth';
 import { toast } from 'sonner';
 import { useNavigate } from 'react-router-dom';
-import { loginWallpaperStyle, loginOverlayStyle } from '@/lib/appBackground';
+import { LiquidGlassButton } from '@/components/ui/liquid-glass-button';
+import { TrocaTexto } from '@/components/ui/troca-suave';
+import { appBackgroundStyle } from '@/lib/appBackground';
 
 const Login = () => {
   const { login } = useAuth();
@@ -42,13 +44,7 @@ const Login = () => {
     try {
       const success = await login(email, password);
       if (success) {
-        toast.success('Login realizado com sucesso!', {
-          style: {
-            background: '#6829c0',
-            color: 'white',
-            border: '1px solid #8B5CF6',
-          },
-        });
+        toast.success('Login realizado com sucesso!');
         navigate('/dashboard');
       }
     } catch (error) {
@@ -61,11 +57,7 @@ const Login = () => {
 
   return (
     <div className="min-h-screen w-screen bg-porceli-dark relative overflow-hidden flex items-center justify-center px-4">
-      {/* Wallpaper desfocado + escurecimento com grão.
-          O grão NÃO pode voltar a ser uma camada com mix-blend-mode por cima:
-          ver appBackground.ts. */}
-      <div className="absolute inset-0" style={loginWallpaperStyle} />
-      <div className="absolute inset-0 pointer-events-none" style={loginOverlayStyle} />
+      <div className="absolute inset-0" style={appBackgroundStyle} />
 
       <motion.div
         initial={{ opacity: 0, y: 20 }}
@@ -103,7 +95,7 @@ const Login = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="text-xl font-bold gradient-text"
+                  className="text-lg font-bold text-white"
                 >
                   Porceli System
                 </motion.h1>
@@ -112,7 +104,7 @@ const Login = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
-                  className="text-porceli-gray-400 text-xs"
+                  className="text-white/50 text-xs"
                 >
                   Faça login para continuar
                 </motion.p>
@@ -128,9 +120,9 @@ const Login = () => {
                     whileHover={{ scale: 1.01 }}
                     transition={{ type: "spring", stiffness: 400, damping: 25 }}
                   >
-                    <div className="relative flex items-center overflow-hidden rounded-lg">
+                    <div className="relative flex items-center overflow-hidden rounded-2xl">
                       <div className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors duration-300 z-10 ${
-                        focusedInput === "email" ? 'text-porceli-purple' : 'text-white/40'
+                        focusedInput === "email" ? 'text-white' : 'text-white/50'
                       }`}>
                         <Sms className="w-4 h-4" />
                       </div>
@@ -141,7 +133,7 @@ const Login = () => {
                         onChange={(e) => setEmail(e.target.value)}
                         onFocus={() => setFocusedInput("email")}
                         onBlur={() => setFocusedInput(null)}
-                        className="w-full bg-white/[0.03] border-white/5 focus:border-white/40 focus:bg-white/[0.07] text-white placeholder:text-white/20 h-12 rounded-2xl transition-all duration-300 pl-10 pr-3 focus:shadow-[0_0_20px_rgba(104,41,192,0.1)] outline-none"
+                        className="campo-vidro w-full bg-white/[0.03] border-white/[0.06] focus:border-white/40 focus:bg-white/[0.06] text-white placeholder:text-white/50 h-12 rounded-2xl transition-all duration-300 pl-10 pr-3 outline-none"
                         required
                       />
                     </div>
@@ -154,9 +146,9 @@ const Login = () => {
                     whileHover={{ scale: 1.01 }}
                     transition={{ type: "spring", stiffness: 400, damping: 25 }}
                   >
-                    <div className="relative flex items-center overflow-hidden rounded-lg">
+                    <div className="relative flex items-center overflow-hidden rounded-2xl">
                       <div className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors duration-300 z-10 ${
-                        focusedInput === "password" ? 'text-porceli-purple' : 'text-white/40'
+                        focusedInput === "password" ? 'text-white' : 'text-white/50'
                       }`}>
                         <Lock className="w-4 h-4" />
                       </div>
@@ -167,7 +159,7 @@ const Login = () => {
                         onChange={(e) => setPassword(e.target.value)}
                         onFocus={() => setFocusedInput("password")}
                         onBlur={() => setFocusedInput(null)}
-                        className="w-full bg-white/[0.03] border-white/5 focus:border-white/40 focus:bg-white/[0.07] text-white placeholder:text-white/20 h-12 rounded-2xl transition-all duration-300 pl-10 pr-12 focus:shadow-[0_0_20px_rgba(104,41,192,0.1)] outline-none"
+                        className="campo-vidro w-full bg-white/[0.03] border-white/[0.06] focus:border-white/40 focus:bg-white/[0.06] text-white placeholder:text-white/50 h-12 rounded-2xl transition-all duration-300 pl-10 pr-12 outline-none"
                         required
                       />
                       <button
@@ -176,9 +168,9 @@ const Login = () => {
                         className="absolute right-3 top-1/2 -translate-y-1/2 focus:outline-none z-10"
                       >
                         {showPassword ? (
-                          <Eye className="w-4 h-4 text-white/40 hover:text-porceli-purple transition-colors duration-300" />
+                          <Eye className="w-4 h-4 text-white/50 hover:text-white transition-colors duration-300" />
                         ) : (
-                          <EyeSlash className="w-4 h-4 text-white/40 hover:text-porceli-purple transition-colors duration-300" />
+                          <EyeSlash className="w-4 h-4 text-white/50 hover:text-white transition-colors duration-300" />
                         )}
                       </button>
                     </div>
@@ -188,59 +180,22 @@ const Login = () => {
                 {/* Remember me */}
                 <div className="flex items-center justify-between pt-1">
                   <div className="flex items-center space-x-3">
-                    <div className="relative flex items-center">
-                      <input
-                        id="remember-me"
-                        type="checkbox"
-                        checked={rememberMe}
-                        onChange={() => setRememberMe(!rememberMe)}
-                        className="peer h-4 w-4 cursor-pointer appearance-none rounded border-2 border-porceli-gray-600/60 bg-porceli-dark/80 transition-all duration-300 checked:border-porceli-purple checked:bg-porceli-purple focus:ring-2 focus:ring-porceli-purple/30 focus:ring-offset-0"
-                      />
-                      <div className="pointer-events-none absolute inset-0 flex items-center justify-center text-white opacity-0 transition-opacity duration-200 peer-checked:opacity-100">
-                        <svg className="h-3 w-3" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                      </div>
-                    </div>
-                    <label htmlFor="remember-me" className="text-sm text-porceli-gray-300 cursor-pointer hover:text-white transition-colors duration-200">
+                    <Checkbox id="remember-me" checked={rememberMe} onCheckedChange={(v) => setRememberMe(v === true)} />
+                    <label htmlFor="remember-me" className="text-sm text-white/70 cursor-pointer hover:text-white transition-colors duration-200">
                       Lembrar de mim
                     </label>
                   </div>
                 </div>
 
                 {/* Sign in button */}
-                <motion.button
+                <LiquidGlassButton
                   type="submit"
+                  tint="primary"
                   disabled={isLoading}
-                  className="w-full relative group/button mt-5"
+                  className="mt-5 h-12 w-full text-xs font-bold uppercase tracking-widest"
                 >
-                  <div className="relative overflow-hidden bg-porceli-purple text-white font-bold h-12 rounded-2xl transition-all duration-300 flex items-center justify-center shadow-[0_0_20px_rgba(104,41,192,0.4)] group-hover:shadow-[0_0_30px_rgba(104,41,192,0.6)]">
-                    <AnimatePresence mode="wait">
-                      {isLoading ? (
-                        <motion.div
-                          key="loading"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          className="flex items-center justify-center"
-                        >
-                          <div className="w-4 h-4 border-2 border-white/70 border-t-transparent rounded-full animate-spin" />
-                        </motion.div>
-                      ) : (
-                        <motion.span
-                          key="button-text"
-                          initial={{ opacity: 0 }}
-                          animate={{ opacity: 1 }}
-                          exit={{ opacity: 0 }}
-                          className="flex items-center justify-center gap-1 text-sm font-medium"
-                        >
-                          Entrar
-                          <ArrowRight className="w-3 h-3 group-hover/button:translate-x-1 transition-transform duration-300" />
-                        </motion.span>
-                      )}
-                    </AnimatePresence>
-                  </div>
-                </motion.button>
+                  <TrocaTexto>{isLoading ? 'Entrando…' : 'Entrar'}</TrocaTexto>
+                </LiquidGlassButton>
 
               </form>
             </div>

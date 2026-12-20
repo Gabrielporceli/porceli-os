@@ -20,12 +20,14 @@ interface DatePickerProps {
     setDate: (date?: Date) => void;
     className?: string;
     placeholder?: string;
+    /** Data como 22/12/2026, para campo estreito. No celular já é sempre assim. */
+    curto?: boolean;
 }
 
-export function DatePicker({ date, setDate, className, placeholder = "Selecione uma data" }: DatePickerProps) {
+export function DatePicker({ date, setDate, className, placeholder = "Selecione uma data", curto: forcarCurto = false }: DatePickerProps) {
     // Celular: "20/11/2026" no lugar de "20 de novembro de 2026", que passava
     // por cima do campo ao lado (ex.: o ícone do horário).
-    const curto = useIsMobile();
+    const curto = useIsMobile() || forcarCurto;
     // Fecha ao escolher o dia: aberto, o calendário ficava por cima do campo seguinte e parecia ser dele
     // (renegociação da Luz Solar, 05/11/2026).
     const [aberto, setAberto] = React.useState(false);
@@ -51,13 +53,13 @@ export function DatePicker({ date, setDate, className, placeholder = "Selecione 
                         // data-[state=open] sobrescreve pra não pegar o bg-accent
                         // cinza que o variant="outline" aplica quando o popover
                         // abre — o botão deve ficar igual, aberto ou fechado.
-                        "w-full justify-start text-left font-medium bg-white/[0.03] border-white/[0.05] text-white/70 hover:bg-white/[0.06] hover:border-white/[0.1] hover:text-white data-[state=open]:bg-white/[0.03] data-[state=open]:text-white/70 transition-all rounded-xl h-11 px-4",
-                        !date && "text-white/40",
+                        "campo-vidro w-full justify-start text-left font-medium bg-white/[0.06] border-white/[0.06] text-white/70 hover:bg-white/[0.06] hover:border-white/10 hover:text-white data-[state=open]:bg-white/[0.06] data-[state=open]:text-white/70 transition-all rounded-xl h-11 px-4",
+                        !date && "text-white/50",
                         className
                     )}
                 >
                     <CalendarIcon className="mr-2 h-4 w-4 text-primary opacity-60" />
-                    {date && isValid(date) ? format(date, curto ? "dd/MM/yyyy" : "PPP", { locale: ptBR }) : <span>{placeholder}</span>}
+                    <span>{date && isValid(date) ? format(date, curto ? "dd/MM/yyyy" : "PPP", { locale: ptBR }) : placeholder}</span>
                 </Button>
             </PopoverTrigger>
             <PopoverContent

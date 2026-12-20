@@ -47,7 +47,7 @@ export function LiquidGlassFilter() {
 
 export interface LiquidGlassButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  /** Tom do vidro. "neutral" = vidro escuro; demais = vidro tingido na cor. */
+  /** Tom do botão. "neutral" = o cinza principal dos cards; demais = vidro tingido na cor. */
   tint?: "neutral" | "primary" | "success" | "danger";
 }
 
@@ -63,7 +63,7 @@ export const LiquidGlassButton = React.forwardRef<
         ? "lqg-lens--success"
         : tint === "danger"
           ? "lqg-lens--danger"
-          : "";
+          : "lqg-lens--cinza";
   return (
     <button
       ref={ref}

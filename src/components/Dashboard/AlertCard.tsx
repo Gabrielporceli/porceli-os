@@ -35,7 +35,7 @@ export function AlertCard({ className, limit, alerts = [] }: AlertCardProps) {
 
   return (
     <Card className={cn("surface-flat overflow-hidden h-full animate-premium-in shadow-2xl", className)}>
-      <div className="p-6 border-b border-white/5">
+      <div className="p-6 border-b border-white/[0.06]">
         <h3 className="text-lg font-semibold text-white tracking-tight">Alertas & Notificações</h3>
       </div>
 
@@ -46,17 +46,17 @@ export function AlertCard({ className, limit, alerts = [] }: AlertCardProps) {
             <p className="text-sm text-white">Sem alertas no momento</p>
           </div>
         ) : (
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-white/[0.06]">
             {alertsToShow.map((alert) => (
               <div
                 key={alert.id}
-                className="flex items-center justify-between gap-8 px-6 py-4 hover:bg-white/[0.04] transition-all duration-300 group"
+                className="flex items-center justify-between gap-8 px-6 py-4 hover:bg-white/[0.03] transition-all duration-300 group"
               >
                 <div className="flex-1 min-w-0">
                   <h4 className="text-white font-semibold text-sm">{alert.title}</h4>
-                  <p className="text-white/40 text-xs mt-0.5 truncate">{alert.description}</p>
+                  <p className="text-white/50 text-xs mt-0.5 truncate">{alert.description}</p>
                 </div>
-                <span className="text-white/40 text-xs shrink-0">{alert.timestamp}</span>
+                <span className="text-white/50 text-xs shrink-0">{alert.timestamp}</span>
               </div>
             ))}
           </div>

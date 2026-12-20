@@ -15,10 +15,10 @@ export function SideHandles({ color, selected }: { color: string; selected?: boo
   return (
     <>
       <Handle id="in" type="target" position={Position.Left} title="Entrada" className={area}>
-        <span className={barra} style={{ background: 'rgba(255,255,255,0.55)' }} />
+        <span className={barra} style={{ background: 'rgba(255,255,255,0.5)' }} />
       </Handle>
       <Handle id="out" type="source" position={Position.Right} title="Saída" className={area}>
-        <span className={barra} style={{ background: '#8B5CF6' }} />
+        <span className={barra} style={{ background: '#6829C0' }} />
       </Handle>
     </>
   );

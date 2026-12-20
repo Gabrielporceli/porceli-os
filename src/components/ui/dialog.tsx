@@ -160,7 +160,7 @@ const GrowFromClickOrigin = React.forwardRef<
       // Bônus: some um backdrop-filter com feDisplacementMap por modal
       // aberto, que é dos efeitos mais caros da tela.
       refraction={false}
-      // Vidro CINZA (#2F2D2E) dos cards do sistema, na versão mais sólida
+      // Vidro CINZA (#343133) dos cards do sistema, na versão mais sólida
       // pra modal (.surface-modal).
       material="surface-modal"
       radius={24}
@@ -259,7 +259,7 @@ const NotchedFromClickOrigin = React.forwardRef<
             title="Fechar"
             className="surface-modal flex h-full w-full items-center justify-center !rounded-full transition-transform hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
           >
-            <X className="relative z-10 h-[18px] w-[18px] text-white/85" />
+            <X className="relative z-10 h-[18px] w-[18px] text-white" />
             <span className="sr-only">Fechar</span>
           </DialogPrimitive.Close>
         }

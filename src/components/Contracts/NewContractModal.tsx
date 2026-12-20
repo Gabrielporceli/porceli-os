@@ -178,29 +178,10 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
       >
         {/* Content with Custom Scrollbar */}
         <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
-          <style>{`
-            .custom-scrollbar::-webkit-scrollbar {
-              width: 8px;
-            }
-            .custom-scrollbar::-webkit-scrollbar-track {
-              background: transparent;
-            }
-            .custom-scrollbar::-webkit-scrollbar-thumb {
-              background: #6829c0;
-              border-radius: 4px;
-            }
-            .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-              background: #6B21D3;
-            }
-            .custom-scrollbar {
-              scrollbar-width: thin;
-              scrollbar-color: #6829c0 transparent;
-            }
-          `}</style>
 
           <form id="new-contract-form" onSubmit={handleSubmit} className="p-6 space-y-8">
             <div className="space-y-6">
-              <h3 className="text-[11px] font-black text-white/40 uppercase tracking-[0.2em] border-b border-white/[0.05] pb-2">
+              <h3 className="text-[11px] font-black text-white/50 uppercase tracking-widest border-b border-white/[0.06] pb-2">
                 Dados do Contrato
               </h3>
 
@@ -215,12 +196,12 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                       if (client) setSelectedClientName(client.company);
                     }}
                   >
-                    <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/70 font-medium">
+                    <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70 font-medium">
                       <SelectValue placeholder="Selecionar Cliente" />
                     </SelectTrigger>
                     <SelectContent>
                       {clients.length === 0 ? (
-                        <div className="p-2 text-white/40 text-sm text-center">Nenhum cliente encontrado</div>
+                        <div className="p-2 text-white/50 text-sm text-center">Nenhum cliente encontrado</div>
                       ) : (
                         clients.map((client) => (
                           <SelectItem
@@ -243,7 +224,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                     placeholder="Ex: Gestão de Tráfego"
                     value={formData.type}
                     onChange={(e) => handleChange('type', e.target.value)}
-                    className="bg-white/[0.03] border-white/[0.05] text-white focus:border-white/40 placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] text-white focus:border-white/40 placeholder:text-white/50 h-11 rounded-xl transition-all"
                     required
                   />
                 </div>
@@ -261,7 +242,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                     />
                   </div>
                   {custom && (
-                    <p className="text-white/40 text-xs ml-1">
+                    <p className="text-white/50 text-xs ml-1">
                       Defina cada pagamento com valor, vencimento e forma própria, em vez de uma mensalidade fixa.
                     </p>
                   )}
@@ -276,10 +257,10 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                 )}
 
 {!custom && (
-                <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/[0.05] rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-white/[0.06] rounded-xl">
                   <div className="space-y-0.5">
                     <Label className="text-white font-medium">Pagamento Único</Label>
-                    <p className="text-white/40 text-xs text-balance">
+                    <p className="text-white/50 text-xs text-balance">
                       Cobra o valor total de uma vez, na data de início — em vez de mensalmente.
                     </p>
                   </div>
@@ -308,7 +289,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                             handleChange('monthly_value', "");
                           }
                         }}
-                        className="bg-white/[0.03] border-white/[0.05] text-white focus:border-white/40 placeholder:text-white/20 h-11 rounded-xl pl-10 transition-all font-bold"
+                        className="bg-white/[0.03] border-white/[0.06] text-white focus:border-white/40 placeholder:text-white/50 h-11 rounded-xl pl-10 transition-all font-bold"
                         placeholder="0,00"
                         required
                       />
@@ -334,7 +315,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                             handleChange('payment_day', e.target.value);
                           }
                         }}
-                        className="bg-white/[0.03] border-white/[0.05] text-white focus:border-white/40 placeholder:text-white/20 h-11 rounded-xl transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                        className="bg-white/[0.03] border-white/[0.06] text-white focus:border-white/40 placeholder:text-white/50 h-11 rounded-xl transition-all [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                         placeholder="Ex: 10"
                         required
                       />
@@ -350,7 +331,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                     placeholder="https://..."
                     value={formData.contract_url}
                     onChange={(e) => handleChange('contract_url', e.target.value)}
-                    className="bg-white/[0.03] border-white/[0.05] text-white focus:border-white/40 placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] text-white focus:border-white/40 placeholder:text-white/50 h-11 rounded-xl transition-all"
                   />
                 </div>
 
@@ -398,7 +379,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                 <div className="space-y-2">
                   <Label htmlFor="status" className="text-white/70 text-xs font-bold uppercase tracking-widest ml-1">Status</Label>
                   <Select value={formData.status} onValueChange={(value) => handleChange('status', value)}>
-                    <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/70 font-medium">
+                    <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70 font-medium">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -413,7 +394,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                 <div className="space-y-2">
                   <Label className="text-white/70 text-xs font-bold uppercase tracking-widest ml-1">Tipo de receita</Label>
                   <Select value={category} onValueChange={(value) => setCategory(value as typeof category)}>
-                    <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/70 font-medium">
+                    <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70 font-medium">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -457,7 +438,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
         </div>
 
         {/* Footer fixo */}
-        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
           <motion.div
           >
             <button type="button" onClick={onClose} className="acao-texto">Cancelar</button>

@@ -138,9 +138,9 @@ export default function AgentsHub() {
 
       {agents.length === 0 ? (
         <section className="surface-flat no-elevation flex min-h-0 flex-1 flex-col items-center justify-center rounded-3xl px-4 text-center md:h-full">
-          <Icon as={Cpu} size={28} className="mx-auto mb-3 text-white/25" />
-          <p className="text-sm text-white/45">Nenhum agente ainda</p>
-          <p className="mt-1 text-xs text-white/30">
+          <Icon as={Cpu} size={28} className="mx-auto mb-3 text-white/20" />
+          <p className="text-sm text-white/50">Nenhum agente ainda</p>
+          <p className="mt-1 text-xs text-white/50">
             O primeiro que você criar vira o agente principal; cada um ganha um terminal aqui.
           </p>
         </section>

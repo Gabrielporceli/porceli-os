@@ -3,17 +3,16 @@ import { lerMoeda } from "@/lib/utils";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Add, CalendarRemove } from 'iconsax-react';
+import { Add } from 'iconsax-react';
 
 import { DatePicker } from "@/components/ui/date-picker";
 import { TimePicker } from "@/components/ui/time-picker";
 import { format, parseISO } from "date-fns";
-import { Switch } from "@/components/ui/switch";
+import { ReuniaoDoLead } from "@/components/Leads/ReuniaoDoLead";
 
 interface Stage {
   id: string;
@@ -32,6 +31,7 @@ interface NewLeadModalProps {
     email?: string;
     stage: string;
     value?: number;
+    data_fechamento?: string;
     meeting_date?: string;
     reuniao_realizada?: boolean;
   }) => void;
@@ -50,6 +50,7 @@ export function NewLeadModal({
     email: "",
     stage: "",
     value: "",
+    data_fechamento: "",
     meeting_date: "",
     meeting_time: "",
     reuniao_realizada: false,
@@ -70,6 +71,7 @@ export function NewLeadModal({
       email: formData.email || undefined,
       stage: formData.stage,
       value: value,
+      data_fechamento: formData.data_fechamento || undefined,
       meeting_date: formData.meeting_date && formData.meeting_time 
         ? new Date(`${formData.meeting_date}T${formData.meeting_time}:00`).toISOString()
         : formData.meeting_date || undefined,
@@ -84,6 +86,7 @@ export function NewLeadModal({
       email: "",
       stage: "",
       value: "",
+      data_fechamento: "",
       meeting_date: "",
       meeting_time: "",
       reuniao_realizada: false,
@@ -144,7 +147,7 @@ export function NewLeadModal({
               value={formData.name}
               onChange={(e) => handleInputChange("name", e.target.value)}
               placeholder="Nome do lead"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
@@ -154,7 +157,7 @@ export function NewLeadModal({
               value={formData.company}
               onChange={(e) => handleInputChange("company", e.target.value)}
               placeholder="Nome da empresa"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
@@ -164,14 +167,14 @@ export function NewLeadModal({
               value={formData.phone}
               onChange={(e) => handleInputChange("phone", e.target.value)}
               placeholder="(11) 99999-9999"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
           <div className="space-y-2">
             <Label className="text-white/70 text-sm font-medium">Etapa *</Label>
             <Select value={formData.stage} onValueChange={(value) => handleInputChange("stage", value)}>
-              <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/70">
+              <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70">
                 <SelectValue>{getStageSelected()}</SelectValue>
               </SelectTrigger>
               <SelectContent>
@@ -193,19 +196,30 @@ export function NewLeadModal({
               value={formData.email}
               onChange={(e) => handleInputChange("email", e.target.value)}
               placeholder="email@exemplo.com"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
-          <div className="space-y-2">
-            <Label className="text-white/70 text-sm font-medium">Valor (Opcional)</Label>
-            <Input
-              value={formData.value}
-              onChange={(e) => handleValueChange(e.target.value)}
-              placeholder="R$ 0,00"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
-              inputMode="decimal"
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label className="text-white/70 text-sm font-medium">Valor (Opcional)</Label>
+              <Input
+                value={formData.value}
+                onChange={(e) => handleValueChange(e.target.value)}
+                placeholder="R$ 0,00"
+                className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
+                inputMode="decimal"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white/70 text-sm font-medium">Data de Fechamento</Label>
+              <DatePicker
+                curto
+                placeholder="Previsão"
+                date={formData.data_fechamento ? parseISO(formData.data_fechamento) : undefined}
+                setDate={(d) => handleInputChange("data_fechamento", d ? format(d, "yyyy-MM-dd") : "")}
+              />
+            </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
@@ -221,49 +235,24 @@ export function NewLeadModal({
 
             <div className="space-y-2">
               <Label className="text-white/70 text-sm font-medium">Hora da Reunião</Label>
-              <TimePicker
+              <TimePicker className="h-11"
                 value={formData.meeting_time}
                 onChange={(time) => handleInputChange("meeting_time", time)}
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/[0.05] rounded-xl">
-            <div className="space-y-0.5">
-              <Label className="text-white font-medium">Reunião Realizada?</Label>
-              <p className="text-white/40 text-xs text-balance">
-                Marque se esta reunião já aconteceu.
-              </p>
-            </div>
-            <Switch
-              checked={formData.reuniao_realizada}
-              onCheckedChange={(checked) => handleInputChange("reuniao_realizada", checked)}
-            />
-          </div>
-
-          <div className="flex items-center justify-between p-4 bg-red-500/5 border border-red-500/10 rounded-xl">
-            <div className="space-y-0.5">
-              <Label className="text-red-400 font-medium">Reunião Cancelada?</Label>
-              <p className="text-red-400/40 text-xs text-balance">
-                Clique para limpar os dados de agendamento.
-              </p>
-            </div>
-            <Button 
-              type="button" 
-              variant="outline" 
-              size="sm"
-              onClick={handleCancelMeeting}
-              className="border-red-500/30 text-red-500 hover:bg-red-500/20 hover:text-red-400 transition-all rounded-lg gap-2"
-            >
-              <CalendarRemove className="w-3.5 h-3.5" />
-              Limpar
-            </Button>
-          </div>
+          <ReuniaoDoLead
+            realizada={!!formData.reuniao_realizada}
+            onRealizada={(valor) => handleInputChange("reuniao_realizada", valor)}
+            marcada={!!(formData.meeting_date || formData.meeting_time)}
+            onLimpar={handleCancelMeeting}
+          />
 
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
           <motion.div
           >
             <button type="button" onClick={() => onOpenChange(false)} className="acao-texto">Cancelar</button>

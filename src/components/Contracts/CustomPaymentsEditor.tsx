@@ -72,9 +72,9 @@ export function CustomPaymentsEditor({ payments, onChange, defaultDate }: Props)
   return (
     <div className="space-y-3">
       {payments.map((p, i) => (
-        <div key={p.id} className="overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.03]">
-          <div className="flex items-center justify-between border-b border-white/5 px-4 py-2.5">
-            <span className="text-[10px] font-black uppercase tracking-widest text-white/50">Pagamento {i + 1}</span>
+        <div key={p.id} className="overflow-hidden rounded-2xl bg-white/[0.06]">
+          <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
+            <span className="text-[11px] font-black uppercase tracking-widest text-white/50">Pagamento {i + 1}</span>
             {payments.length > 1 && (
               <button type="button" onClick={() => onChange(payments.filter((x) => x.id !== p.id))} className="acao-texto perigo">
                 Remover
@@ -85,18 +85,18 @@ export function CustomPaymentsEditor({ payments, onChange, defaultDate }: Props)
           <div className="space-y-3 p-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/40">Valor</label>
+                <label className="text-[11px] font-black uppercase tracking-widest text-white/50">Valor</label>
                 <input
                   type="text"
                   inputMode="numeric"
                   value={formatAmount(p.amountStr)}
                   onChange={(e) => update(p.id, { amountStr: e.target.value.replace(/\D/g, "") })}
                   placeholder="R$ 0,00"
-                  className="w-full rounded-xl border border-white/[0.08] bg-white/[0.04] px-3 py-2.5 text-sm font-semibold text-white transition-colors focus:border-white/40 focus:outline-none"
+                  className="w-full rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2.5 text-sm font-semibold text-white transition-colors focus:border-white/40 focus:outline-none"
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/40">Vencimento</label>
+                <label className="text-[11px] font-black uppercase tracking-widest text-white/50">Vencimento</label>
                 <DatePicker
                   date={p.dueDate ? parseISO(p.dueDate) : undefined}
                   setDate={(d) => update(p.id, { dueDate: d ? format(d, "yyyy-MM-dd") : "" })}
@@ -130,7 +130,7 @@ export function CustomPaymentsEditor({ payments, onChange, defaultDate }: Props)
       </button>
 
       <div className="flex justify-between px-1 text-sm">
-        <span className="text-white/60">Total dos pagamentos</span>
+        <span className="text-white/70">Total dos pagamentos</span>
         <span className="font-bold text-white">{brl(paymentsTotal(payments))}</span>
       </div>
     </div>

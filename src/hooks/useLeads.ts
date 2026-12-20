@@ -23,6 +23,8 @@ export interface Lead {
   meeting_date: string | null;
   reuniao_realizada: boolean | null;
   proposta_url: string | null;
+  /** Previsão enquanto em aberto; o dia em que fechou depois de virar CLIENTE. */
+  data_fechamento: string | null;
   photo_url: string | null;
   remotejid: string | null;
 }
@@ -39,6 +41,7 @@ export interface LeadInput {
   meeting_date?: string;
   reuniao_realizada?: boolean;
   proposta_url?: string | null;
+  data_fechamento?: string | null;
   remotejid?: string;
 }
 
@@ -110,6 +113,7 @@ export function useLeads() {
               stage: leadData.stage,
               tags: leadData.tags || [],
               value: leadData.value || null,
+              data_fechamento: leadData.data_fechamento || null,
               notes: leadData.notes || null,
               meeting_date: leadData.meeting_date || null,
               reuniao_realizada: leadData.reuniao_realizada || false,
@@ -135,6 +139,7 @@ export function useLeads() {
             stage: leadData.stage,
             tags: leadData.tags || [],
             value: leadData.value || null,
+            data_fechamento: leadData.data_fechamento || null,
             notes: leadData.notes || null,
             meeting_date: leadData.meeting_date || null,
             reuniao_realizada: leadData.reuniao_realizada || false,
@@ -243,7 +248,7 @@ export function useLeads() {
       console.error('Erro ao atualizar etapa do lead:', error);
       toast({
         title: 'Erro',
-        description: 'Não foi possível atualizar a etapa do lead',
+        description: 'Não foi possível mover o lead. Tente novamente.',
         variant: 'destructive',
       });
       throw error;

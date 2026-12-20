@@ -108,7 +108,7 @@ export function DeleteContractDialog({
               {isExpired ? (
                 <div className="text-center space-y-4">
                   <p className="text-lg text-white font-medium">Este contrato já está vencido.</p>
-                  <p className="text-white/40 text-sm leading-relaxed">
+                  <p className="text-white/50 text-sm leading-relaxed">
                     Deseja remover este contrato do sistema?<br />Esta ação não pode ser desfeita.
                   </p>
                 </div>
@@ -120,18 +120,18 @@ export function DeleteContractDialog({
                       : 'Confirmar cancelamento do contrato?'}
                   </p>
 
-                  <div className="text-left bg-white/[0.02] p-6 rounded-2xl border border-white/[0.05] space-y-4">
+                  <div className="text-left bg-white/[0.06] p-6 rounded-2xl space-y-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-white/40 text-[10px] font-black uppercase tracking-widest">Meses Restantes</span>
+                      <span className="text-white/50 text-[11px] font-black uppercase tracking-widest">Meses Restantes</span>
                       <span className="text-white font-bold">{monthsRemaining}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-white/40 text-[10px] font-black uppercase tracking-widest">Valor Restante</span>
+                      <span className="text-white/50 text-[11px] font-black uppercase tracking-widest">Valor Restante</span>
                       <span className="text-white font-bold">{formatCurrency(remainingValue)}</span>
                     </div>
-                    <div className="pt-4 border-t border-white/[0.05] flex justify-between items-center">
-                      <span className="text-red-400/60 text-[10px] font-black uppercase tracking-widest">Multa Rescisória (20%)</span>
-                      <span className="text-red-400 font-black text-xl">{formatCurrency(penaltyFee)}</span>
+                    <div className="pt-4 border-t border-white/[0.06] flex justify-between items-center">
+                      <span className="text-red-400/60 text-[11px] font-black uppercase tracking-widest">Multa Rescisória (20%)</span>
+                      <span className="text-red-400 font-black text-2xl">{formatCurrency(penaltyFee)}</span>
                     </div>
                   </div>
                 </div>
@@ -144,7 +144,7 @@ export function DeleteContractDialog({
             <div className="p-7 space-y-6">
               <div className="space-y-5">
                 <div className="space-y-2">
-                  <label className="text-white/40 text-[10px] font-black uppercase tracking-widest">
+                  <label className="text-white/50 text-[11px] font-black uppercase tracking-widest">
                     Valor da Multa (R$)
                   </label>
                   <Input
@@ -153,7 +153,7 @@ export function DeleteContractDialog({
                     min="0"
                     value={fineAmount}
                     onChange={e => setFineAmount(e.target.value)}
-                    className="h-12 bg-white/[0.03] border-white/10 text-white rounded-2xl placeholder:text-white/20 focus:border-white/40 focus:ring-0 font-bold text-lg"
+                    className="h-12 bg-white/[0.03] border-white/10 text-white rounded-2xl placeholder:text-white/50 focus:border-white/40 focus:ring-0 font-bold text-lg"
                     placeholder="0.00"
                   />
                   <p className="text-white/20 text-xs">
@@ -162,7 +162,7 @@ export function DeleteContractDialog({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-white/40 text-[10px] font-black uppercase tracking-widest">
+                  <label className="text-white/50 text-[11px] font-black uppercase tracking-widest">
                     Data de Vencimento
                   </label>
                   <Input
@@ -182,7 +182,7 @@ export function DeleteContractDialog({
 
           {/* Footer — Step: confirm */}
           {step === 'confirm' && (
-            <div className="flex gap-3 p-6 border-t border-white/[0.05]">
+            <div className="flex gap-3 p-6 border-t border-white/[0.06]">
               <motion.div>
                 <LiquidGlassButton
                   tint="danger"
@@ -222,7 +222,7 @@ export function DeleteContractDialog({
 
           {/* Footer — Step: fine-form */}
           {step === 'fine-form' && (
-            <div className="flex gap-3 p-6 border-t border-white/[0.05]">
+            <div className="flex gap-3 p-6 border-t border-white/[0.06]">
               <motion.div>
                 <LiquidGlassButton
                   tint="danger"

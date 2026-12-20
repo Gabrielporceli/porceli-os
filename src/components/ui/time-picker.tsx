@@ -1,6 +1,7 @@
 import * as React from "react";
 import { Clock } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useEsmaecer } from "./esmaecer";
 import { Button } from "@/components/ui/button";
 import {
   Popover,
@@ -18,6 +19,8 @@ interface TimePickerProps {
 
 export function TimePicker({ value, onChange, className, placeholder = "00:00" }: TimePickerProps) {
   const [open, setOpen] = React.useState(false);
+  const horasRef = useEsmaecer();
+  const minutosRef = useEsmaecer();
   const listaRef = React.useRef<HTMLDivElement>(null);
 
   const hours = Array.from({ length: 24 }, (_, i) => i.toString().padStart(2, "0"));
@@ -54,13 +57,13 @@ export function TimePicker({ value, onChange, className, placeholder = "00:00" }
             // data-[state=open] sobrescreve pra não pegar o bg-accent cinza
             // que o variant="outline" aplica por padrão quando o popover abre
             // — o botão deve ficar igual, aberto ou fechado.
-            "w-full justify-start text-left font-medium bg-white/[0.06] border-white/[0.12] text-white hover:bg-white/[0.06] hover:border-white/25 hover:text-white data-[state=open]:bg-white/[0.06] data-[state=open]:border-white/25 data-[state=open]:text-white transition-colors rounded-xl h-10 px-3.5",
-            !value && "text-white/40",
+            "campo-vidro w-full justify-start text-left font-medium bg-white/[0.06] border-white/10 text-white hover:bg-white/[0.06] hover:border-white/20 hover:text-white data-[state=open]:bg-white/[0.06] data-[state=open]:border-white/20 data-[state=open]:text-white transition-colors rounded-xl h-10 px-3.5",
+            !value && "text-white/50",
             className
           )}
         >
-          <Clock className="mr-2 h-4 w-4 text-white/40" />
-          {value || placeholder}
+          <Clock className="mr-2 h-4 w-4 text-white/50" />
+          <span>{value || placeholder}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent
@@ -69,12 +72,14 @@ export function TimePicker({ value, onChange, className, placeholder = "00:00" }
         onWheel={(e) => e.stopPropagation()}
       >
         <div ref={listaRef} className="flex h-72 divide-x divide-white/[0.06]">
-          <div 
-            className="flex-1 overflow-y-auto scrollbar-hide"
-            onWheel={(e) => e.stopPropagation()}
-          >
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="shrink-0 pb-1.5 pt-3 text-[11px] uppercase tracking-widest text-white/50 font-bold text-center">Hora</div>
+            <div
+              ref={horasRef}
+              className="esmaecer min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hide"
+              onWheel={(e) => e.stopPropagation()}
+            >
             <div className="flex flex-col p-1 gap-0.5">
-              <div className="sticky top-0 z-[1] bg-[#2F2D2E] py-2 text-[11px] uppercase tracking-widest text-white/50 font-bold text-center">Hora</div>
               {hours.map((hour) => (
                 <Button
                   key={hour}
@@ -82,7 +87,7 @@ export function TimePicker({ value, onChange, className, placeholder = "00:00" }
                   data-sel={selectedHour === hour ? "1" : undefined}
                   className={cn(
                     "h-9 shrink-0 px-2 text-sm font-medium text-white/70 hover:bg-white/[0.06] hover:text-white/70 transition-colors rounded-xl",
-                    selectedHour === hour && "bg-white/[0.09] hover:bg-white/[0.09]"
+                    selectedHour === hour && "bg-white/10 hover:bg-white/10"
                   )}
                   onClick={() => handleHourSelect(hour)}
                 >
@@ -90,13 +95,16 @@ export function TimePicker({ value, onChange, className, placeholder = "00:00" }
                 </Button>
               ))}
             </div>
+            </div>
           </div>
-          <div 
-            className="flex-1 overflow-y-auto scrollbar-hide"
-            onWheel={(e) => e.stopPropagation()}
-          >
+          <div className="flex min-w-0 flex-1 flex-col">
+            <div className="shrink-0 pb-1.5 pt-3 text-[11px] uppercase tracking-widest text-white/50 font-bold text-center">Minutos</div>
+            <div
+              ref={minutosRef}
+              className="esmaecer min-h-0 flex-1 overflow-y-auto overscroll-contain scrollbar-hide"
+              onWheel={(e) => e.stopPropagation()}
+            >
             <div className="flex flex-col p-1 gap-0.5">
-              <div className="sticky top-0 z-[1] bg-[#2F2D2E] py-2 text-[11px] uppercase tracking-widest text-white/50 font-bold text-center">Minutos</div>
               {minutes.map((minute) => (
                 <Button
                   key={minute}
@@ -104,13 +112,14 @@ export function TimePicker({ value, onChange, className, placeholder = "00:00" }
                   data-sel={selectedMinute === minute ? "1" : undefined}
                   className={cn(
                     "h-9 shrink-0 px-2 text-sm font-medium text-white/70 hover:bg-white/[0.06] hover:text-white/70 transition-colors rounded-xl",
-                    selectedMinute === minute && "bg-white/[0.09] hover:bg-white/[0.09]"
+                    selectedMinute === minute && "bg-white/10 hover:bg-white/10"
                   )}
                   onClick={() => handleMinuteSelect(minute)}
                 >
                   {minute}
                 </Button>
               ))}
+            </div>
             </div>
           </div>
         </div>

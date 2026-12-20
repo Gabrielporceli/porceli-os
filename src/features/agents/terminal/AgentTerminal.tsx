@@ -17,13 +17,13 @@ import { comAlfa } from "./cores";
  */
 
 const TEMA = {
-  background: "#0b0b0f",
-  foreground: "#e6e6ea",
+  background: "#121212",
+  foreground: "#F4F4F4",
   cursor: "#a78bfa",
-  cursorAccent: "#0b0b0f",
+  cursorAccent: "#121212",
   selectionBackground: "rgba(167,139,250,.35)",
-  black: "#1c1c22",
-  brightBlack: "#5b5b66",
+  black: "#343133",
+  brightBlack: "#858184",
 };
 
 export function AgentTerminal({ agentId, cor = "#a78bfa", onFocus }: { agentId: string; cor?: string; onFocus?: () => void }) {
@@ -113,7 +113,7 @@ export function AgentTerminal({ agentId, cor = "#a78bfa", onFocus }: { agentId: 
         <div
           className={cn(
             "pointer-events-none absolute bottom-14 right-3 max-w-[75%] truncate rounded-lg px-2.5 py-1 text-xs",
-            ditado.erro ? "bg-red-500/15 text-red-300" : "bg-white/10 text-white/80",
+            ditado.erro ? "bg-red-500/15 text-red-300" : "bg-white/10 text-white/70",
           )}
         >
           {aviso}
@@ -136,7 +136,7 @@ export function AgentTerminal({ agentId, cor = "#a78bfa", onFocus }: { agentId: 
           "absolute bottom-3 right-3 flex h-9 w-9 items-center justify-center rounded-full border transition",
           ditado.ouvindo
             ? "animate-pulse border-red-400/60 bg-red-500/25 text-red-200 shadow-[0_0_14px_rgba(248,113,113,.45)]"
-            : "border-white/10 bg-white/[0.06] text-white/60 hover:bg-white/[0.12] hover:text-white",
+            : "border-white/10 bg-white/[0.06] text-white/70 hover:bg-white/10 hover:text-white",
           !ditado.suportado && "cursor-not-allowed opacity-40",
         )}
       >

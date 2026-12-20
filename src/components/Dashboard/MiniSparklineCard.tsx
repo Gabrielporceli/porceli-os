@@ -31,7 +31,7 @@ function Dica({ active, payload, formatar }: any) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload as Ponto;
   return (
-    <div className="whitespace-nowrap rounded-xl border border-white/10 bg-[#2F2D2E] shadow-xl px-2.5 py-1.5 text-xs">
+    <div className="whitespace-nowrap rounded-xl bg-[#343133] shadow-xl px-2.5 py-1.5 text-xs">
       {p.label && <span className="text-white/50">{p.label} · </span>}
       <span className="font-semibold text-white">{formatar ? formatar(p.value) : p.value.toFixed(1)}</span>
     </div>
@@ -41,7 +41,7 @@ function Dica({ active, payload, formatar }: any) {
 /** Ponto final da curva: onde o número do card está hoje. Anel na cor do fundo. */
 function PontoFinal({ cx, cy, index, total, cor }: any) {
   if (index !== total - 1 || cx == null || cy == null) return null;
-  return <circle cx={cx} cy={cy} r={3.5} fill={cor} stroke="#2F2D2E" strokeWidth={2} />;
+  return <circle cx={cx} cy={cy} r={3.5} fill={cor} stroke="#343133" strokeWidth={2} />;
 }
 
 export function MiniSparklineCard({
@@ -69,13 +69,13 @@ export function MiniSparklineCard({
   const dominio: [number, number] = [min - folga, max + folga];
 
   return (
-    <Card className={cn(flat ? "surface-flat" : "liquid-glass border-white/[0.05]", "overflow-hidden flex flex-col p-0", className)}>
+    <Card className={cn(flat ? "surface-flat" : "liquid-glass border-white/[0.06]", "overflow-hidden flex flex-col p-0", className)}>
       <div className="p-5 pb-1">
         <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-white/50">{title}</p>
-        <p className="text-xl font-semibold text-white tracking-tight leading-none 2xl:text-2xl">
+        <p className="text-lg font-semibold text-white tracking-tight leading-none xl:text-2xl">
           <AnimatedValue value={value} />
         </p>
-        {description && <p className="mt-1.5 text-xs text-white/40">{description}</p>}
+        {description && <p className="mt-1.5 text-xs text-white/50">{description}</p>}
       </div>
 
       <div className="mt-auto h-16 w-full min-h-[3.5rem] flex-1 max-h-24">
@@ -110,7 +110,7 @@ export function MiniSparklineCard({
               fill={linhaZero ? 'transparent' : `url(#${gradientId})`}
               baseValue={dominio[0]}
               dot={(p: any) => <PontoFinal key={p.index} {...p} total={data.length} cor={cor} />}
-              activeDot={{ r: 4, fill: cor, stroke: '#2F2D2E', strokeWidth: 2 }}
+              activeDot={{ r: 4, fill: cor, stroke: '#343133', strokeWidth: 2 }}
               isAnimationActive
               animationBegin={0}
               animationDuration={1400}

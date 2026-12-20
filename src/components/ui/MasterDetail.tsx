@@ -130,7 +130,7 @@ export function MasterDetail<T>({
 
   if (isMobile) {
     return (
-      <div ref={boxRef} className="surface-flat no-elevation divide-y divide-white/5 overflow-hidden rounded-3xl">
+      <div ref={boxRef} className="surface-flat no-elevation divide-y divide-white/[0.06] overflow-hidden rounded-3xl">
         {items.map((item) => {
           const key = getKey(item);
           const aberto = key === abertoKey;
@@ -147,12 +147,12 @@ export function MasterDetail<T>({
                     setAbertoKey(key);
                   }
                 }}
-                className="flex w-full items-center gap-3 p-4 text-left transition-colors active:bg-white/[0.04]"
+                className="flex w-full items-center gap-3 p-4 text-left transition-colors active:bg-white/[0.03]"
               >
                 {aberto ? (
                   <ArrowDown2 className="h-5 w-5 shrink-0 text-primary" />
                 ) : (
-                  <ArrowRight2 className="h-5 w-5 shrink-0 text-white/40" />
+                  <ArrowRight2 className="h-5 w-5 shrink-0 text-white/50" />
                 )}
                 {/* `true`: na lista todos aparecem como "escolhidos" (nome em
                     branco e o resumo à vista, não o texto apagado de aba). */}

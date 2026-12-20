@@ -25,7 +25,7 @@ export function AppSidebar() {
   };
 
   return (
-    <div className="w-64 h-screen flex flex-col sidebar-glass border-r border-white/5 relative z-50">
+    <div className="w-64 h-screen flex flex-col sidebar-glass border-r border-white/[0.06] relative z-50">
       {/* Logo Section */}
       <div className="p-8 flex items-center justify-center">
         <img src="/logo.png" alt="Porceli" className="w-12 h-12 object-contain" />
@@ -47,7 +47,7 @@ export function AppSidebar() {
                   group flex items-center gap-4 px-4 py-3 rounded-2xl transition-all duration-300
                   ${isActive 
                     ? "active-item-pill" 
-                    : "hover:bg-white/5"
+                    : "hover:bg-white/[0.06]"
                   }
                 `}
               >
@@ -56,7 +56,7 @@ export function AppSidebar() {
                   w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300
                   ${isActive 
                     ? "icon-glow-cyan" 
-                    : "bg-white/5 text-white/40 group-hover:bg-white/10 group-hover:text-white"
+                    : "bg-white/[0.06] text-white/50 group-hover:bg-white/10 group-hover:text-white"
                   }
                 `}>
 
@@ -66,7 +66,7 @@ export function AppSidebar() {
                 {/* Title */}
                 <span className={`
                   font-medium transition-colors duration-300
-                  ${isActive ? "text-white" : "text-white/40 group-hover:text-white"}
+                  ${isActive ? "text-white" : "text-white/50 group-hover:text-white"}
                 `}>
                   {item.title}
                 </span>
@@ -90,9 +90,9 @@ export function AppSidebar() {
       <div className="p-6 mt-auto">
         <button
           onClick={handleLogout}
-          className="w-full flex items-center gap-4 px-4 py-3 rounded-2xl text-white/40 hover:text-red-400 hover:bg-red-400/10 transition-all duration-300 group"
+          className="w-full flex items-center gap-4 px-4 py-3 rounded-2xl text-white/50 hover:text-red-400 hover:bg-red-400/10 transition-all duration-300 group"
         >
-          <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center group-hover:bg-red-400/20">
+          <div className="w-10 h-10 rounded-full bg-white/[0.06] flex items-center justify-center group-hover:bg-red-400/20">
             <Logout className="w-5 h-5" />
           </div>
           <span className="font-medium">Sair</span>

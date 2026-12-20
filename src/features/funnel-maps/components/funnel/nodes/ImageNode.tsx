@@ -19,11 +19,11 @@ function ImageNodeImpl({ id, data }: ImageNodeProps) {
   };
 
   return (
-    <div className="group relative flex h-44 w-56 flex-col overflow-hidden rounded-lg border border-porceli-gray-700 bg-porceli-gray-900 shadow-lg">
+    <div className="group relative flex h-44 w-56 flex-col overflow-hidden rounded-2xl bg-[#343133] shadow-lg shadow-black/40">
       <button
         type="button"
         onClick={() => deleteNode(id)}
-        className="nodrag absolute right-1.5 top-1.5 z-10 rounded bg-black/50 p-1 text-porceli-gray-300 opacity-0 transition-opacity hover:text-red-400 group-hover:opacity-100"
+        className="nodrag absolute right-1.5 top-1.5 z-10 rounded-full bg-black/50 p-1 text-white/70 opacity-0 transition-opacity hover:text-red-400 group-hover:opacity-100"
         title="Remover"
       >
         <X size={13} />
@@ -35,7 +35,7 @@ function ImageNodeImpl({ id, data }: ImageNodeProps) {
         <button
           type="button"
           onClick={() => fileInputRef.current?.click()}
-          className="nodrag flex h-full w-full flex-col items-center justify-center gap-1.5 text-porceli-gray-500 hover:bg-porceli-gray-800 hover:text-porceli-gray-300"
+          className="nodrag flex h-full w-full flex-col items-center justify-center gap-1.5 bg-white/10 text-white/50 transition-colors hover:bg-white/20 hover:text-white"
         >
           <ImageIcon size={22} />
           <span className="flex items-center gap-1 text-[11px]">

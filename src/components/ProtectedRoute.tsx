@@ -12,7 +12,7 @@ const ProtectedRoute = ({ children }: ProtectedRouteProps) => {
   // Mostrar loading enquanto verifica autenticação
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-Porceli-dark flex items-center justify-center">
+      <div className="min-h-screen bg-background flex items-center justify-center">
         <img src="/logo.png" alt="Carregando" className="logo-respirando h-16 w-16 object-contain" />
       </div>
     );

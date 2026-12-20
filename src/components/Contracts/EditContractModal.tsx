@@ -185,39 +185,27 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
       >
           {/* Content */}
           <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-6">
-            <style>{`
-              .custom-scrollbar::-webkit-scrollbar {
-                width: 6px;
-              }
-              .custom-scrollbar::-webkit-scrollbar-track {
-                background: transparent;
-              }
-              .custom-scrollbar::-webkit-scrollbar-thumb {
-                background: rgba(104, 41, 192, 0.2);
-                border-radius: 10px;
-              }
-            `}</style>
 
             <form id="edit-contract-form" onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
-                  <Label htmlFor="client" className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Cliente</Label>
+                  <Label htmlFor="client" className="text-white/50 text-[11px] font-bold uppercase tracking-widest ml-1">Cliente</Label>
                   <Input
                     id="client"
                     value={formData.client}
                     onChange={(e) => handleInputChange('client', e.target.value)}
-                    className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
+                    className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
                     required
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="type" className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Tipo de Serviço</Label>
+                  <Label htmlFor="type" className="text-white/50 text-[11px] font-bold uppercase tracking-widest ml-1">Tipo de Serviço</Label>
                   <Input
                     id="type"
                     value={formData.type}
                     onChange={(e) => handleInputChange('type', e.target.value)}
-                    className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
+                    className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
                     required
                   />
                 </div>
@@ -225,7 +213,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
-                  <Label htmlFor="monthlyValue" className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Valor Mensal (R$)</Label>
+                  <Label htmlFor="monthlyValue" className="text-white/50 text-[11px] font-bold uppercase tracking-widest ml-1">Valor Mensal (R$)</Label>
                   <div className="relative group">
                     <DollarCircle className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/20 group-focus-within:text-primary transition-colors" />
                     <Input
@@ -234,7 +222,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                       value={formData.monthlyValue}
                       onChange={handleMonthlyValueChange}
                       onBlur={handleMonthlyValueBlur}
-                      className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 pl-9 focus:border-white/40 transition-all text-sm font-bold"
+                      className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 pl-9 focus:border-white/40 transition-all text-sm font-bold"
                       placeholder="0,00"
                       required
                     />
@@ -242,7 +230,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="payment_day" className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Dia de Pagamento (1-28) *</Label>
+                  <Label htmlFor="payment_day" className="text-white/50 text-[11px] font-bold uppercase tracking-widest ml-1">Dia de Pagamento (1-28) *</Label>
                   <Input
                     id="payment_day"
                     type="number"
@@ -255,27 +243,27 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                       else if (val < 1 && e.target.value !== "") handleInputChange('payment_day', "1");
                       else handleInputChange('payment_day', e.target.value);
                     }}
-                    className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     required
                   />
                 </div>
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="contract_url" className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Link do Contrato</Label>
+                <Label htmlFor="contract_url" className="text-white/50 text-[11px] font-bold uppercase tracking-widest ml-1">Link do Contrato</Label>
                 <Input
                   id="contract_url"
                   type="url"
                   placeholder="https://..."
                   value={formData.contract_url}
                   onChange={(e) => handleInputChange('contract_url', e.target.value)}
-                  className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
+                  className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
                 />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div className="space-y-1.5">
-                  <Label className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Data de Início</Label>
+                  <Label className="text-white/50 text-[11px] font-bold uppercase tracking-widest ml-1">Data de Início</Label>
                   <DatePicker
                     date={formData.startDate ? parseISO(formData.startDate) : undefined}
                     setDate={(newDate) => {
@@ -285,7 +273,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Data de Término</Label>
+                  <Label className="text-white/50 text-[11px] font-bold uppercase tracking-widest ml-1">Data de Término</Label>
                   <DatePicker
                     date={formData.endDate ? parseISO(formData.endDate) : undefined}
                     setDate={(newDate) => {
@@ -296,9 +284,9 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="status" className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Status do Contrato</Label>
+                <Label htmlFor="status" className="text-white/50 text-[11px] font-bold uppercase tracking-widest ml-1">Status do Contrato</Label>
                 <Select value={formData.status} onValueChange={(value) => handleInputChange('status', value)}>
-                  <SelectTrigger className="bg-white/[0.02] border-white/[0.05] h-10 rounded-xl text-white/70 text-sm">
+                  <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-10 rounded-xl text-white/70 text-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -311,9 +299,9 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
               </div>
 
               <div className="space-y-1.5">
-                <Label className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Tipo de receita</Label>
+                <Label className="text-white/50 text-[11px] font-bold uppercase tracking-widest ml-1">Tipo de receita</Label>
                 <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
-                  <SelectTrigger className="bg-white/[0.02] border-white/[0.05] h-10 rounded-xl text-white/70 text-sm">
+                  <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-10 rounded-xl text-white/70 text-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -325,11 +313,11 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
               </div>
 
               {revisao !== null && (
-                <div className="space-y-2 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/50">
+                <div className="space-y-2 rounded-xl bg-white/[0.06] p-3">
+                  <p className="text-[11px] font-black uppercase tracking-widest text-white/50">
                     Parcelamento anterior no Asaas
                   </p>
-                  <p className="text-[11px] text-white/45">
+                  <p className="text-[11px] text-white/50">
                     Ao salvar, o sistema cria um parcelamento novo no Asaas. Os boletos futuros do anterior saem para não ficar duplicado.
                   </p>
                   {revisao.semCodigo ? (
@@ -341,24 +329,24 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                     revisao.boletos.map((b) => (
                       <div key={b.payment_id} className="flex items-start justify-between gap-3 text-xs">
                         <div className="min-w-0">
-                          <p className={b.ok ? "text-white/80" : "text-white/50"}>{brl(Number(b.value))} · venc. {dataBR(b.dueDate)}</p>
-                          {b.description && <p className="truncate text-white/35">{b.description}</p>}
+                          <p className={b.ok ? "text-white/70" : "text-white/50"}>{brl(Number(b.value))} · venc. {dataBR(b.dueDate)}</p>
+                          {b.description && <p className="truncate text-white/50">{b.description}</p>}
                           {!b.ok && b.motivo && <p className="text-amber-300/80">{b.motivo}</p>}
                         </div>
-                        <span className={b.ok ? "shrink-0 font-bold text-red-400" : "shrink-0 font-bold text-white/40"}>
+                        <span className={b.ok ? "shrink-0 font-bold text-red-400" : "shrink-0 font-bold text-white/50"}>
                           {b.ok ? "Será removido" : "Fica no Asaas"}
                         </span>
                       </div>
                     ))
                   )}
-                  <p className="pt-1 text-[11px] text-white/40">Confira e clique em Salvar para concluir.</p>
+                  <p className="pt-1 text-[11px] text-white/50">Confira e clique em Salvar para concluir.</p>
                 </div>
               )}
             </form>
           </div>
 
           {/* Footer fixo */}
-          <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+          <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
             <motion.div>
               <button type="button" onClick={onClose} className="acao-texto">Cancelar</button>
             </motion.div>
@@ -367,7 +355,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                 tint="primary"
                 type="submit"
                 form="edit-contract-form"
-                className="h-11 px-8 text-[10px] font-bold uppercase tracking-widest"
+                className="h-11 px-8 text-[11px] font-bold uppercase tracking-widest"
               >
                 {conferindo ? 'Conferindo...' : revisao === null ? 'Salvar Alterações' : 'Confirmar e Salvar'}
               </LiquidGlassButton>

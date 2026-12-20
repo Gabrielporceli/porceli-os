@@ -117,7 +117,7 @@ export function ExpenseModal({ onAddExpense, open: externalOpen, onOpenChange: e
               id="description"
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-              className="bg-white/[0.03] border-white/[0.05] text-white placeholder:text-white/20 h-12 rounded-xl focus:border-white/40 focus:ring-0 focus:ring-offset-0 transition-all shadow-inner"
+              className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-white/50 h-12 rounded-xl focus:border-white/40 focus:ring-0 focus:ring-offset-0 transition-all shadow-inner"
               placeholder="Ex: Aluguel escritório"
               required
             />
@@ -130,7 +130,7 @@ export function ExpenseModal({ onAddExpense, open: externalOpen, onOpenChange: e
               type="text"
               value={formData.value}
               onChange={handleValueChange}
-              className="bg-white/[0.03] border-white/[0.05] text-white placeholder:text-white/20 h-12 rounded-xl focus:border-white/40 transition-all shadow-inner"
+              className="bg-white/[0.03] border-white/[0.06] text-white placeholder:text-white/50 h-12 rounded-xl focus:border-white/40 transition-all shadow-inner"
               placeholder="R$ 0,00"
               inputMode="decimal"
               required
@@ -140,8 +140,8 @@ export function ExpenseModal({ onAddExpense, open: externalOpen, onOpenChange: e
           <div className="space-y-2">
             <Label htmlFor="category" className="text-white/70 text-sm font-medium ml-1">Categoria *</Label>
             <Select value={formData.category} onValueChange={(value) => setFormData({ ...formData, category: value })}>
-              <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-12 rounded-xl focus:border-white/40 transition-all shadow-inner">
-                <SelectValue placeholder={<span className="text-white/40">Selecione uma categoria</span>}>
+              <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-12 rounded-xl focus:border-white/40 transition-all shadow-inner">
+                <SelectValue placeholder={<span className="text-white/50">Selecione uma categoria</span>}>
                   {formData.category && <span className="text-white/70">{formData.category}</span>}
                 </SelectValue>
               </SelectTrigger>
@@ -168,12 +168,11 @@ export function ExpenseModal({ onAddExpense, open: externalOpen, onOpenChange: e
             />
           </div>
 
-          <div className="flex items-center space-x-3 p-3 rounded-2xl bg-white/[0.02] border border-white/5">
+          <div className="flex items-center space-x-3 p-3 rounded-2xl bg-white/[0.06]">
             <Checkbox
               id="isRecurring"
               checked={formData.isRecurring}
               onCheckedChange={(checked) => setFormData({ ...formData, isRecurring: checked as boolean })}
-              className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
             />
             <Label htmlFor="isRecurring" className="text-sm font-medium text-white/70 cursor-pointer">Despesa recorrente</Label>
           </div>
@@ -182,8 +181,8 @@ export function ExpenseModal({ onAddExpense, open: externalOpen, onOpenChange: e
             <div className="space-y-2 animate-fade-in">
               <Label htmlFor="recurrence" className="text-white/70 text-sm font-medium ml-1">Recorrência</Label>
               <Select value={formData.recurrence} onValueChange={(value) => setFormData({ ...formData, recurrence: value })}>
-                <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-12 rounded-xl focus:border-white/40 transition-all shadow-inner">
-                  <SelectValue placeholder={<span className="text-white/40">Selecione a recorrência</span>}>
+                <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-12 rounded-xl focus:border-white/40 transition-all shadow-inner">
+                  <SelectValue placeholder={<span className="text-white/50">Selecione a recorrência</span>}>
                     {formData.recurrence && (
                       <span className="text-white/70">
                         {formData.recurrence === 'weekly' && 'Semanal'}
@@ -206,7 +205,7 @@ export function ExpenseModal({ onAddExpense, open: externalOpen, onOpenChange: e
 
         </form>
         </div>
-        <div className="grid grid-cols-2 gap-3 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="grid grid-cols-2 gap-3 p-6 border-t border-white/[0.06] shrink-0">
           <motion.div
             className="flex-1"
           >

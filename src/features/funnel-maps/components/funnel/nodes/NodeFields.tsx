@@ -14,7 +14,7 @@ interface NodeFieldsProps {
 }
 
 const inputBase =
-  'nodrag nopan rounded-lg bg-black/[0.06] px-2 py-1 text-[11px] text-[#2F2D2E] outline-none transition-colors placeholder:text-[#2F2D2E]/35 focus:bg-black/10';
+  'nodrag nopan rounded-lg bg-black/[0.06] px-2 py-1 text-[11px] text-[#343133] outline-none transition-colors placeholder:text-[#343133]/35 focus:bg-black/10';
 
 /** Campos de edição que aparecem DENTRO do card quando ele está selecionado.
  *  Substitui o antigo painel lateral: tudo é editado no próprio card. Em
@@ -35,13 +35,13 @@ export function NodeFields({ id, data, scenario, isPage, hasRevenue }: NodeField
         />
       )}
       {isPage && (
-        <label className="flex cursor-pointer items-center justify-between gap-2 text-[10px] text-[#2F2D2E]/60">
+        <label className="flex cursor-pointer items-center justify-between gap-2 text-[10px] text-[#343133]/60">
           <span>Sem preview (área logada)</span>
           <input
             type="checkbox"
             checked={isPreviewDisabled(data)}
             onChange={(e) => set({ noPreview: e.target.checked })}
-            className="h-3 w-3 accent-porceli-purple"
+            className="marca-css nodrag" data-claro=""
           />
         </label>
       )}
@@ -78,13 +78,13 @@ export function NodeFields({ id, data, scenario, isPage, hasRevenue }: NodeField
         />
       )}
       {category !== 'traffic' && (data.avgTicket ?? 0) === 0 && (
-        <label className="flex cursor-pointer items-center justify-between gap-2 text-[10px] text-[#2F2D2E]/60" title="O custo por lead (gasto até aqui ÷ leads) aparece no primeiro passo de lead do fluxo">
+        <label className="flex cursor-pointer items-center justify-between gap-2 text-[10px] text-[#343133]/60" title="O custo por lead (gasto até aqui ÷ leads) aparece no primeiro passo de lead do fluxo">
           <span>Este passo é o lead</span>
           <input
             type="checkbox"
             checked={isLeadStep(data)}
             onChange={(e) => set({ isLead: e.target.checked })}
-            className="h-3 w-3 accent-porceli-purple"
+            className="marca-css nodrag" data-claro=""
           />
         </label>
       )}
@@ -107,7 +107,7 @@ export function NodeFields({ id, data, scenario, isPage, hasRevenue }: NodeField
       />
 
       <div className="flex flex-wrap items-center gap-1 pt-0.5">
-        <span className="mr-0.5 text-[9px] font-black uppercase tracking-widest text-[#2F2D2E]/50">Mostrar</span>
+        <span className="mr-0.5 text-[9px] font-black uppercase tracking-widest text-[#343133]/50">Mostrar</span>
         <Chip label="Pessoas" active={data.showPeople ?? true} onClick={() => set({ showPeople: !(data.showPeople ?? true) })} />
         <Chip label="Gasto" active={data.showCost ?? true} onClick={() => set({ showCost: !(data.showCost ?? true) })} />
         {hasRevenue && (
@@ -118,7 +118,7 @@ export function NodeFields({ id, data, scenario, isPage, hasRevenue }: NodeField
       <button
         type="button"
         onClick={() => deleteNode(id)}
-        className="nodrag nopan flex items-center gap-1 pt-0.5 text-[10px] font-medium text-[#2F2D2E]/50 transition-colors hover:text-red-600"
+        className="nodrag nopan flex items-center gap-1 pt-0.5 text-[10px] font-medium text-[#343133]/50 transition-colors hover:text-red-600"
       >
         <Trash size={11} /> Remover
       </button>
@@ -133,9 +133,9 @@ function NumberRow({
 }) {
   return (
     <label className="flex items-center justify-between gap-2" title={title}>
-      <span className="text-[10px] text-[#2F2D2E]/60">{label}</span>
+      <span className="text-[10px] text-[#343133]/60">{label}</span>
       <span className="flex items-center gap-1">
-        {prefix && <span className="text-[10px] text-[#2F2D2E]/50">{prefix}</span>}
+        {prefix && <span className="text-[10px] text-[#343133]/50">{prefix}</span>}
         <input
           type="number"
           min={0}
@@ -145,7 +145,7 @@ function NumberRow({
           onChange={(e) => onChange(Number(e.target.value))}
           className={`${inputBase} w-[64px] text-right tabular-nums ${readOnly ? 'cursor-not-allowed opacity-60' : ''}`}
         />
-        {suffix && <span className="text-[10px] text-[#2F2D2E]/50">{suffix}</span>}
+        {suffix && <span className="text-[10px] text-[#343133]/50">{suffix}</span>}
       </span>
     </label>
   );
@@ -157,7 +157,7 @@ function Chip({ label, active, onClick }: { label: string; active: boolean; onCl
       type="button"
       onClick={onClick}
       className={`nodrag nopan rounded-full px-1.5 py-0.5 text-[9px] font-medium transition-colors ${
-        active ? 'bg-[#2F2D2E] text-white' : 'bg-black/[0.06] text-[#2F2D2E]/50 hover:text-[#2F2D2E]'
+        active ? 'bg-[#343133] text-white' : 'bg-black/[0.06] text-[#343133]/50 hover:text-[#343133]'
       }`}
     >
       {label}

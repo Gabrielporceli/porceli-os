@@ -5,13 +5,16 @@ import { Textarea } from "@/components/ui/textarea";
 import { Switch } from "@/components/ui/switch";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
+import { appBackgroundStyle } from "@/lib/appBackground";
 import { blocosDoModelo, simNaoDaResposta, type CampoFicha, type NichoFicha } from "@/features/clients/fichaCampos";
 
 /** Mesmo projeto do cliente Supabase do app (src/integrations/supabase/client.ts). */
 const URL_FUNCAO = "https://dygadnfeoiimmbeqbsvt.supabase.co/functions/v1/ficha-publica";
 
 const campo =
-  "bg-white/[0.04] border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/25 rounded-xl transition-all";
+  "bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 rounded-xl transition-all";
+
+const cartao = "surface-flat rounded-3xl p-5 sm:p-6";
 
 function paraTexto(v: unknown): string {
   if (v === null || v === undefined) return "";
@@ -79,7 +82,7 @@ export default function FichaPublica() {
     if (c.tipo === "escolha") {
       return (
         <Select value={valores[c.chave] || undefined} onValueChange={(v) => setValores((x) => ({ ...x, [c.chave]: v }))}>
-          <SelectTrigger id={comum.id} className="bg-white/[0.04] border-white/[0.08] h-12 rounded-xl text-white/85">
+          <SelectTrigger id={comum.id} className="h-12 rounded-xl border-white/[0.06] bg-white/[0.03] text-white data-[placeholder]:text-white/50">
             <SelectValue placeholder="Escolha uma opção" />
           </SelectTrigger>
           <SelectContent>
@@ -91,7 +94,7 @@ export default function FichaPublica() {
     if (c.tipo === "simnao") {
       const sim = simNaoDaResposta(valores[c.chave]) === true;
       return (
-        <div className="flex items-center gap-3 rounded-xl bg-white/[0.03] px-4 py-3 text-sm text-white/70">
+        <div className="flex items-center gap-3 rounded-xl bg-white/[0.06] px-4 py-3 text-sm text-white/70">
           <Switch id={`${comum.id}`} checked={sim}
             onCheckedChange={(v) => setValores((x) => ({ ...x, [c.chave]: v ? "sim" : "não" }))} />
           {sim ? "Sim, pode usar" : "Não autorizado"}
@@ -104,41 +107,43 @@ export default function FichaPublica() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0b0b0f] px-4 py-10 text-white">
-      <div className="mx-auto w-full max-w-xl space-y-8">
-        <header className="space-y-2">
-          <p className="text-[11px] font-black uppercase tracking-widest text-white/40">Porceli Company</p>
+    <div className="relative min-h-screen px-4 py-10 text-white">
+      <div className="fixed inset-0" style={appBackgroundStyle} aria-hidden />
+      <div className="relative mx-auto w-full max-w-xl space-y-5">
+        <header className={`${cartao} space-y-2`}>
+          <img src="/logo.png" alt="" className="mb-4 h-10 w-10 object-contain" />
+          <p className="text-[11px] font-black uppercase tracking-widest text-white/50">Porceli Company</p>
           <h1 className="text-2xl font-bold">Ficha do seu negócio{empresa ? ` · ${empresa}` : ""}</h1>
           {estado !== "enviado" && estado !== "invalido" && (
-            <p className="text-sm text-white/55">
+            <p className="text-sm text-white/50">
               Estas respostas guiam os anúncios que fazemos para você. Responda o que souber; o que não souber, pode
               deixar em branco. Leva uns 10 minutos.
             </p>
           )}
         </header>
 
-        {estado === "carregando" && <p className="text-sm text-white/40">Carregando…</p>}
-        {estado === "invalido" && <p className="rounded-2xl bg-white/[0.05] p-5 text-sm text-white/70">{erro}</p>}
+        {estado === "carregando" && <p className={`${cartao} text-sm text-white/50`}>Carregando…</p>}
+        {estado === "invalido" && <p className={`${cartao} text-sm text-white/70`}>{erro}</p>}
         {estado === "enviado" && (
-          <p className="rounded-2xl bg-white/[0.05] p-5 text-sm text-white/80">
+          <p className={`${cartao} text-sm text-white/70`}>
             Pronto, recebemos suas respostas. Obrigado! Se quiser corrigir algo, é só abrir este mesmo link de novo.
           </p>
         )}
 
         {(estado === "pronto" || estado === "enviando") && (
-          <form onSubmit={enviar} className="space-y-10">
+          <form onSubmit={enviar} className="space-y-5">
             {blocosDoModelo(valores.modelo_negocio, nicho).map((b) => (
-              <section key={b.titulo} className="space-y-5">
-                <h2 className="border-b border-white/[0.08] pb-2 text-lg font-semibold">{b.titulo}</h2>
+              <section key={b.titulo} className={`${cartao} space-y-5`}>
+                <h2 className="text-lg font-semibold">{b.titulo}</h2>
                 {b.campos.map((c) => (
                   <div key={c.chave} className="space-y-2">
-                    <label htmlFor={`f-${c.chave}`} className="block text-sm text-white/85">{c.pergunta}</label>
+                    <label htmlFor={`f-${c.chave}`} className="block text-sm text-white">{c.pergunta}</label>
                     {entrada(c)}
                   </div>
                 ))}
               </section>
             ))}
-            {erro && <p className="text-sm text-red-300">{erro}</p>}
+            {erro && <p className="px-1 text-sm text-red-300">{erro}</p>}
             <LiquidGlassButton tint="primary" type="submit" disabled={estado === "enviando"}
               className="h-12 w-full text-xs font-bold uppercase tracking-widest">
               {estado === "enviando" ? "Enviando…" : "Enviar respostas"}

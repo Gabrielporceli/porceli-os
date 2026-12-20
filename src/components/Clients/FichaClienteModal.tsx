@@ -16,7 +16,7 @@ import {
 import { useFichaCliente, useNichoDoCliente, useSalvarFicha } from "@/hooks/useFichaCliente";
 
 const campo =
-  "bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 rounded-xl transition-all";
+  "bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 rounded-xl transition-all";
 
 const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
@@ -78,7 +78,7 @@ export function FichaClienteModal({
     if (c.tipo === "escolha") {
       return (
         <Select value={valores[c.chave] || undefined} onValueChange={(v) => setValores((x) => ({ ...x, [c.chave]: v }))}>
-          <SelectTrigger id={comum.id} className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/80 font-medium">
+          <SelectTrigger id={comum.id} className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70 font-medium">
             <SelectValue placeholder="Escolha o modelo para ver as perguntas certas" />
           </SelectTrigger>
           <SelectContent>
@@ -113,23 +113,23 @@ export function FichaClienteModal({
         <div className="custom-scrollbar min-h-0 flex-1 overflow-y-auto">
           <form id="ficha-cliente-form" onSubmit={enviar} className="p-6 space-y-8">
             {ficha?.preenchido_por === "cliente" && ficha.respondido_cliente_em && (
-              <p className="rounded-2xl bg-white/[0.04] p-4 text-xs text-white/50">
+              <p className="rounded-2xl bg-white/[0.03] p-4 text-xs text-white/50">
                 Respondida pelo cliente em {new Date(ficha.respondido_cliente_em).toLocaleDateString("pt-BR")}.
               </p>
             )}
             {!nicho && (
-              <p className="rounded-2xl bg-white/[0.04] p-4 text-xs text-white/50">
+              <p className="rounded-2xl bg-white/[0.03] p-4 text-xs text-white/50">
                 Sem nicho no cadastro: escolha o nicho no cartão da ficha para aparecerem as perguntas do mercado dele.
               </p>
             )}
             {blocosDoModelo(valores.modelo_negocio, nicho).map((b) => (
               <div key={b.titulo} className="space-y-5">
-                <h3 className="text-[11px] font-black text-white/40 uppercase tracking-[0.2em] border-b border-white/[0.05] pb-2">{b.titulo}</h3>
+                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-widest border-b border-white/[0.06] pb-2">{b.titulo}</h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   {b.campos.map((c) => (
                     <div key={c.chave} className={`space-y-2 ${c.tipo === "longo" || c.tipo === "escolha" ? "md:col-span-2" : ""}`}>
                       <Label htmlFor={`ficha-${c.chave}`} className="text-white">{c.rotulo}</Label>
-                      <p className="text-[11px] text-white/35">{c.pergunta}</p>
+                      <p className="text-[11px] text-white/50">{c.pergunta}</p>
                       {entrada(c)}
                     </div>
                   ))}
@@ -177,7 +177,7 @@ export function FichaClienteModal({
           </form>
         </div>
 
-        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
           <motion.div>
             <button type="button" onClick={onClose} className="acao-texto">Cancelar</button>
           </motion.div>

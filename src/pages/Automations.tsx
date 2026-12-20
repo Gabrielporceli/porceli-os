@@ -10,7 +10,6 @@ import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import {
   Dialog,
   DialogContent,
-  DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
@@ -23,36 +22,6 @@ import {
   brtTimeToCron,
   type Automation,
 } from "@/hooks/useAutomations";
-
-// Mapa de ícones
-const ICONS: Record<string, React.ElementType> = {
-  Calendar1, Bell, DollarCircle, Trash, Flash, Play, Clock,
-};
-
-// Cores por categoria
-const CATEGORY_COLORS: Record<string, { bg: string; border: string; badge: string; icon: string; dot: string }> = {
-  financeiro: {
-    bg: 'rgba(34,197,94,0.08)',
-    border: 'rgba(34,197,94,0.2)',
-    badge: 'bg-green-500/20 text-white/90',
-    icon: 'text-white/70',
-    dot: 'bg-green-400',
-  },
-  atividades: {
-    bg: 'rgba(104,41,192,0.12)',
-    border: 'rgba(104,41,192,0.25)',
-    badge: 'bg-primary/20 text-white/90',
-    icon: 'text-white/70',
-    dot: 'bg-primary',
-  },
-  sistema: {
-    bg: 'rgba(148,163,184,0.06)',
-    border: 'rgba(148,163,184,0.15)',
-    badge: 'bg-white/10 text-white/80',
-    icon: 'text-white/70',
-    dot: 'bg-white/30',
-  },
-};
 
 const CATEGORY_LABELS: Record<string, string> = {
   financeiro: 'Financeiro',
@@ -88,32 +57,12 @@ function EditModal({ automation, onClose }: { automation: Automation; onClose: (
     updateSchedule.mutate({ id: automation.id, schedule: newCron }, { onSuccess: onClose });
   };
 
-  const Icon = ICONS[automation.icon] ?? Flash;
-  const colors = CATEGORY_COLORS[automation.category] ?? CATEGORY_COLORS.sistema;
-
   return (
     <Dialog open={true} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="border-white/[0.05] shadow-2xl text-white w-full max-w-md !p-0 !gap-0">
-        {/* Header */}
-        <div className="flex items-start justify-between p-6 border-b border-white/[0.05] shrink-0">
-          <div className="flex items-center gap-3">
-            <div
-              className={cn('w-10 h-10 rounded-xl flex items-center justify-center', colors.icon)}
-              style={{ background: colors.bg, border: `1px solid ${colors.border}` }}
-            >
-              <Icon className="w-5 h-5" />
-            </div>
-            <div>
-              <DialogHeader>
-                <DialogTitle className="text-white font-semibold text-sm">{automation.display_name}</DialogTitle>
-              </DialogHeader>
-              <span className={cn('text-[10px] px-2 py-0.5 rounded-full border', colors.badge)}>
-                {CATEGORY_LABELS[automation.category] ?? automation.category}
-              </span>
-            </div>
-          </div>
-        </div>
-
+      <DialogContent
+        className="text-white max-w-md"
+        chip={<DialogTitle className="truncate font-semibold tracking-tight">{automation.display_name}</DialogTitle>}
+      >
         <div className="p-6 space-y-5">
           <p className="text-white/50 text-sm leading-relaxed">{automation.description}</p>
 
@@ -122,12 +71,12 @@ function EditModal({ automation, onClose }: { automation: Automation; onClose: (
               <Clock className="w-3.5 h-3.5" /> Horário de execução (Horário de Brasília)
             </label>
             {isWebhook ? (
-              <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06]">
-                <Link2 className="w-4 h-4 text-white/40" />
+              <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.06]">
+                <Link2 className="w-4 h-4 text-white/50" />
                 <span className="text-white/70 text-sm">Disparada automaticamente ao cadastrar um novo cliente</span>
               </div>
             ) : isEveryMinute ? (
-              <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.06]">
+              <div className="flex items-center gap-2 px-3 py-2.5 rounded-xl bg-white/[0.06]">
                 <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
                 <span className="text-white/70 text-sm">Executa automaticamente a cada minuto</span>
               </div>
@@ -136,20 +85,20 @@ function EditModal({ automation, onClose }: { automation: Automation; onClose: (
                 type="time"
                 value={time}
                 onChange={(e) => setTime(e.target.value)}
-                className="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-white/40 transition-colors"
+                className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-white text-sm focus:outline-none focus:border-white/40 transition-colors"
                 style={{ colorScheme: 'dark' }}
               />
             )}
             {!isEveryMinute && !isWebhook && (
-              <p className="text-white/40 text-xs">
-                Armazenado como <code className="text-white/40">{brtTimeToCron(time)}</code> (UTC)
+              <p className="text-white/50 text-xs">
+                Armazenado como <code className="text-white/50">{brtTimeToCron(time)}</code> (UTC)
               </p>
             )}
           </div>
         </div>
 
         {/* Footer fixo */}
-        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
           <button type="button" onClick={onClose} className="acao-texto">Cancelar</button>
           <LiquidGlassButton
             tint="primary"
@@ -181,8 +130,6 @@ function AutomationRow({
 }) {
   const toggle = useToggleAutomation();
   const trigger = useTriggerAutomation();
-  const Icon = ICONS[automation.icon] ?? Flash;
-  const colors = CATEGORY_COLORS[automation.category] ?? CATEGORY_COLORS.sistema;
   const isRunning = trigger.isPending && trigger.variables === automation.id;
 
   return (
@@ -191,7 +138,7 @@ function AutomationRow({
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.04 }}
       className={cn(
-        "flex items-center justify-between gap-3 px-4 sm:px-6 py-4 hover:bg-white/[0.04] transition-all duration-300 group",
+        "flex items-center justify-between gap-3 px-4 sm:px-6 py-4 hover:bg-white/[0.03] transition-all duration-300 group",
         !automation.enabled && "opacity-55"
       )}
     >
@@ -199,12 +146,9 @@ function AutomationRow({
       <div className="flex items-center gap-4 flex-1 min-w-0">
         <div className="min-w-0 overflow-hidden max-w-xl">
           <div className="flex items-center gap-2 mb-1 flex-wrap">
-            <h4 className="text-white font-bold tracking-tight">{automation.display_name}</h4>
-            <span className={cn("text-[10px] px-2 py-0.5 rounded-full border flex-shrink-0 font-medium", colors.badge)}>
-              {CATEGORY_LABELS[automation.category] ?? automation.category}
-            </span>
+            <h4 className="text-white text-sm font-semibold tracking-tight">{automation.display_name}</h4>
           </div>
-          <p className="text-white/40 text-sm line-clamp-1">
+          <p className="text-white/50 text-sm line-clamp-1">
             {automation.description}
           </p>
         </div>
@@ -212,7 +156,7 @@ function AutomationRow({
 
       {/* Frequência */}
       <div className="hidden md:block px-6 flex-shrink-0 w-52">
-        <p className="text-white/40 text-[10px] uppercase font-black tracking-widest mb-1">Frequência</p>
+        <p className="text-white/50 text-[11px] uppercase font-black tracking-widest mb-1">Frequência</p>
         <div className="flex items-center gap-1.5">
           {automation.trigger_type === 'webhook'
             ? <Link2 className="w-3 h-3 text-white/20 flex-shrink-0" />
@@ -224,10 +168,10 @@ function AutomationRow({
 
       {/* Último disparo */}
       <div className="hidden lg:block text-center px-6 flex-shrink-0 w-44">
-        <p className="text-white/40 text-[10px] uppercase font-black tracking-widest mb-1">Último envio</p>
+        <p className="text-white/50 text-[11px] uppercase font-black tracking-widest mb-1">Último envio</p>
         <div className="flex items-center justify-center gap-1.5">
           {automation.enabled
-            ? <TickCircle className="w-3.5 h-3.5 text-green-400/70" />
+            ? <TickCircle className="w-3.5 h-3.5 text-white/70" />
             : <Warning2 className="w-3.5 h-3.5 text-white/20" />
           }
           <p className="text-white/70 font-medium text-sm">{formatLastRun(automation.last_triggered_at)}</p>
@@ -302,9 +246,9 @@ export default function Automations() {
         </div>
 
         {/* Pílula plana: só informa — fundo tingido, texto branco, sem borda. */}
-        <div className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1.5", enabledCount > 0 ? 'bg-green-500/20' : 'bg-white/10')}>
-          <div className={cn("w-2 h-2 rounded-full", enabledCount > 0 ? 'bg-green-300 animate-pulse' : 'bg-white/30')} />
-          <span className="text-xs font-medium text-white/90">{enabledCount} ativa{enabledCount !== 1 ? 's' : ''}</span>
+        <div className={"inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5"}>
+          <div className={cn("w-2 h-2 rounded-full", enabledCount > 0 ? 'bg-[#6829c0] animate-pulse' : 'bg-white/20')} />
+          <span className="text-xs font-medium text-white">{enabledCount} ativa{enabledCount !== 1 ? 's' : ''}</span>
         </div>
       </div>
 
@@ -313,7 +257,7 @@ export default function Automations() {
         <div className="flex items-center justify-center py-24">
           <div className="flex flex-col items-center gap-3">
             <img src="/logo.png" alt="Carregando" className="logo-respirando h-12 w-12 object-contain" />
-            <span className="text-white/40 text-sm">Carregando automações...</span>
+            <span className="text-white/50 text-sm">Carregando automações...</span>
           </div>
         </div>
       ) : (
@@ -321,31 +265,30 @@ export default function Automations() {
           {categoryOrder
             .filter((cat) => grouped[cat]?.length > 0)
             .map((category) => {
-              const colors = CATEGORY_COLORS[category] ?? CATEGORY_COLORS.sistema;
               const items = grouped[category];
 
               return (
                 <Card key={category} className="surface-flat overflow-hidden">
                   {/* Card header */}
-                  <div className="p-6 border-b border-white/5 flex items-center justify-between">
+                  <div className="p-6 border-b border-white/[0.06] flex items-center justify-between">
                     <div>
                       <h3 className="text-lg font-semibold text-white tracking-tight">
                         {CATEGORY_LABELS[category] ?? category}
                       </h3>
-                      <p className="text-white/40 text-sm mt-0.5">
-                        {items.length} automação{items.length !== 1 ? 'ões' : ''}
+                      <p className="text-white/50 text-sm mt-0.5">
+                        {items.length} {items.length === 1 ? 'automação' : 'automações'}
                       </p>
                     </div>
-                    <div className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1", colors.badge)}>
-                      <div className={cn("w-2 h-2 rounded-full", colors.dot)} />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-white/90">
+                    <div className={"inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1"}>
+                      <div className={cn("w-2 h-2 rounded-full", items.some((a) => a.enabled) ? 'bg-[#6829c0]' : 'bg-white/20')} />
+                      <span className="text-[11px] font-bold uppercase tracking-widest text-white">
                         {items.filter(a => a.enabled).length}/{items.length} ativas
                       </span>
                     </div>
                   </div>
 
                   {/* Card body */}
-                  <div className="divide-y divide-white/5">
+                  <div className="divide-y divide-white/[0.06]">
                     {items.map((automation, i) => (
                       <AutomationRow
                         key={automation.id}

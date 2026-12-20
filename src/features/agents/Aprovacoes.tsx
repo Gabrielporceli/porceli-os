@@ -69,7 +69,7 @@ export function BotaoAprovacoes({ pendentes, onClick, className }: { pendentes: 
     <LiquidGlassButton onClick={onClick} className={cn("h-11 gap-2 px-5 text-xs font-bold uppercase tracking-widest", className)}>
       Aprovações
       {pendentes > 0 && (
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-black tabular-nums text-white">
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-black tabular-nums text-white">
           {pendentes}
         </span>
       )}
@@ -116,24 +116,24 @@ function Item({ a, onDecidido }: { a: Aprovacao; onDecidido: () => void }) {
   };
 
   return (
-    <article className="rounded-2xl bg-white/[0.035] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)]">
+    <article className="rounded-2xl bg-white/[0.03] p-5 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.05)]">
       {/* Cabeçalho: o que decidir, quem pede, de quem é e quando */}
       <header className="space-y-2">
         <h3 className="text-sm font-semibold leading-snug text-white">{a.titulo}</h3>
         <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
           <span className="rounded-full bg-primary/20 px-2.5 py-0.5 font-semibold text-white">{AGENTE[a.agente] ?? a.agente}</span>
-          {a.cliente && <span className="rounded-full bg-white/[0.07] px-2.5 py-0.5 font-semibold text-white/80">{a.cliente}</span>}
-          <span className="pl-1 text-white/35">{formatDistanceToNow(new Date(a.created_at), { addSuffix: true, locale: ptBR })}</span>
+          {a.cliente && <span className="rounded-full bg-white/[0.06] px-2.5 py-0.5 font-semibold text-white/70">{a.cliente}</span>}
+          <span className="pl-1 text-white/50">{formatDistanceToNow(new Date(a.created_at), { addSuffix: true, locale: ptBR })}</span>
         </div>
       </header>
 
       {a.resumo && (
-        <p className="mt-4 whitespace-pre-wrap text-xs leading-6 text-white/65">{a.resumo}</p>
+        <p className="mt-4 whitespace-pre-wrap text-xs leading-6 text-white/70">{a.resumo}</p>
       )}
 
       {temTexto && (
         <section className="mt-5 space-y-2">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/35">Texto que será publicado</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-white/50">Texto que será publicado</p>
           <div className="flex items-start gap-3 rounded-xl bg-black/25 p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
             {editando ? (
               <Textarea
@@ -143,7 +143,7 @@ function Item({ a, onDecidido }: { a: Aprovacao; onDecidido: () => void }) {
                 className="min-h-[110px] flex-1 rounded-lg border-white/[0.06] bg-white/[0.03] text-sm leading-6 text-white"
               />
             ) : (
-              <p className="flex-1 whitespace-pre-wrap text-sm leading-6 text-white/90">{publicar || "—"}</p>
+              <p className="flex-1 whitespace-pre-wrap text-sm leading-6 text-white">{publicar || "—"}</p>
             )}
             <button
               type="button"
@@ -164,7 +164,7 @@ function Item({ a, onDecidido }: { a: Aprovacao; onDecidido: () => void }) {
           value={texto}
           onChange={(e) => setTexto(e.target.value)}
           placeholder="O que precisa mudar?"
-          className="mt-5 min-h-[80px] rounded-xl border-white/[0.06] bg-white/[0.03] text-sm text-white placeholder:text-white/25"
+          className="mt-5 min-h-[80px] rounded-xl border-white/[0.06] bg-white/[0.03] text-sm text-white placeholder:text-white/50"
         />
       )}
 
@@ -216,7 +216,7 @@ function BotaoNotificacoes() {
   }, []);
   if (estado === null || estado === "sem-suporte") return null;
   if (estado === "negado") {
-    return <span className="text-white/35"> · Notificações bloqueadas nos ajustes do aparelho</span>;
+    return <span className="text-white/50"> · Notificações bloqueadas nos ajustes do aparelho</span>;
   }
   const alternar = async () => {
     setOcupado(true);
@@ -234,7 +234,7 @@ function BotaoNotificacoes() {
   return (
     <>
       {" · "}
-      <button type="button" onClick={alternar} disabled={ocupado} className="font-bold text-white/55 underline underline-offset-2 transition-colors hover:text-white disabled:opacity-50">
+      <button type="button" onClick={alternar} disabled={ocupado} className="font-bold text-white/50 underline underline-offset-2 transition-colors hover:text-white disabled:opacity-50">
         {estado === "ativo" ? "Desligar notificações neste aparelho" : "Avisar neste aparelho"}
       </button>
     </>
@@ -251,15 +251,15 @@ export function Aprovacoes({ open, onClose, lista }: {
         chip={<DialogTitle className="truncate font-semibold tracking-tight">Aprovações</DialogTitle>}
       >
         <div className="space-y-4 p-6">
-          <p className="text-[11px] text-white/35">
+          <p className="text-[11px] text-white/50">
             O que os agentes só fazem com o seu ok. Você também pode responder pelo Telegram.
-            {lista && lista.length > 0 && <span className="text-white/55"> · {lista.length} aguardando</span>}
+            {lista && lista.length > 0 && <span className="text-white/50"> · {lista.length} aguardando</span>}
             <BotaoNotificacoes />
           </p>
           {lista === null ? (
-            <p className="py-10 text-center text-sm text-white/35">Carregando…</p>
+            <p className="py-10 text-center text-sm text-white/50">Carregando…</p>
           ) : lista.length === 0 ? (
-            <p className="py-10 text-center text-sm text-white/35">Nada esperando por você.</p>
+            <p className="py-10 text-center text-sm text-white/50">Nada esperando por você.</p>
           ) : (
             <div className="max-h-[calc(85vh-14rem)] space-y-3 overflow-y-auto scrollbar-hide">
               {lista.map((a) => <Item key={a.id} a={a} onDecidido={() => window.dispatchEvent(new Event(APROVACOES_MUDARAM))} />)}

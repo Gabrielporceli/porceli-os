@@ -32,6 +32,7 @@ import {
 } from "@/hooks/useScheduledMessages";
 import { useClients } from "@/hooks/useClients";
 import { PillTabs } from "@/components/ui/pill-tabs";
+import { PillMarca } from "@/components/ui/pill-marca";
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 
@@ -57,11 +58,11 @@ function formatDateTimeBRT(iso: string): string {
   });
 }
 
-const STATUS_CONFIG: Record<MessageStatus, { label: string; icon: React.ElementType; className: string }> = {
-  pending:   { label: "Agendada",  icon: Clock,         className: "bg-amber-500/20 text-white/90 border-transparent" },
-  sent:      { label: "Enviada",   icon: TickCircle,  className: "bg-green-500/20 text-white/90 border-transparent" },
-  failed:    { label: "Falhou",    icon: Warning2,   className: "bg-red-500/20 text-white/90 border-transparent" },
-  cancelled: { label: "Cancelada", icon: Forbidden,           className: "bg-white/10 text-white/80 border-transparent" },
+const STATUS_CONFIG: Record<MessageStatus, { label: string; icon: React.ElementType; className: string; tom: 'roxo' | 'cinza' | 'vermelho' }> = {
+  pending:   { label: "Agendada",  icon: Clock,         className: "bg-amber-500/20 text-white border-transparent", tom: "cinza" },
+  sent:      { label: "Enviada",   icon: TickCircle,  className: "bg-green-500/20 text-white border-transparent", tom: "roxo" },
+  failed:    { label: "Falhou",    icon: Warning2,   className: "bg-red-500/20 text-white border-transparent", tom: "vermelho" },
+  cancelled: { label: "Cancelada", icon: Forbidden,           className: "bg-white/10 text-white/70 border-transparent", tom: "cinza" },
 };
 
 const RECIPIENT_LABELS: Record<RecipientType, string> = {
@@ -133,35 +134,16 @@ function NewMessageModal({ onClose, onCreate, isCreating, clients }: NewMessageM
         chip={<DialogTitle className="truncate font-semibold tracking-tight">Agendar Mensagem</DialogTitle>}
       >
         <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-6 space-y-6">
-          <style>{`
-            .custom-scrollbar::-webkit-scrollbar {
-              width: 8px;
-            }
-            .custom-scrollbar::-webkit-scrollbar-track {
-              background: transparent;
-            }
-            .custom-scrollbar::-webkit-scrollbar-thumb {
-              background: #6829c0;
-              border-radius: 4px;
-            }
-            .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-              background: #7C3AED;
-            }
-            .custom-scrollbar {
-              scrollbar-width: thin;
-              scrollbar-color: #6829c0 transparent;
-            }
-          `}</style>
           {/* Cliente (opcional) */}
           <div className="space-y-2">
-            <Label className="text-white/70 text-xs font-bold uppercase tracking-widest ml-1">Cliente <span className="text-white/40 lowercase">(opcional)</span></Label>
+            <Label className="text-white/70 text-xs font-bold uppercase tracking-widest ml-1">Cliente <span className="text-white/50 lowercase">(opcional)</span></Label>
             <Select 
               value={clientId || "none"} 
               onValueChange={(value) => {
                 setClientId(value === "none" ? "" : value);
               }}
             >
-              <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/70 font-medium">
+              <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70 font-medium">
                 <SelectValue placeholder="Selecionar Cliente" />
               </SelectTrigger>
               <SelectContent>
@@ -209,10 +191,10 @@ function NewMessageModal({ onClose, onCreate, isCreating, clients }: NewMessageM
                   value={customPhone}
                   onChange={e => setCustomPhone(e.target.value)}
                   placeholder="Ex: 65981099630"
-                  className="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm placeholder-white/30 outline-none focus:border-white/40"
+                  className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-white text-sm placeholder-white/30 outline-none focus:border-white/40"
                 />
               ) : (
-                <div className="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.05] text-sm">
+                <div className="px-3 py-2 rounded-xl bg-white/[0.06] text-sm">
                   {resolvedPhone
                     ? <span className="text-white/70">{resolvedPhone}</span>
                     : <span className="text-white/20">
@@ -233,7 +215,7 @@ function NewMessageModal({ onClose, onCreate, isCreating, clients }: NewMessageM
                 onChange={e => setMessage(e.target.value)}
                 rows={4}
                 placeholder="Digite a mensagem que será enviada..."
-                className="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm placeholder-white/30 outline-none focus:border-white/40 resize-none"
+                className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-white text-sm placeholder-white/30 outline-none focus:border-white/40 resize-none"
               />
               <p className="text-white/20 text-xs text-right">{message.length} caracteres</p>
             </div>
@@ -241,14 +223,14 @@ function NewMessageModal({ onClose, onCreate, isCreating, clients }: NewMessageM
             {/* Data e Hora */}
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Data</label>
-                <DatePicker 
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Data</label>
+                <DatePicker className="h-10" 
                   date={schedDate ? new Date(schedDate + 'T12:00:00') : undefined}
                   setDate={(date) => setSchedDate(date ? format(date, "yyyy-MM-dd") : "")}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Horário</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Horário</label>
                 <TimePicker 
                   value={schedTime}
                   onChange={setSchedTime}
@@ -258,7 +240,7 @@ function NewMessageModal({ onClose, onCreate, isCreating, clients }: NewMessageM
         </div>
 
         {/* Footer fixo */}
-        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
           <motion.div>
             <button type="button" onClick={onClose} className="acao-texto">Cancelar</button>
           </motion.div>
@@ -298,7 +280,8 @@ function MessageRow({ msg, index, onCancel, isCancelling, onDelete, isDeleting }
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.03 }}
-      className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 hover:bg-white/[0.04] transition-all duration-300 group"
+      data-pill-area
+      className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 hover:bg-white/[0.03] transition-all duration-300 group"
     >
       <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">
         {/* Ícone de status */}
@@ -312,10 +295,10 @@ function MessageRow({ msg, index, onCancel, isCancelling, onDelete, isDeleting }
             <span className="text-white font-semibold text-sm">
               {msg.client_name ?? "Sem cliente"}
             </span>
-            <span className="text-white/40 text-xs hidden sm:inline">•</span>
+            <span className="text-white/50 text-xs hidden sm:inline">•</span>
             <span className="text-white/50 text-xs">{RECIPIENT_LABELS[msg.recipient_type]}: {msg.phone}</span>
           </div>
-          <p className="text-white/40 text-xs line-clamp-1 leading-relaxed">{msg.message}</p>
+          <p className="text-white/50 text-xs line-clamp-1 leading-relaxed">{msg.message}</p>
           {msg.error_message && (
             <p className="text-red-400/70 text-xs">Erro: {msg.error_message}</p>
           )}
@@ -325,10 +308,8 @@ function MessageRow({ msg, index, onCancel, isCancelling, onDelete, isDeleting }
       <div className="flex items-center justify-between sm:contents pl-12 sm:pl-0">
         {/* Data e status */}
         <div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 sm:gap-1.5 flex-shrink-0">
-          <span className={cn("text-[10px] px-2 py-0.5 rounded-full border font-medium whitespace-nowrap", cfg.className)}>
-            {cfg.label}
-          </span>
-          <span className="text-white/40 text-xs whitespace-nowrap">
+          <PillMarca tom={cfg.tom}>{cfg.label}</PillMarca>
+          <span className="text-white/50 text-xs whitespace-nowrap">
             {formatDateTimeBRT(msg.status === "sent" && msg.sent_at ? msg.sent_at : msg.scheduled_at)}
           </span>
           {msg.status === "pending" && (
@@ -384,7 +365,7 @@ export default function ScheduledMessages() {
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2 text-white/40 text-sm">
+        <div className="flex items-center gap-2 text-white/50 text-sm">
           <Clock className="w-4 h-4" />
           <span>{counts.pending} agendada{counts.pending !== 1 ? "s" : ""}</span>
         </div>
@@ -410,19 +391,19 @@ export default function ScheduledMessages() {
 
       {/* Lista */}
       <Card className="surface-flat overflow-hidden">
-        <div className="p-6 border-b border-white/5 flex items-center justify-between">
+        <div className="p-6 border-b border-white/[0.06] flex items-center justify-between">
           <div>
             <h3 className="text-lg font-semibold text-white tracking-tight">Mensagens</h3>
-            <p className="text-white/40 text-sm mt-0.5">{filtered.length} mensagem{filtered.length !== 1 ? "ns" : ""}</p>
+            <p className="text-white/50 text-sm mt-0.5">{filtered.length} {filtered.length === 1 ? "mensagem" : "mensagens"}</p>
           </div>
         </div>
 
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 gap-3">
-            <div className="w-14 h-14 rounded-2xl bg-white/[0.04] border border-white/[0.06] flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-white/[0.06] flex items-center justify-center">
               <Clock className="w-6 h-6 text-white/20" />
             </div>
-            <p className="text-white/40 text-sm">
+            <p className="text-white/50 text-sm">
               {filter === "all" ? "Nenhuma mensagem agendada ainda" : `Nenhuma mensagem ${STATUS_CONFIG[filter as MessageStatus]?.label.toLowerCase()}`}
             </p>
             {filter === "all" && (
@@ -436,7 +417,7 @@ export default function ScheduledMessages() {
             )}
           </div>
         ) : (
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-white/[0.06]">
             {filtered.map((msg, i) => (
               <MessageRow
                 key={msg.id}

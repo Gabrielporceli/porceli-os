@@ -296,14 +296,21 @@ export function useDashboardData() {
     return !EXCLUDED_FUNNEL_STAGES.has(name);
   });
 
-  const leadsByStage = (stageId: string) => leads.filter((lead: any) => lead?.stage === stageId).length;
-
-  // Todas as etapas do funil, na ordem do Kanban — inclusive as vazias: no
-  // desenho de funil, uma etapa zerada é informação, não ruído.
-  const funnelStages = funnelStagesFiltered.map((s: any) => ({
-    name: String(s?.name || ""),
-    count: leadsByStage(s.id),
-  }));
+  // Etapas do funil na ordem do Kanban, com leads e valor em aberto, inclusive
+  // as vazias. Os "Follow up 1D, 2D, 5D…" são a mesma etapa em dias diferentes
+  // e viram uma linha só.
+  const funnelStages: { name: string; count: number; value: number }[] = [];
+  for (const s of funnelStagesFiltered as any[]) {
+    const nome = String(s?.name || "");
+    const name = norm(nome).startsWith("follow up") ? "Follow up" : nome;
+    const daEtapa = leads.filter((lead: any) => lead?.stage === s.id);
+    const value = daEtapa.reduce((t: number, l: any) => t + (Number(l.value) || 0), 0);
+    const igual = funnelStages.find((e) => e.name === name);
+    if (igual) {
+      igual.count += daEtapa.length;
+      igual.value += value;
+    } else funnelStages.push({ name, count: daEtapa.length, value });
+  }
 
   // ===== Séries reais mês a mês (últimos 6 meses, o atual por último) =====
   // Cada série usa a MESMA definição do número exibido no card, então o

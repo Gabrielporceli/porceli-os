@@ -55,32 +55,9 @@ function build(image: string, dim: number): CSSProperties {
   };
 }
 
-/** Fundo das telas internas (CRMLayout). */
+/** Fundo de todas as telas: internas, login, 404 e ficha do cliente. */
 export const appBackgroundStyle = build("/app-bg.webp", 0.25);
-
-/* ── Login ──
-   Ali o escurecimento vinha num filho com `backdrop-blur-sm`, então o
-   wallpaper aparecia levemente desfocado. Como o grão não pode mais ser uma
-   camada mesclada por cima, o par virou: wallpaper com `filter: blur` (mesmo
-   resultado visual, sem backdrop-filter) + escurecimento e grão mesclados
-   entre si num elemento só. O `scale` evita borda desfocada na moldura. */
-export const loginWallpaperStyle: CSSProperties = {
-  backgroundImage: 'url("/background.png")',
-  backgroundSize: "cover",
-  backgroundPosition: "center",
-  backgroundRepeat: "no-repeat",
-  filter: "blur(4px)",
-  transform: "scale(1.05)",
-};
 
 /** Camada de grão isolada, para quem precisa remontar o fundo à mão
  *  (KanbanGlassBackdrop replica o wallpaper dentro do backdrop root da faixa). */
 export const NOISE_LAYER_URL = NOISE;
-
-export const loginOverlayStyle: CSSProperties = {
-  backgroundImage: `url("${NOISE}"), linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4))`,
-  backgroundSize: "200px 200px, 100% 100%",
-  backgroundPosition: "0 0, 0 0",
-  backgroundRepeat: "repeat, no-repeat",
-  backgroundBlendMode: "overlay, normal",
-};

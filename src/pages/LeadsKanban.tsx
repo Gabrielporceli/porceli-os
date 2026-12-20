@@ -22,6 +22,8 @@ import { EditLeadModal } from "@/components/Leads/EditLeadModal";
 import { AddStageModal } from "@/components/Leads/AddStageModal";
 import { NewLeadModal } from "@/components/Leads/NewLeadModal";
 import { EditStageModal } from "@/components/Leads/EditStageModal";
+import { ListaDaEtapa } from "@/components/Leads/ListaDaEtapa";
+import { ResumoFunil } from "@/components/Leads/ResumoFunil";
 import { DeleteLeadDialog } from "@/components/Leads/DeleteLeadDialog";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { DeconstructedCard } from "@/components/ui/deconstructed-card";
@@ -29,7 +31,6 @@ import { DeconstructedCard } from "@/components/ui/deconstructed-card";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useLeads, type Lead } from "@/hooks/useLeads";
 import { useStages, type Stage } from "@/hooks/useStages";
-import { useToast } from "@/hooks/use-toast";
 import { NOISE_LAYER_URL } from "@/lib/appBackground";
 
 import {
@@ -133,10 +134,15 @@ function KanbanGlassBackdrop() {
   );
 }
 
+/** Etapa gravada toda em maiúsculas ("CLIENTE") aparece como as outras ("Cliente"). */
+const nomeDaEtapa = (nome: string) =>
+  nome === nome.toUpperCase()
+    ? nome.toLowerCase().replace(/^\p{L}/u, (l) => l.toUpperCase()).replace(/\d+\p{L}/gu, (t) => t.toUpperCase())
+    : nome;
+
 export default function LeadsKanban() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
-  const { toast } = useToast();
 
   const {
     leads,
@@ -409,14 +415,10 @@ export default function LeadsKanban() {
         meeting_date: updatedLead.meeting_date,
         reuniao_realizada: updatedLead.reuniao_realizada,
         proposta_url: updatedLead.proposta_url,
+        data_fechamento: updatedLead.data_fechamento,
       });
     } catch (error) {
       console.error("Erro ao atualizar lead:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível atualizar o lead.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -425,11 +427,6 @@ export default function LeadsKanban() {
       await deleteLead(leadId);
     } catch (error) {
       console.error("Erro ao deletar lead:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível excluir o lead.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -438,11 +435,6 @@ export default function LeadsKanban() {
       await createStage(newStageData);
     } catch (error) {
       console.error("Erro ao criar etapa:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível criar a etapa.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -457,11 +449,6 @@ export default function LeadsKanban() {
       await updateStage(selectedStage.id, updatedStage);
     } catch (error) {
       console.error("Erro ao atualizar etapa:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível atualizar a etapa.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -470,11 +457,6 @@ export default function LeadsKanban() {
       await deleteStage(stageId);
     } catch (error) {
       console.error("Erro ao deletar etapa:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível excluir a etapa.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -486,20 +468,25 @@ export default function LeadsKanban() {
     stage: string;
     tags?: string[];
     value?: number;
+    data_fechamento?: string;
   }) => {
     try {
       await createLead(newLeadData);
     } catch (error) {
       console.error("Erro ao criar lead:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível criar o lead.",
-        variant: "destructive",
-      });
     }
   };
 
   // ===== DnD =====
+  // A lib só aceita UM contêiner de rolagem por coluna. O que ela precisa
+  // acompanhar no arraste é o quadro (rola sozinho para o lado); por isso as
+  // listas param de rolar antes de ela medir a tela e voltam ao soltar. A
+  // posição em que cada lista estava é mantida.
+  const travarListas = (travar: boolean) =>
+    kanbanRef.current?.querySelectorAll<HTMLElement>("[data-lista-etapa]").forEach((l) => {
+      l.style.overflowY = travar ? "hidden" : "";
+    });
+
   const onDragStart = (_: DragStart) => {
     cancelPan();
     isDraggingRef.current = true;
@@ -508,6 +495,7 @@ export default function LeadsKanban() {
   };
 
   const onDragEnd = async (result: DropResult) => {
+    travarListas(false);
     isDraggingRef.current = false;
     setIsDraggingCard(false);
     dragStartPointerRef.current = null;
@@ -548,24 +536,22 @@ export default function LeadsKanban() {
         prev.map((l) => (l.id === draggableId ? { ...l, stage: previousStage } : l))
       );
 
-      toast({
-        title: "Erro",
-        description: "Não foi possível mover o lead. Tente novamente.",
-        variant: "destructive",
-      });
     }
   };
 
   if (!isReady) return <PageLoader />;
 
   return (
-    <main className="relative">
-      {/* Cabeçalho no mesmo padrão do Calendário: título forte à esquerda,
-          pills de vidro líquido à direita. */}
+    // Altura da tela menos os respiros do layout: quem rola são as colunas.
+    <main className="relative flex h-[calc(100dvh-8.5rem)] min-h-[480px] flex-col md:h-[calc(100dvh-3rem)]">
+      {/* Resumo do funil à esquerda, pills de vidro líquido à direita. */}
       <div
-        className="flex flex-row flex-wrap items-center justify-end gap-3 mb-8"
+        className="mb-6 flex shrink-0 flex-row flex-wrap items-center gap-3"
         style={{ pointerEvents: isDraggingCard ? "none" : "auto" }}
       >
+        <div className="mr-auto">
+          <ResumoFunil leads={optimisticLeads} stages={stages} />
+        </div>
         <motion.div
         >
           <LiquidGlassButton
@@ -588,8 +574,9 @@ export default function LeadsKanban() {
         </motion.div>
       </div>
 
-      <div className="pb-6 kanban-breakout-left">
+      <div className="min-h-0 flex-1 kanban-breakout-left">
         <DragDropContext
+          onBeforeCapture={() => travarListas(true)}
           onDragStart={onDragStart}
           onDragEnd={onDragEnd}
           autoScrollerOptions={{
@@ -600,13 +587,11 @@ export default function LeadsKanban() {
         >
           <div
             ref={kanbanRef}
-            className="flex gap-3 sm:gap-4 min-h-[520px] sm:min-h-[620px] overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing pl-3 sm:pl-4 pr-3 sm:pr-4 pb-2"
+            className="flex h-full gap-3 sm:gap-4 overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing pl-3 sm:pl-4 pr-3 sm:pr-4"
             style={{
               scrollbarWidth: "none",
               msOverflowStyle: "none",
               WebkitOverflowScrolling: "touch",
-              maskImage: "linear-gradient(to right, transparent, black 8px, black calc(100% - 8px), transparent)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, black 8px, black calc(100% - 8px), transparent)",
             }}
             onPointerDown={onPointerDownPan}
             onPointerMove={onPointerMovePan}
@@ -616,45 +601,55 @@ export default function LeadsKanban() {
             {stages.map((stage: Stage) => {
               const filteredLeads = getLeadsByStage(stage.id);
               const count = filteredLeads.length;
+              const total = filteredLeads.reduce((soma, l) => soma + (l.value ?? 0), 0);
 
               return (
                 <div
                   key={stage.id}
                   className={cn(
-                    "flex-shrink-0 flex flex-col rounded-3xl overflow-hidden bg-[#2f2d2e] ring-1 ring-white/[0.05]",
+                    "relative flex-shrink-0 flex flex-col rounded-3xl overflow-hidden",
                     isMobile ? "w-72" : "w-[300px]"
                   )}
                 >
-                  {/* Cabeçalho da coluna */}
-                  <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/[0.06] shrink-0">
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      <div className={`w-2 h-2 rounded-full ${stage.color} flex-shrink-0`} />
-                      <h3 className="font-black text-white text-xs uppercase tracking-[0.15em] truncate">
-                        {stage.name}
+                  {/* O vidro é uma camada atrás, e não a própria coluna: desfoque num
+                      ancestral prende o position:fixed do card que está sendo arrastado. E a coluna
+                      não pode ter `isolate` nem z-index: o card voando ficaria atrás da
+                      coluna seguinte. Por isso o conteúdo é que vem `relative`, por cima. */}
+                  <div className="surface-flat no-elevation pointer-events-none !absolute inset-0" aria-hidden="true" />
+
+                  {/* Cabeçalho da coluna, no desenho do painel de atividades do Calendário */}
+                  <div className="relative flex items-center justify-between gap-3 p-5 border-b border-white/[0.06] shrink-0">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white">
+                        <span className={`h-2 w-2 shrink-0 rounded-full ${stage.color}`} />
+                        <span className="truncate">{nomeDaEtapa(stage.name)}</span>
                       </h3>
-                      <span className="text-[10px] font-black text-white/30 leading-none flex-shrink-0">
-                        {count}
-                      </span>
+                      <p className="mt-0.5 truncate text-xs tabular-nums text-white/70">
+                        {count} {count === 1 ? "lead" : "leads"}
+                        {total > 0 && ` · ${total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`}
+                      </p>
                     </div>
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="text-white/30 hover:bg-white/10 hover:text-white w-7 h-7 rounded-lg shrink-0"
+                      className="text-white/70 hover:bg-white/10 hover:text-white w-8 h-8 rounded-lg shrink-0"
                       onClick={() => handleEditStage(stage)}
                       data-no-pan
                     >
-                      <More2 className="w-3.5 h-3.5" />
+                      <More2 className="w-4 h-4" />
                     </Button>
                   </div>
 
                   {/* Lista de leads droppável */}
                   <Droppable droppableId={stage.id}>
                     {(provided, snapshot) => (
-                      <div
-                        ref={provided.innerRef}
+                      <ListaDaEtapa
+                        droppableRef={provided.innerRef}
+                        quantidade={count}
+                        arrastando={isDraggingCard}
                         {...provided.droppableProps}
                         className={cn(
-                          "flex-1 p-3 space-y-3 min-h-[300px] sm:min-h-[400px] transition-colors",
+                          "p-4 space-y-3",
                           snapshot.isDraggingOver && "bg-primary/[0.05]"
                         )}
                       >
@@ -686,18 +681,18 @@ export default function LeadsKanban() {
                                       )}
                                     >
                                       <DeconstructedCard
-                                        className="dc-kanban-card"
+                                        className={cn("dc-kanban-card", snapshot.isDragging && "dc-voando")}
                                         chip={
                                           <div className="flex items-center gap-1.5 min-w-0">
                                             <div
                                               {...provided.dragHandleProps}
                                               data-dnd-handle
                                               style={{ touchAction: "none" }}
-                                              className="shrink-0 touch-none text-white/25 hover:text-white/70 transition-colors cursor-grab active:cursor-grabbing"
+                                              className="shrink-0 touch-none text-white/20 hover:text-white/70 transition-colors cursor-grab active:cursor-grabbing"
                                             >
                                               <GripVertical className="w-3.5 h-3.5" />
                                             </div>
-                                            <span className="text-[11px] font-bold text-white/50 uppercase tracking-wider truncate">
+                                            <span className="text-[11px] font-bold text-white/50 uppercase tracking-widest truncate">
                                               {lead.company || lead.phone}
                                             </span>
                                           </div>
@@ -740,7 +735,7 @@ export default function LeadsKanban() {
                                                   onClick={(e) => e.stopPropagation()}
                                                   onPointerDown={(e) => e.stopPropagation()}
                                                   title="Abrir proposta"
-                                                  className="shrink-0 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/[0.12] hover:text-white transition-colors"
+                                                  className="shrink-0 flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/10 hover:text-white transition-colors"
                                                 >
                                                   <DocumentText size={12} />
                                                   Proposta
@@ -750,13 +745,13 @@ export default function LeadsKanban() {
                                           )}
 
                                           <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/[0.06]">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-white/20 flex-shrink-0">
+                                            <span className="text-[11px] font-bold uppercase tracking-widest text-white/20 flex-shrink-0">
                                               {new Date(lead.updated_at).toLocaleDateString("pt-BR", {
                                                 day: "2-digit", month: "2-digit"
                                               })}
                                             </span>
                                             {lead.meeting_date && !lead.reuniao_realizada && (
-                                              <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-white/90">
+                                              <span className="shrink-0 text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-primary/20 text-white">
                                                 {new Date(lead.meeting_date).toLocaleString('pt-BR', {
                                                   day: '2-digit', month: '2-digit',
                                                   hour: '2-digit', minute: '2-digit'
@@ -769,7 +764,7 @@ export default function LeadsKanban() {
                                     </div>
                                   </ContextMenuTrigger>
 
-                                  <ContextMenuContent className="liquid-glass border-white/[0.05]">
+                                  <ContextMenuContent className="liquid-glass border-white/[0.06]">
                                     <ContextMenuItem
                                       onClick={() => handleEditLead(lead)}
                                       className="text-white data-[highlighted]:bg-primary/80 data-[highlighted]:text-white"
@@ -782,7 +777,7 @@ export default function LeadsKanban() {
                                         setLeadToDelete(lead);
                                         setIsDeleteLeadDialogOpen(true);
                                       }}
-                                      className="text-red-400 data-[highlighted]:bg-white/[0.05] data-[highlighted]:text-red-400"
+                                      className="text-red-400 data-[highlighted]:bg-white/[0.06] data-[highlighted]:text-red-400"
                                     >
                                       <Trash className="w-4 h-4 mr-2" />
                                       Excluir Lead
@@ -797,13 +792,13 @@ export default function LeadsKanban() {
                         {provided.placeholder}
 
                         {filteredLeads.length === 0 && (
-                          <div className="border-2 border-dashed border-white/[0.08] rounded-2xl p-6 text-center">
-                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/20">
+                          <div className="rounded-2xl bg-white/[0.03] p-6 text-center">
+                            <p className="text-xs text-white/50">
                               Arraste leads para cá
                             </p>
                           </div>
                         )}
-                      </div>
+                      </ListaDaEtapa>
                     )}
                   </Droppable>
                 </div>

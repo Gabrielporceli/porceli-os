@@ -4,7 +4,6 @@ import * as React from "react"
 import {
   add,
   eachDayOfInterval,
-  endOfMonth,
   endOfWeek,
   format,
   getDay,
@@ -20,7 +19,7 @@ import { ptBR } from "date-fns/locale"
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
-  PlusCircleIcon,
+  PlusIcon,
   SearchIcon,
   Calendar as CalendarIcon,
   LockIcon,
@@ -33,7 +32,6 @@ import { LiquidGlassButton } from "@/components/ui/liquid-glass-button"
 import { Separator } from "@/components/ui/separator"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { PillTabs } from "@/components/ui/pill-tabs"
-import { motion, AnimatePresence } from "framer-motion"
 
 export interface CalendarEvent {
   id: string
@@ -63,6 +61,8 @@ interface FullScreenCalendarProps {
   rightActions?: React.ReactNode
 }
 
+const BOTAO_DIA = "flex h-6 w-6 items-center justify-center rounded-full transition-[opacity,background-color,color] duration-200"
+
 const colStartClasses = [
   "",
   "col-start-2",
@@ -90,9 +90,10 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
 
   const days = semana
     ? eachDayOfInterval({ start: startOfWeek(selectedDay), end: endOfWeek(selectedDay) })
-    : eachDayOfInterval({
+    : // Sempre 6 semanas: a grade tem o mesmo tamanho em todos os meses.
+      eachDayOfInterval({
         start: startOfWeek(firstDayCurrentMonth),
-        end: endOfWeek(endOfMonth(firstDayCurrentMonth)),
+        end: add(startOfWeek(firstDayCurrentMonth), { days: 41 }),
       })
 
   /** Escolhe um dia e avisa a página (ela mostra as atividades dele). */
@@ -143,13 +144,11 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
             na mesma linha (o mês nem aparecia: era `hidden sm:block`). */}
         <div className="flex items-center justify-between gap-3 md:justify-start md:gap-4">
           {leftActions}
-          {/* Cápsula de navegação do mês — mesma lente de vidro líquido
-              (refração SVG + bevel) dos botões Google/Notion */}
-          <div className="relative isolate inline-flex items-center rounded-full p-1">
-            <span className="lqg-lens absolute inset-0 -z-10 rounded-[inherit] pointer-events-none" />
+          {/* Cápsula de navegação do mês — o mesmo cinza dos cards */}
+          <div className="surface-flat no-elevation inline-flex items-center !rounded-full p-1">
             <Button
               onClick={previousMonth}
-              className="rounded-full shadow-none hover:bg-white/5 text-white/70 border-none h-10 w-10 flex items-center justify-center"
+              className="rounded-full shadow-none hover:bg-white/[0.06] text-white/70 border-none h-10 w-10 flex items-center justify-center"
               variant="ghost"
               size="icon"
             >
@@ -159,14 +158,14 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
               onClick={goToToday}
               // pl compensa o espaço que o letter-spacing deixa DEPOIS da última letra
               // (sem isso o texto fica 1px deslocado pra esquerda).
-              className="px-6 pl-[calc(1.5rem+0.2em)] rounded-full shadow-none hover:bg-white/5 text-white/85 border-none h-10 font-bold text-[11px] uppercase tracking-[0.2em]"
+              className="px-6 pl-[calc(1.5rem+0.2em)] rounded-full shadow-none hover:bg-white/[0.06] text-white border-none h-10 font-bold text-[11px] uppercase tracking-widest"
               variant="ghost"
             >
               Hoje
             </Button>
             <Button
               onClick={nextMonth}
-              className="rounded-full shadow-none hover:bg-white/5 text-white/70 border-none h-10 w-10 flex items-center justify-center"
+              className="rounded-full shadow-none hover:bg-white/[0.06] text-white/70 border-none h-10 w-10 flex items-center justify-center"
               variant="ghost"
               size="icon"
             >
@@ -179,17 +178,14 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
           </h2>
         </div>
 
-        {/* Celular: Google, Notion e Novo evento numa linha só, em 3 colunas
-            iguais (antes eram 3 linhas de botões largos). */}
-        <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:items-center md:gap-3">
+        <div className="flex flex-wrap items-center gap-2 md:gap-3">
           {rightActions}
           <LiquidGlassButton
             tint="primary"
             onClick={() => onAddEvent?.(selectedDay)}
-            className="h-10 px-2 text-[11px] font-bold uppercase tracking-widest md:h-11 md:px-6 md:text-xs"
+            className="h-10 w-full px-5 text-[11px] font-bold uppercase tracking-widest md:h-11 md:w-auto md:px-6 md:text-xs"
           >
-            <span className="md:hidden">Novo</span>
-            <span className="hidden md:inline">Novo Evento</span>
+            Novo Evento
           </LiquidGlassButton>
         </div>
       </div>
@@ -216,7 +212,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
             </div>
           )}
           {/* Week Days Header */}
-          <div className="grid grid-cols-7 text-center text-[11px] font-black uppercase tracking-[0.2em] text-white/60 px-1.5 pt-3 pb-1 max-lg:px-3.5">
+          <div className="grid grid-cols-7 text-center text-[11px] font-black uppercase tracking-widest text-white/50 px-1.5 pt-3 pb-1 max-lg:px-3.5 max-lg:text-white/70 lg:gap-1.5 lg:text-left lg:[&>div]:pl-3.5">
             <div>Dom</div>
             <div>Seg</div>
             <div>Ter</div>
@@ -236,16 +232,18 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                 const count = dayEvents.length;
                 const selected = isEqual(day, selectedDay);
                 const today = isToday(day);
+                const trancado = !!isDayLocked?.(day);
                 // Na visão por semana nenhum dia é "de fora": a semana pode cruzar o mês.
                 const outside = !semana && !isSameMonth(day, firstDayCurrentMonth);
 
                 // Cor chapada por nível (como um mapa de calor): mais atividades, roxo
-                // mais forte. Tons sólidos tirados do roxo da marca (#6829c0).
+                // mais forte. É o #6829c0 da marca escurecido com um pouco
+                // mais de vermelho: roxo escuro com o matiz original parece azul aos olhos.
                 const bg =
                   count === 0 ? "rgba(255,255,255,0.05)" :
-                  count === 1 ? "#33284a" :
-                  count <= 3  ? "#432c6e" :
-                  count <= 6  ? "#552b96" :
+                  count === 1 ? "#4a1c6e" :
+                  count <= 3  ? "#58218c" :
+                  count <= 6  ? "#6225a7" :
                                 "#6829c0";
                 return (
                   <div key={day.toISOString()} className={cn(compacto ? (semana ? "min-h-[88px]" : "min-h-[54px]") : "", outside && "opacity-30 pointer-events-none")}>
@@ -254,15 +252,14 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                       className={cn(
                         "relative h-full rounded-[18px] max-lg:rounded-[10px] flex flex-col cursor-pointer transition-[background-color,filter] duration-300 overflow-hidden hover:brightness-125 group",
                         compacto && "items-center justify-center gap-1",
-                        // Sem contorno nem cor extra em nenhum dia: o dia escolhido
-                        // já se destaca pelos botões de trancar e de adicionar.
+                        // Sem contorno nem cor extra em nenhum dia: hoje leva só a palavra.
                       )}
                       style={{ background: bg }}
                     >
                       <div className={cn("relative z-[1] flex h-full flex-col", compacto && "items-center justify-center gap-1")}>
                       {compacto ? (
                         <>
-                          <span className={cn("text-base font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/65")}>
+                          <span className={cn("text-sm font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/70")}>
                             <span className={cn(
                             "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
                           )}>{format(day, "d")}</span>
@@ -273,59 +270,52 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                         </>
                       ) : (
                       <>
-                                            <header className="flex items-center justify-between px-1.5 pt-1.5 pr-2.5 shrink-0">
-                        <span className={cn(
-                          "text-sm font-black tabular-nums",
-                          selected ? "text-white" : today ? "text-white" : count > 0 ? "text-white" : "text-white/65"
-                        )}>
-                          <span className={cn(
-                            "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
-                          )}>{format(day, "d")}</span>
-                        </span>
-
-                        {isDayLocked?.(day) && !selected && (
-                          <div className="w-5 h-5 rounded-md flex items-center justify-center bg-red-500/25 border border-red-500/40 text-red-300">
-                            <LockIcon size={9} />
-                          </div>
-                        )}
-                        {selected && (
-                          <div className="flex items-center gap-1">
-                            <motion.button
-                              initial={{ opacity: 0, scale: 0.8 }}
-                              animate={{ opacity: 1, scale: 1 }}
-                              title={isDayLocked?.(day) ? "Destrancar dia" : "Trancar dia"}
-                              className={cn(
-                                "w-5 h-5 rounded-md flex items-center justify-center transition-all border",
-                                isDayLocked?.(day)
-                                  ? "bg-red-500/25 border-red-500/40 text-red-300 hover:bg-red-500/35"
-                                  : "bg-white/10 border-white/10 text-white/70 hover:bg-white/20 hover:text-white"
-                              )}
-                              onClick={(e) => { e.stopPropagation(); onToggleLock?.(day); }}
-                            >
-                              {isDayLocked?.(day) ? <LockIcon size={9} /> : <LockOpenIcon size={9} />}
-                            </motion.button>
-                            {!isDayLocked?.(day) && (
-                              <motion.button
-                                initial={{ opacity: 0, scale: 0.8 }}
-                                animate={{ opacity: 1, scale: 1 }}
-                                className="w-5 h-5 rounded-md bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/70 hover:text-white transition-all border border-white/10"
-                                onClick={(e) => { e.stopPropagation(); onAddEvent?.(day); }}
-                              >
-                                <PlusCircleIcon size={11} />
-                              </motion.button>
+                        {/* Tudo num eixo só à esquerda: número em cima, quantidade embaixo.
+                            Trancar e adicionar aparecem ao passar o mouse, em qualquer dia. */}
+                        <div className="flex h-full min-h-0 flex-col justify-between px-3.5 py-3">
+                          <div className="flex h-6 items-center gap-2">
+                            <span className={cn("text-lg font-semibold tabular-nums leading-none", count > 0 || today ? "text-white" : "text-white/70")}>
+                              {format(day, "d")}
+                            </span>
+                            {today && (
+                              <span className="text-[11px] font-bold uppercase leading-none tracking-widest text-white transition-opacity duration-200 group-focus-within:opacity-0 group-hover:opacity-0">
+                                Hoje
+                              </span>
                             )}
                           </div>
-                        )}
-                      </header>
-
-                      {/* Contador de atividades no rodapé */}
-                      <div className="flex-1 flex items-end justify-end px-2.5 pb-1.5 min-h-0">
-                        {count > 0 && (
-                          <span className="text-[11px] font-black text-white/85 leading-none">
-                            {count} {count === 1 ? 'ativ.' : 'ativs.'}
-                          </span>
-                        )}
-                      </div>
+                          {count > 0 && (
+                            <span className="truncate text-[11px] font-medium leading-none text-white/70">
+                              {count} {count === 1 ? "atividade" : "atividades"}
+                            </span>
+                          )}
+                        </div>
+                        <div className="absolute right-2.5 top-3 flex items-center gap-1">
+                          {!trancado && (
+                            <button
+                              type="button"
+                              title="Novo evento neste dia"
+                              aria-label="Novo evento neste dia"
+                              className={cn(BOTAO_DIA, "bg-white/10 text-white/70 opacity-0 hover:bg-white/20 hover:text-white focus-visible:opacity-100 group-hover:opacity-100")}
+                              onClick={(e) => { e.stopPropagation(); onAddEvent?.(day); }}
+                            >
+                              <PlusIcon size={13} strokeWidth={2.5} />
+                            </button>
+                          )}
+                          <button
+                            type="button"
+                            title={trancado ? "Destrancar dia" : "Trancar dia"}
+                            aria-label={trancado ? "Destrancar dia" : "Trancar dia"}
+                            className={cn(
+                              BOTAO_DIA,
+                              trancado
+                                ? "bg-red-500/25 text-red-300 hover:bg-red-500/40"
+                                : "bg-white/10 text-white/70 opacity-0 hover:bg-white/20 hover:text-white focus-visible:opacity-100 group-hover:opacity-100",
+                            )}
+                            onClick={(e) => { e.stopPropagation(); onToggleLock?.(day); }}
+                          >
+                            {trancado ? <LockIcon size={11} /> : <LockOpenIcon size={11} />}
+                          </button>
+                        </div>
                       </>
                       )}
                       </div>

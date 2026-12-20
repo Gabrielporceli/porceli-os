@@ -5,6 +5,8 @@ import * as SelectPrimitive from "@radix-ui/react-select"
 import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useEsmaecer } from "./esmaecer"
+import { MenuFluido } from "./menu-fluido"
 
 const Select = SelectPrimitive.Root
 
@@ -18,6 +20,7 @@ const SelectTrigger = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <SelectPrimitive.Trigger
     ref={ref}
+    data-menu-gatilho=""
     className={cn(
       "flex h-10 w-full items-center justify-between rounded-md border border-input bg-background px-3 py-2 text-sm placeholder:text-muted-foreground focus:outline-none disabled:cursor-not-allowed disabled:opacity-50 [&>span]:line-clamp-1",
       className,
@@ -26,7 +29,7 @@ const SelectTrigger = React.forwardRef<
   >
     {children}
     <SelectPrimitive.Icon asChild>
-      <ChevronDown className="h-4 w-4 opacity-50" />
+      <ChevronDown className="h-4 w-4 shrink-0 opacity-50" />
     </SelectPrimitive.Icon>
   </SelectPrimitive.Trigger>
 ))
@@ -70,14 +73,14 @@ SelectScrollDownButton.displayName =
 const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
->(({ className, children, position = "popper", align = "center", sideOffset = 10, ...props }, ref) => (
+>(({ className, children, position = "popper", align = "center", sideOffset = 4, ...props }, ref) => {
+  const listaRef = useEsmaecer()
+  return (
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
       ref={ref}
       className={cn(
-        "surface-menu relative z-50 max-h-96 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 min-w-[var(--radix-select-trigger-width)] overflow-hidden text-white data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
-        position === "popper" &&
-          "data-[side=bottom]:translate-y-1 data-[side=left]:-translate-x-1 data-[side=right]:translate-x-1 data-[side=top]:-translate-y-1",
+        "surface-menu relative z-50 max-h-96 focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 min-w-[var(--radix-select-trigger-width)] overflow-hidden text-white",
         className,
       )}
       position={position}
@@ -85,13 +88,15 @@ const SelectContent = React.forwardRef<
       sideOffset={sideOffset}
       {...props}
     >
+      <MenuFluido />
       {/* Sem as setinhas de rolagem (SelectScrollUp/DownButton): elas só andavam
           com o mouse parado perto da borda. A lista rola com a roda em qualquer
           ponto, e a altura NÃO é presa à do botão (isso escondia os itens). */}
       <SelectPrimitive.Viewport
+        ref={listaRef}
         onWheel={(e) => e.stopPropagation()}
         className={cn(
-          "scrollbar-hide focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 max-h-[min(20rem,var(--radix-select-content-available-height))] overflow-y-auto overscroll-contain p-1",
+          "esmaecer scrollbar-hide focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 max-h-[min(20rem,var(--radix-select-content-available-height))] overflow-y-auto overscroll-contain p-1",
           position === "popper" && "w-full min-w-[var(--radix-select-trigger-width)]",
         )}
       >
@@ -99,7 +104,8 @@ const SelectContent = React.forwardRef<
       </SelectPrimitive.Viewport>
     </SelectPrimitive.Content>
   </SelectPrimitive.Portal>
-))
+  )
+})
 SelectContent.displayName = SelectPrimitive.Content.displayName
 
 const SelectLabel = React.forwardRef<
@@ -121,7 +127,7 @@ const SelectItem = React.forwardRef<
   <SelectPrimitive.Item
     ref={ref}
     className={cn(
-      "relative flex w-full cursor-default select-none items-center focus-visible:ring-0 focus-visible:ring-offset-0 rounded-xl py-2.5 pl-3.5 pr-9 text-sm font-medium text-white/70 outline-none transition-colors hover:bg-white/[0.06] focus:bg-white/[0.06] data-[state=checked]:bg-white/[0.09] data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
+      "relative flex w-full cursor-default select-none items-center focus-visible:ring-0 focus-visible:ring-offset-0 rounded-xl py-2.5 pl-3.5 pr-9 text-sm font-medium text-white/70 outline-none transition-colors hover:bg-white/[0.06] focus:bg-white/[0.06] data-[state=checked]:bg-white/10 data-[disabled]:pointer-events-none data-[disabled]:opacity-50",
       className,
     )}
     {...props}

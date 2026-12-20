@@ -126,16 +126,16 @@ const ANTES_ABAS = ["Todas", "Agendadas", "Enviadas", "Falhou"];
 function MiniLista({ titulo, linhas, claro = false, nota }: { titulo: string; linhas: [string, string][]; claro?: boolean; nota?: string }) {
   return (
     <Card className={cn(claro ? "surface-light" : "surface-flat", "flex flex-col p-4")}>
-      <p className={cn("mb-2 text-[10px] font-black uppercase tracking-widest", claro ? "text-[#2F2D2E]/50" : "text-white/40")}>{titulo}</p>
+      <p className={cn("mb-2 text-[10px] font-black uppercase tracking-widest", claro ? "text-[#343133]/50" : "text-white/40")}>{titulo}</p>
       <div className={cn("divide-y", claro ? "divide-black/[0.08]" : "divide-white/[0.06]")}>
         {linhas.map(([l, v]) => (
           <div key={l} className="flex items-center justify-between py-1.5 text-xs">
-            <span className={claro ? "text-[#2F2D2E]/60" : "text-white/55"}>{l}</span>
-            <b className={claro ? "text-[#2F2D2E]" : "text-white"}>{v}</b>
+            <span className={claro ? "text-[#343133]/60" : "text-white/55"}>{l}</span>
+            <b className={claro ? "text-[#343133]" : "text-white"}>{v}</b>
           </div>
         ))}
       </div>
-      {nota && <p className={cn("mt-2 text-[10px]", claro ? "text-[#2F2D2E]/50" : "text-white/40")}>{nota}</p>}
+      {nota && <p className={cn("mt-2 text-[10px]", claro ? "text-[#343133]/50" : "text-white/40")}>{nota}</p>}
     </Card>
   );
 }
@@ -288,7 +288,7 @@ export default function PadroesLab() {
         <Par
           n={5}
           titulo="Interruptor (toggle)"
-          regra="Um desenho só: trilho 44×24, bolinha 20, 300ms ease-out, ligado = vidro roxo. Sem mola, sem esticar, sem som."
+          regra="Um desenho só (ui/switch): trilho 64×28, pílula que vira gota de vidro ao atravessar, ligado = roxo."
           onde="Switch 52×32 (bolinha 24 que estica 6px, mola, háptico). Calendário o reduz com scale-75; 8 telas usam."
           antes={
             <label className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] p-3">

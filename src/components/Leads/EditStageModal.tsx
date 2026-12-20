@@ -89,12 +89,12 @@ export function EditStageModal({
               <Input
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
                 placeholder="Digite o nome da etapa"
                 disabled={stage.is_default}
               />
               {stage.is_default && (
-                <p className="text-xs text-white/40">
+                <p className="text-xs text-white/50">
                   Etapas padrão não podem ter o nome alterado
                 </p>
               )}
@@ -103,7 +103,7 @@ export function EditStageModal({
             <div className="space-y-2">
               <Label className="text-white/70 text-sm font-medium">Cor da Etapa</Label>
               <Select value={color} onValueChange={setColor}>
-                <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/70">
+                <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70">
                   <SelectValue>{getColorSelected()}</SelectValue>
                 </SelectTrigger>
                 <SelectContent>
@@ -119,7 +119,7 @@ export function EditStageModal({
               </Select>
             </div>
 
-          <div className="flex items-center justify-end gap-6 pt-6 mt-6 border-t border-white/[0.05]">
+          <div className="flex items-center justify-end gap-6 pt-6 mt-6 border-t border-white/[0.06]">
             <motion.div 
             >
               <button type="button" onClick={() => onOpenChange(false)} className="acao-texto">Cancelar</button>

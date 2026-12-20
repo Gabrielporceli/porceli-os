@@ -12,10 +12,12 @@ import { Loader2, GripVertical, Save } from 'lucide-react';
 import { Add, ArrowDown2, ArrowLeft2, ArrowRight2, Book1, Calendar as CalendarIcon, Clock, Edit, ExportSquare, Lock, More2, Refresh, Repeat, Tag, TickCircle, Trash, Unlock, Warning2 } from 'iconsax-react';
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Recolhe, TrocaTexto } from "@/components/ui/troca-suave";
 import { DragDropContext, Droppable, Draggable, type DropResult } from "@hello-pangea/dnd";
 import { createPortal } from "react-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { PillMarca } from "@/components/ui/pill-marca";
 import { DatePicker } from "@/components/ui/date-picker";
 import { TimePicker } from "@/components/ui/time-picker";
 import { parseISO, format } from "date-fns";
@@ -26,7 +28,10 @@ import { Input } from "@/components/ui/input";
 // Padrão dos formulários em modal (o mesmo que .modal-legivel aplica no index.css):
 // rótulo 11px em maiúsculas a 70%, campo com fundo 6%, borda 12%; no foco a borda só clareia.
 const ROTULO_FORM = "text-[11px] font-bold uppercase tracking-widest text-white/70";
-const CAMPO_FORM = "h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white placeholder:text-white/40 transition-colors focus:border-white/25";
+// "Nunca" é o campo sem escolha: mesma cor dos placeholders.
+const VALOR_VAZIO = "[&>span]:text-white/50";
+const BOTAO_CONECTAR = "flex-1 px-3 h-10 text-[11px] font-bold uppercase tracking-widest md:flex-none md:px-5 md:h-11 md:text-xs";
+const CAMPO_FORM = "h-10 rounded-xl bg-white/[0.06] border-white/10 text-sm text-white placeholder:text-white/50 transition-colors focus:border-white/20";
 import { Switch } from "@/components/ui/switch";
 import { ChecklistTarefa, ProximoItemChecklist } from "@/components/Calendar/ChecklistTarefa";
 import { carregarChecklists, definirChecklist } from "@/components/Calendar/checklistStore";
@@ -75,11 +80,11 @@ interface NotionTask {
 }
 
 const TASK_COLORS: Record<string, string> = {
-  purple: "bg-primary/20 text-white/90",
-  blue:   "bg-blue-500/20 text-white/90",
-  green:  "bg-green-500/20 text-white/90",
-  orange: "bg-orange-500/20 text-white/90",
-  pink:   "bg-pink-500/20 text-white/90",
+  purple: "bg-primary/20 text-white",
+  blue:   "bg-blue-500/20 text-white",
+  green:  "bg-green-500/20 text-white",
+  orange: "bg-orange-500/20 text-white",
+  pink:   "bg-pink-500/20 text-white",
 };
 
 const RECURRENCE_LABELS: Record<"daily" | "weekly" | "biweekly" | "monthly", string> = {
@@ -102,14 +107,14 @@ const toDateKey = (y: number, m: number, d: number) =>
   `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
 const EVENT_COLORS: Record<string, string> = {
-  "1": "bg-blue-500/20 text-white/90",
-  "2": "bg-green-500/20 text-white/90",
-  "3": "bg-purple-500/20 text-white/90",
-  "4": "bg-pink-500/20 text-white/90",
-  "5": "bg-yellow-500/20 text-white/90",
-  "6": "bg-orange-500/20 text-white/90",
-  "7": "bg-cyan-500/20 text-white/90",
-  default: "bg-primary/20 text-white/90",
+  "1": "bg-blue-500/20 text-white",
+  "2": "bg-green-500/20 text-white",
+  "3": "bg-purple-500/20 text-white",
+  "4": "bg-pink-500/20 text-white",
+  "5": "bg-yellow-500/20 text-white",
+  "6": "bg-orange-500/20 text-white",
+  "7": "bg-cyan-500/20 text-white",
+  default: "bg-primary/20 text-white",
 };
 
 const MONTHS = [
@@ -125,12 +130,11 @@ export default function Calendar() {
   const [googleEvents, setGoogleEvents] = useState<GoogleEvent[]>([]);
   const [notionTasks, setNotionTasks] = useState<NotionTask[]>([]);
   const [recurringTasks, setRecurringTasks] = useState<RecurringTask[]>([]);
-  const [googleConnected, setGoogleConnected] = useState(false);
-  const [notionConnected, setNotionConnected] = useState(false);
+  // null = ainda não sabe; false = a conexão caiu ou a busca falhou.
+  const [googleConnected, setGoogleConnected] = useState<boolean | null>(null);
+  const [notionConnected, setNotionConnected] = useState<boolean | null>(null);
   const [notionDatabaseId, setNotionDatabaseId] = useState("");
   const [showNotionInput, setShowNotionInput] = useState(false);
-  const [loadingGoogle, setLoadingGoogle] = useState(false);
-  const [loadingNotion, setLoadingNotion] = useState(false);
   const [connectingGoogle, setConnectingGoogle] = useState(false);
   const [connectingNotion, setConnectingNotion] = useState(false);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
@@ -324,12 +328,12 @@ export default function Calendar() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("connected") === "google") {
-      toast({ title: "✅ Google Calendar conectado!" });
+      toast({ title: "Google Calendar conectado!" });
       window.history.replaceState({}, "", window.location.pathname);
       fetchGoogleEvents();
     }
     if (params.get("connected") === "notion") {
-      toast({ title: "✅ Notion conectado!" });
+      toast({ title: "Notion conectado!" });
       window.history.replaceState({}, "", window.location.pathname);
       fetchNotionTasks();
     }
@@ -340,14 +344,18 @@ export default function Calendar() {
   }, []);
 
   const fetchGoogleEvents = useCallback(async () => {
-    setLoadingGoogle(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
 
-      // Envia o intervalo do mês sendo exibido para a edge function buscar exatamente esses eventos
-      const timeMin = new Date(Date.UTC(currentDate.getFullYear(), currentDate.getMonth(), 1, 0, 0, 0)).toISOString();
-      const timeMax = new Date(Date.UTC(currentDate.getFullYear(), currentDate.getMonth() + 1, 0, 23, 59, 59)).toISOString();
+      // Busca as 6 semanas que a grade mostra, para os dias dos meses vizinhos
+      // também trazerem a contagem certa.
+      const inicio = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+      inicio.setDate(1 - inicio.getDay());
+      const fim = new Date(inicio);
+      fim.setDate(fim.getDate() + 42);
+      const timeMin = inicio.toISOString();
+      const timeMax = fim.toISOString();
 
       const { data, error } = await supabase.functions.invoke("google-calendar-events", {
         headers: { Authorization: `Bearer ${session.access_token}` },
@@ -364,8 +372,7 @@ export default function Calendar() {
       }
     } catch (err: any) {
       console.error("Erro ao buscar eventos:", err);
-    } finally {
-      setLoadingGoogle(false);
+      setGoogleConnected(false);
     }
   }, [currentDate]);
 
@@ -558,7 +565,7 @@ export default function Calendar() {
 
       let meetingLink = "";
       if (createMeetLink) {
-        toast({ title: "Gerando link Google Meet..." });
+        toast({ id: "nova-atividade", title: "Gerando link do Google Meet...", variant: "carregando" });
         const googleTask = supabase.functions.invoke("google-calendar-events", {
           headers: { Authorization: `Bearer ${session.access_token}` },
           body: {
@@ -577,7 +584,7 @@ export default function Calendar() {
 
         if (googleResponse.error) throw new Error(`Google: ${googleResponse.error.message}`);
         meetingLink = googleResponse.data?.event?.hangoutLink || "";
-        toast({ title: "Evento criado no Google Calendar!" });
+        toast({ id: "nova-atividade", title: "Evento criado no Google Calendar!" });
         fetchGoogleEvents();
       } else {
         const recLabel = recurrenceType && recurrenceType !== 'none' ? RECURRENCE_LABELS[recurrenceType as keyof typeof RECURRENCE_LABELS] : undefined;
@@ -596,7 +603,7 @@ export default function Calendar() {
           clients: newEventClient ? [newEventClient] : []
         }, ...prev]);
 
-        toast({ title: "Sincronizando com Notion..." });
+        toast({ id: "nova-atividade", title: "Salvando no Notion...", variant: "carregando" });
         
         const { data: criada, error: notionError } = await supabase.functions.invoke("notion-tasks", {
           headers: { Authorization: `Bearer ${session.access_token}` },
@@ -619,7 +626,7 @@ export default function Calendar() {
           else definirChecklist(criada.id, []);
         }
 
-        toast({ title: "Tarefa criada no Notion!" });
+        toast({ id: "nova-atividade", title: "Tarefa criada no Notion!" });
         fetchNotionTasks();
       }
 
@@ -636,14 +643,13 @@ export default function Calendar() {
       }
     } catch (err: any) {
       console.error("Erro na criação:", err);
-      toast({ title: "Erro na criação", description: err.message, variant: "destructive" });
+      toast({ id: "nova-atividade", title: "Erro na criação", description: err.message, variant: "destructive" });
     } finally {
       setCreatingEvent(false);
     }
   };
 
   const fetchNotionTasks = useCallback(async (databaseId?: string) => {
-    setLoadingNotion(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
@@ -667,8 +673,7 @@ export default function Calendar() {
       }
     } catch (err: any) {
       console.error("Erro Notion:", err);
-    } finally {
-      setLoadingNotion(false);
+      setNotionConnected(false);
     }
   }, []);
 
@@ -751,13 +756,28 @@ export default function Calendar() {
   };
 
   useEffect(() => {
-    fetchGoogleEvents();
     fetchNotionTasks();
-  }, []);
+  }, [fetchNotionTasks]);
 
+  // Ao abrir e a cada troca de mês (fetchGoogleEvents muda com currentDate).
   useEffect(() => {
-    if (googleConnected) fetchGoogleEvents();
-  }, [currentDate, googleConnected]);
+    fetchGoogleEvents();
+  }, [fetchGoogleEvents]);
+
+  // Voltou para a aba depois de um tempo: relê os dois, para aparecer o que
+  // mudou direto no Google ou no Notion. Com uma janela aberta, espera.
+  const janelaAberta = isCreateModalOpen || !!editingItem;
+  const ultimaLeitura = useRef(Date.now());
+  useEffect(() => {
+    const voltou = () => {
+      if (document.hidden || janelaAberta || Date.now() - ultimaLeitura.current < 2 * 60_000) return;
+      ultimaLeitura.current = Date.now();
+      fetchGoogleEvents();
+      fetchNotionTasks();
+    };
+    document.addEventListener("visibilitychange", voltou);
+    return () => document.removeEventListener("visibilitychange", voltou);
+  }, [janelaAberta, fetchGoogleEvents, fetchNotionTasks]);
 
   // Checklists do mês buscados assim que as tarefas chegam, antes de alguém
   // abrir o dia: ler no Notion leva segundos, e esperar a abertura do modal
@@ -1079,7 +1099,7 @@ export default function Calendar() {
           (avaliado e recusado por custo visual). */}
       {/* Até 1023px: o calendário e, logo abaixo, as atividades do dia escolhido.
           A partir de lg: lado a lado, com a altura da tela, como sempre foi. */}
-      <div className="flex flex-col gap-4 lg:h-[calc(100vh-80px)] lg:min-h-[650px] lg:flex-row">
+      <div className="flex flex-col gap-4 lg:h-[calc(100dvh-3rem)] lg:min-h-[620px] lg:flex-row">
       {/* Sem overflow-hidden: clipava a sombra externa do card de vidro do
           calendário, criando "pontas" escuras nos cantos. */}
       <div className="flex-1 min-w-0 flex">
@@ -1087,34 +1107,23 @@ export default function Calendar() {
           data={calendarData}
           onDaySelect={(date: Date) => (compacto ? setPanelDate(date) : setSelectedDay(date.getDate()))}
           onToggleLock={(date: Date) => toggleLockDay(date.getDate())}
-          isDayLocked={(date: Date) => isDayLocked(date.getDate())}
+          isDayLocked={(date: Date) => lockedDays.includes(format(date, "yyyy-MM-dd"))}
           rightActions={
-            // `contents` no celular: os botões viram filhos diretos da grade de
-            // 3 colunas do cabeçalho do calendário (fullscreen-calendar.tsx).
-            <div className="contents md:flex md:items-center md:gap-2 md:flex-wrap">
-              {/* Botão Google Calendar — Apple Tahoe Liquid Glass */}
-              <LiquidGlassButton
-                onClick={googleConnected ? fetchGoogleEvents : handleConnectGoogle}
-                disabled={googleConnected ? loadingGoogle : connectingGoogle}
-                className="px-2 h-10 text-[11px] font-bold uppercase tracking-widest md:px-5 md:h-11 md:text-xs"
-              >
-                {(googleConnected ? loadingGoogle : connectingGoogle)
-                  ? <Loader2 className="w-4 h-4 animate-spin" />
-                  : <Refresh className="w-4 h-4" />}
-                Google
-              </LiquidGlassButton>
-
-              {/* Botão Notion — Apple Tahoe Liquid Glass */}
-              <LiquidGlassButton
-                onClick={notionConnected ? () => fetchNotionTasks() : handleConnectNotion}
-                disabled={notionConnected ? loadingNotion : connectingNotion}
-                className="px-2 h-10 text-[11px] font-bold uppercase tracking-widest md:px-5 md:h-11 md:text-xs"
-              >
-                {(notionConnected ? loadingNotion : connectingNotion)
-                  ? <Loader2 className="w-4 h-4 animate-spin" />
-                  : <Refresh className="w-4 h-4" />}
-                Notion
-              </LiquidGlassButton>
+            // A agenda se atualiza sozinha (ao abrir, ao trocar de mês e ao voltar
+            // para a aba). Botão só quando a conexão caiu e é preciso refazê-la.
+            <div className="contents">
+              {googleConnected === false && (
+                <LiquidGlassButton onClick={handleConnectGoogle} disabled={connectingGoogle} className={BOTAO_CONECTAR}>
+                  {connectingGoogle ? <Loader2 className="w-4 h-4 animate-spin" /> : <Refresh className="w-4 h-4" />}
+                  Conectar Google
+                </LiquidGlassButton>
+              )}
+              {notionConnected === false && (
+                <LiquidGlassButton onClick={handleConnectNotion} disabled={connectingNotion} className={BOTAO_CONECTAR}>
+                  {connectingNotion ? <Loader2 className="w-4 h-4 animate-spin" /> : <Refresh className="w-4 h-4" />}
+                  Conectar Notion
+                </LiquidGlassButton>
+              )}
             </div>
           }
           onAddEvent={(day) => {
@@ -1128,10 +1137,10 @@ export default function Calendar() {
 
       {/* Painel lateral — Atividades do dia (navegável) */}
       <aside className="flex w-full shrink-0 flex-col overflow-hidden rounded-3xl surface-flat lg:w-[340px]">
-        <div className="p-5 border-b border-white/5 shrink-0 flex items-center justify-between gap-3">
+        <div className="p-5 border-b border-white/[0.06] shrink-0 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h3 className="text-lg font-semibold text-white tracking-tight">{panelLabel}</h3>
-            <p className="text-white/65 text-xs mt-0.5 truncate first-letter:uppercase">
+            <p className="text-white/70 text-xs mt-0.5 truncate first-letter:uppercase">
               {panelDate.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })}
             </p>
           </div>
@@ -1143,7 +1152,7 @@ export default function Calendar() {
                 title={isDayLocked(panelDate.getDate()) ? "Destrancar dia" : "Trancar dia"}
                 className={cn(
                   "w-8 h-8 rounded-lg flex items-center justify-center transition-colors",
-                  isDayLocked(panelDate.getDate()) ? "bg-red-500/20 text-red-300" : "text-white/65 hover:text-white hover:bg-white/10",
+                  isDayLocked(panelDate.getDate()) ? "bg-red-500/20 text-red-300" : "text-white/70 hover:text-white hover:bg-white/10",
                 )}
               >
                 {isDayLocked(panelDate.getDate()) ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
@@ -1152,21 +1161,21 @@ export default function Calendar() {
             <button
               onClick={() => shiftPanelDay(-1)}
               title="Dia anterior"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
             >
               <ArrowLeft2 className="w-4 h-4" />
             </button>
             <button
               onClick={() => setPanelDate(new Date())}
               title="Hoje"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
             >
               <CalendarIcon className="w-4 h-4" />
             </button>
             <button
               onClick={() => shiftPanelDay(1)}
               title="Próximo dia"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
             >
               <ArrowRight2 className="w-4 h-4" />
             </button>
@@ -1190,17 +1199,13 @@ export default function Calendar() {
                 <div
                   key={event.id}
                   onClick={() => handleEventClick(event)}
+                  data-pill-area
                   className="status-card rounded-2xl p-4 cursor-pointer transition-all hover:brightness-110"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="text-white font-semibold text-sm leading-snug line-clamp-2">{event.name}</h4>
                     {st !== 'pending' && (
-                      <span className={cn(
-                        "shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full",
-                        st === 'done' ? "bg-green-500/20 text-white/90" : "bg-blue-500/20 text-white/90"
-                      )}>
-                        {st === 'done' ? 'Concluído' : 'Andamento'}
-                      </span>
+                      <PillMarca tom={st === 'done' ? 'cinza' : 'roxo'}>{st === 'done' ? 'Concluído' : 'Andamento'}</PillMarca>
                     )}
                   </div>
                   {event.clients && event.clients.length > 0 && (
@@ -1217,7 +1222,7 @@ export default function Calendar() {
                   <div className="mt-3 h-1 rounded-full bg-white/10 overflow-hidden">
                     <div className={cn(
                       "h-full rounded-full",
-                      st === 'done' ? "w-full bg-green-400" : st === 'ongoing' ? "w-1/2 bg-blue-400" : "w-1/4 bg-white/30"
+                      st === 'done' ? "w-full bg-green-400" : st === 'ongoing' ? "w-1/2 bg-blue-400" : "w-1/4 bg-white/20"
                     )} />
                   </div>
                 </div>
@@ -1245,22 +1250,7 @@ export default function Calendar() {
               partes (lista e formulário) NÃO rolam cada uma no seu quadradinho:
               o corpo todo rola junto, uma coluna só. A rolagem própria de cada
               lado só vale a partir de md. */}
-          <div className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden border-t border-white/[0.05]">
-            <style>{`
-              .custom-scrollbar::-webkit-scrollbar {
-                width: 6px;
-              }
-              .custom-scrollbar::-webkit-scrollbar-track {
-                background: transparent;
-              }
-              .custom-scrollbar::-webkit-scrollbar-thumb {
-                background: rgba(104, 41, 192, 0.2);
-                border-radius: 10px;
-              }
-              .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-                background: rgba(104, 41, 192, 0.4);
-              }
-            `}</style>
+          <div className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden border-t border-white/[0.06]">
 
             {/* Esquerda: lista de atividades.
                 mask-image: fade suave no topo/base da área de scroll — sem
@@ -1276,7 +1266,7 @@ export default function Calendar() {
             <div
               ref={dayModalListRef}
               onScroll={updateDayModalFade}
-              className="shrink-0 md:shrink md:flex-1 md:min-h-0 md:overflow-y-auto custom-scrollbar scrollbar-hide p-4 md:p-5 border-b md:border-b-0 md:border-r border-white/[0.05]"
+              className="shrink-0 md:shrink md:flex-1 md:min-h-0 md:overflow-y-auto custom-scrollbar scrollbar-hide p-4 md:p-5 border-b md:border-b-0 md:border-r border-white/[0.06]"
               style={edgeFadeStyle(dayModalFade)}
             >
               <div>
@@ -1393,11 +1383,11 @@ export default function Calendar() {
 
               return (
                 <>
-                <p className="mb-3 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                <p className="mb-3 px-1 text-[11px] font-bold uppercase tracking-widest text-white/50">
                   A fazer · {pendentes.length}
                 </p>
                 {pendentes.length === 0 && (
-                  <p className="mb-2 flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-4 py-3 text-sm text-white/55">
+                  <p className="mb-2 flex items-center gap-2 rounded-xl bg-white/[0.06] px-4 py-3 text-sm text-white/50">
                     <TickCircle size={16} variant="Bold" className="text-green-400" /> Tudo feito por hoje.
                   </p>
                 )}
@@ -1439,6 +1429,7 @@ export default function Calendar() {
                   )}
                 >
                   <DeconstructedCard
+                    className={snapshot.isDragging ? "dc-voando" : undefined}
                     circle={
                       <button
                         type="button"
@@ -1446,7 +1437,7 @@ export default function Calendar() {
                         onClick={(e) => { e.stopPropagation(); abrirEdicao(); }}
                         className="liquid-glass flex h-full w-full items-center justify-center !rounded-full transition-transform hover:scale-105 active:scale-95"
                       >
-                        <Edit className="relative z-10 w-[18px] h-[18px] text-white/85" />
+                        <Edit className="relative z-10 w-[18px] h-[18px] text-white" />
                       </button>
                     }
                     chip={
@@ -1454,7 +1445,7 @@ export default function Calendar() {
                         <div
                           {...prov.dragHandleProps}
                           onClick={(e) => e.stopPropagation()}
-                          className="-ml-1 flex shrink-0 items-center text-white/35 hover:text-white/70 cursor-grab active:cursor-grabbing transition-colors"
+                          className="-ml-1 flex shrink-0 items-center text-white/50 outline-none hover:text-white/70 focus-visible:text-white focus-visible:ring-0 cursor-grab active:cursor-grabbing transition-colors"
                           title="Arraste para reordenar"
                         >
                           <GripVertical className="w-4 h-4" />
@@ -1462,17 +1453,17 @@ export default function Calendar() {
                         <span
                           className={cn(
                             "h-2 w-2 shrink-0 rounded-full",
-                            cardStatus === 'done' ? "bg-green-400" : cardStatus === 'ongoing' ? "bg-blue-400" : "bg-white/35"
+                            cardStatus === 'done' ? "bg-green-400" : cardStatus === 'ongoing' ? "bg-blue-400" : "bg-white/20"
                           )}
                         />
-                        <span className="truncate text-[11px] font-black uppercase tracking-widest text-white/75">
+                        <span className="truncate text-[11px] font-black uppercase tracking-widest text-white/70">
                           {cardStatus === 'done' ? 'Concluído' : cardStatus === 'ongoing' ? 'Em andamento' : 'Pendente'}
                         </span>
                       </div>
                     }
                   >
                     <div className="flex items-center gap-2 -mt-2">
-                      <h4 className="text-base font-semibold text-white tracking-tight leading-snug">
+                      <h4 className="text-sm font-semibold text-white tracking-tight leading-snug">
                         {item.title}
                       </h4>
                       {item.meetLink && (
@@ -1499,7 +1490,7 @@ export default function Calendar() {
                       {nomeCliente && (
                         <div className="flex min-w-0 items-center gap-1.5">
                           <Tag className="w-3.5 h-3.5 flex-shrink-0 text-white/50" />
-                          <span className="truncate max-w-[220px] text-xs font-semibold text-white/80">{nomeCliente}</span>
+                          <span className="truncate max-w-[220px] text-xs font-semibold text-white/70">{nomeCliente}</span>
                         </div>
                       )}
                     </div>
@@ -1521,7 +1512,7 @@ export default function Calendar() {
                     <button
                       type="button"
                       onClick={() => setMostrarConcluidas((v) => !v)}
-                      className="flex w-full items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 transition-colors hover:text-white/70"
+                      className="flex w-full items-center gap-1.5 px-1 text-[11px] font-bold uppercase tracking-widest text-white/50 transition-colors hover:text-white/70"
                     >
                       Concluídas · {concluidos.length}
                       <ArrowDown2 size={12} className={cn("transition-transform duration-300", !mostrarConcluidas && "-rotate-90")} />
@@ -1547,14 +1538,14 @@ export default function Calendar() {
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.25, ease: "easeOut", delay: 0.05 + n * 0.045 }}
                               onClick={() => { setEditingItem(item); setIsEditActivityModalOpen(true); }}
-                              className="flex w-full items-center gap-3 rounded-xl border border-white/[0.04] bg-white/[0.02] px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.05]"
+                              className="flex w-full items-center gap-3 rounded-xl bg-white/[0.06] px-3.5 py-2.5 text-left transition-colors hover:bg-white/10"
                             >
                               <TickCircle size={16} variant="Bold" className="shrink-0 text-green-400/80" />
                               <span className="min-w-0 flex-1 truncate text-sm text-white/50 line-through decoration-white/20">{item.title}</span>
                               {item.time && !(item as any).isAllDay && (
-                                <span className="shrink-0 text-[11px] font-semibold text-white/35">{formatTime(item.time)}</span>
+                                <span className="shrink-0 text-[11px] font-semibold text-white/50">{formatTime(item.time)}</span>
                               )}
-                              {cliente && <span className="max-w-[130px] shrink-0 truncate text-[11px] font-semibold text-white/35">{cliente}</span>}
+                              {cliente && <span className="max-w-[130px] shrink-0 truncate text-[11px] font-semibold text-white/50">{cliente}</span>}
                             </motion.button>
                           );
                         })}
@@ -1571,14 +1562,14 @@ export default function Calendar() {
             </div>
 
             {/* Direita: formulário (rótulo em cima de cada campo, sem caixas dentro de caixas) */}
-            <div className="w-full md:w-[330px] shrink-0 md:overflow-y-auto custom-scrollbar p-4 md:p-5 flex flex-col gap-5">
+            <div className="w-full md:w-[380px] shrink-0 md:overflow-y-auto overflow-x-hidden scrollbar-hide p-4 md:p-5 flex flex-col gap-5">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-white">
-                  {createMeetLink ? "Novo evento no Google" : "Nova atividade"}
+                <p className="whitespace-nowrap text-sm font-semibold text-white">
+                  <TrocaTexto>{createMeetLink ? "Novo evento no Google" : "Nova atividade"}</TrocaTexto>
                 </p>
                 <label
                   className={cn(
-                    "flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pl-2.5 pr-1 text-[10px] font-bold uppercase tracking-wider transition-[color,background-color,border-color] duration-300",
+                    "flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border py-1 pl-2.5 pr-1 text-[11px] font-bold uppercase tracking-widest transition-[color,background-color,border-color] duration-300",
                     selectedDay && isDayLocked(selectedDay)
                       ? "border-red-500/30 bg-red-500/10 text-red-400"
                       : "border-white/10 text-white/50 hover:text-white/70"
@@ -1589,7 +1580,7 @@ export default function Calendar() {
                   <Switch
                     checked={selectedDay ? isDayLocked(selectedDay) : false}
                     onCheckedChange={() => selectedDay && toggleLockDay(selectedDay)}
-                    className="scale-[0.6] -my-1"
+                    altura={18}
                   />
                 </label>
               </div>
@@ -1615,7 +1606,7 @@ export default function Calendar() {
                   <div className="space-y-1.5">
                     <Label className={ROTULO_FORM}>Repetir</Label>
                     <Select value={recurrenceType || "none"} onValueChange={(val) => setRecurrenceType(val === "none" ? "" as any : val as any)}>
-                      <SelectTrigger className="w-full h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white transition-colors focus:border-white/25 data-[state=open]:border-white/25">
+                      <SelectTrigger className={cn("w-full h-10 rounded-xl bg-white/[0.06] border-white/10 text-sm text-white transition-colors focus:border-white/20 data-[state=open]:border-white/20", !recurrenceType && VALOR_VAZIO)}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -1641,17 +1632,17 @@ export default function Calendar() {
                   />
                 </div>
 
-                {!createMeetLink && (
+                <Recolhe aberto={!createMeetLink} margem={[-16, 0]}>
                   <div className="space-y-1.5">
                     <Label className={ROTULO_FORM}>Checklist</Label>
                     <EditorChecklist itens={newEventChecklist} onChange={setNewEventChecklist} />
                   </div>
-                )}
+                </Recolhe>
 
                 <label className="flex cursor-pointer items-center justify-between gap-3 border-t border-white/10 pt-4">
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-sm font-semibold text-white">Reunião no Google Meet</span>
-                    <span className="block text-xs text-white/50">{createMeetLink ? "Cria o evento com link no Google Agenda" : "Desligado: salva como tarefa no Notion"}</span>
+                    <TrocaTexto className="text-xs text-white/50">{createMeetLink ? "Cria o evento com link no Google Agenda" : "Desligado: salva como tarefa no Notion"}</TrocaTexto>
                   </span>
                   <Switch checked={createMeetLink} onCheckedChange={setCreateMeetLink} />
                 </label>
@@ -1675,54 +1666,54 @@ export default function Calendar() {
         <DialogContent
           className="sm:max-w-[450px] max-h-[90vh] text-white"
           chip={
-            <DialogTitle className="truncate font-semibold tracking-tight">
-              {createMeetLink ? "Novo Evento no Google" : "Nova Tarefa no Notion"}
+            <DialogTitle className="font-semibold tracking-tight">
+              <TrocaTexto>{createMeetLink ? "Novo Evento no Google" : "Nova Tarefa no Notion"}</TrocaTexto>
             </DialogTitle>
           }
         >
-          <DialogDescription className="px-5 pt-1 text-white/60">
+          <DialogDescription className="px-5 pt-1 text-white/70">
             Preencha os detalhes da nova atividade
           </DialogDescription>
-          <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
+          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden scrollbar-hide p-5 space-y-3">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Título</label>
+              <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Título</label>
               <input 
                 type="text"
                 placeholder="Ex: Reunião com Cliente"
                 value={newEventTitle}
                 onChange={(e) => setNewEventTitle(e.target.value)}
-                className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/20 h-10 rounded-xl px-4 transition-all outline-none"
+                className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-10 rounded-xl px-4 transition-all outline-none"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Cliente</label>
+              <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Cliente</label>
               <input 
                 type="text"
                 placeholder="Nome do cliente"
                 value={newEventClient}
                 onChange={(e) => setNewEventClient(e.target.value)}
-                className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/20 h-10 rounded-xl px-4 transition-all outline-none"
+                className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-10 rounded-xl px-4 transition-all outline-none"
               />
             </div>
 
-            {!createMeetLink && (
+            <Recolhe aberto={!createMeetLink} margem={[0, 12]}>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Checklist (opcional)</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Checklist (opcional)</label>
                 <EditorChecklist itens={newEventChecklist} onChange={setNewEventChecklist} />
               </div>
-            )}
+            </Recolhe>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Data</label>
-                <DatePicker 
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Data</label>
+                <DatePicker curto className="h-10" 
                   date={newEventDate ? new Date(newEventDate + 'T12:00:00') : undefined}
                   setDate={(date) => setNewEventDate(date ? format(date, "yyyy-MM-dd") : "")}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Horário</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Horário</label>
                 <TimePicker 
                   value={newEventTime}
                   onChange={setNewEventTime}
@@ -1730,8 +1721,8 @@ export default function Calendar() {
               </div>
             </div>
 
-            <div className="space-y-1 p-3 bg-white/[0.03] border border-white/[0.05] rounded-xl mt-1">
-               <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Recorrencia</label>
+            <div className="space-y-1 p-3 bg-white/[0.03] rounded-xl mt-1">
+               <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Recorrencia</label>
                <Select
                  value={recurrenceType || "none"}
                  onValueChange={(val) => {
@@ -1739,7 +1730,7 @@ export default function Calendar() {
                    setRecurrenceType(type as any);
                  }}
                >
-                 <SelectTrigger className="w-full bg-white/[0.03] border-white/[0.08] text-white/70 h-9">
+                 <SelectTrigger className={cn("w-full bg-white/[0.03] border-white/[0.06] text-white/70 h-9", !recurrenceType && VALOR_VAZIO)}>
                    <SelectValue placeholder="Selecione a recorrência" />
                  </SelectTrigger>
                  <SelectContent>
@@ -1752,11 +1743,11 @@ export default function Calendar() {
                </Select>
             </div>
 
-            <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.05] rounded-xl mt-1">
+            <div className="flex items-center justify-between p-3 bg-white/[0.06] rounded-xl mt-1">
               <div className="space-y-0.5">
-                <Label className="text-xs font-bold text-white/40 uppercase tracking-wider cursor-pointer" onClick={() => setCreateMeetLink(!createMeetLink)}>Google Meet / Call</Label>
-                <p className="text-white/40 text-[11px] text-balance mt-0.5">
-                  {createMeetLink ? "Será criado um evento com Call no Meet." : "Será criada uma linha no Notion."}
+                <Label className="text-xs font-bold text-white/50 uppercase tracking-widest cursor-pointer" onClick={() => setCreateMeetLink(!createMeetLink)}>Google Meet / Call</Label>
+                <p className="text-white/50 text-[11px] text-balance mt-0.5">
+                  <TrocaTexto>{createMeetLink ? "Será criado um evento com Call no Meet." : "Será criada uma linha no Notion."}</TrocaTexto>
                 </p>
               </div>
               <Switch
@@ -1766,7 +1757,7 @@ export default function Calendar() {
             </div>
 
           </div>
-          <div className="flex items-center justify-end gap-6 px-5 py-4 border-t border-white/[0.05] shrink-0">
+          <div className="flex items-center justify-end gap-6 px-5 py-4 border-t border-white/[0.06] shrink-0">
               <motion.div 
               >
                 <button type="button" onClick={() => setIsCreateModalOpen(false)} className="acao-texto">Cancelar</button>
@@ -1803,31 +1794,31 @@ export default function Calendar() {
             </DialogTitle>
           }
         >
-          <DialogDescription className="px-5 pt-1 text-white/60">
+          <DialogDescription className="px-5 pt-1 text-white/70">
             Altere os detalhes desta atividade
           </DialogDescription>
           
-          <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
+          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden scrollbar-hide p-5 space-y-3">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Título</label>
+              <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Título</label>
               <input 
                 type="text"
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
-                className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/20 h-10 rounded-xl px-4 transition-all outline-none"
+                className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-10 rounded-xl px-4 transition-all outline-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Data</label>
-                <DatePicker 
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Data</label>
+                <DatePicker curto className="h-10" 
                   date={editDate}
                   setDate={setEditDate}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Horário</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Horário</label>
                 <TimePicker
                   value={editTime}
                   onChange={setEditTime}
@@ -1838,19 +1829,19 @@ export default function Calendar() {
             {editingItem?.type === 'notion' && (
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Cliente</label>
+                  <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Cliente</label>
                   <input
                     type="text"
                     value={editClient}
                     onChange={(e) => setEditClient(e.target.value)}
                     placeholder="Nome do cliente"
-                    className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/20 h-10 rounded-xl px-4 transition-all outline-none"
+                    className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-10 rounded-xl px-4 transition-all outline-none"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Recorrência</label>
+                  <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Recorrência</label>
                   <Select value={editRecurrence || "none"} onValueChange={(val) => setEditRecurrence(val === "none" ? "" : val as any)}>
-                    <SelectTrigger className="w-full bg-white/[0.03] border-white/[0.08] text-white/70 h-10 text-sm">
+                    <SelectTrigger className={cn("w-full bg-white/[0.03] border-white/[0.06] text-white/70 h-10 text-sm", !editRecurrence && VALOR_VAZIO)}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1869,7 +1860,7 @@ export default function Calendar() {
 
             {(editingItem?.type === 'notion' || editingItem?.type === 'crm') && (
                <div className="space-y-2 pt-1">
-                 <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Status da Atividade</label>
+                 <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Status da Atividade</label>
                  <div className="grid grid-cols-2 gap-3 w-full">
                    <motion.div
                      className="w-full"
@@ -1909,7 +1900,7 @@ export default function Calendar() {
             )}
 
           </div>
-          <div className="flex items-center justify-between gap-6 px-5 py-4 border-t border-white/[0.05] shrink-0">
+          <div className="flex items-center justify-between gap-6 px-5 py-4 border-t border-white/[0.06] shrink-0">
               <button
                 type="button"
                 onClick={handleDeleteActivity}

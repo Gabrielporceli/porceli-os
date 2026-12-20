@@ -3,19 +3,18 @@ import { lerMoeda } from "@/lib/utils";
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Save, X } from 'lucide-react';
-import { ArrowRight, CalendarRemove, ExportSquare, Trash } from 'iconsax-react';
+import { ArrowRight, ExportSquare, Trash } from 'iconsax-react';
 import { Lead } from "@/hooks/useLeads";
 
 import { DatePicker } from "@/components/ui/date-picker";
 import { TimePicker } from "@/components/ui/time-picker";
 import { parseISO, format } from "date-fns";
-import { Switch } from "@/components/ui/switch";
+import { ReuniaoDoLead } from "@/components/Leads/ReuniaoDoLead";
 import { QRCode } from "@/components/ui/qr-code";
 
 interface Stage {
@@ -48,6 +47,7 @@ export function EditLeadModal({
     email: "",
     stage: "",
     value: "",
+    data_fechamento: "",
     notes: "",
     proposta_url: "",
     meeting_date: "",
@@ -64,6 +64,7 @@ export function EditLeadModal({
         email: lead.email || "",
         stage: lead.stage || "",
         value: lead.value ? `R$ ${lead.value.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : "",
+        data_fechamento: lead.data_fechamento || "",
         notes: lead.notes || "",
         proposta_url: lead.proposta_url || "",
         meeting_date: lead.meeting_date ? format(parseISO(lead.meeting_date), "yyyy-MM-dd") : "",
@@ -91,6 +92,7 @@ export function EditLeadModal({
       email: formData.email || null,
       stage: formData.stage,
       value: value,
+      data_fechamento: formData.data_fechamento || null,
       notes: formData.notes || null,
       proposta_url: normalizarUrl(formData.proposta_url),
       meeting_date: formData.meeting_date && formData.meeting_time 
@@ -168,8 +170,8 @@ export function EditLeadModal({
             <div className="absolute top-0 -right-[300px] hidden lg:block w-[280px]">
               <div className="liquid-glass rounded-3xl p-6 flex flex-col items-center gap-5">
                 <div className="w-full text-center space-y-1">
-                  <p className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Conversa</p>
-                  <h3 className="text-base font-semibold tracking-tight text-white line-clamp-1">{lead.name}</h3>
+                  <p className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Conversa</p>
+                  <h3 className="text-lg font-semibold tracking-tight text-white line-clamp-1">{lead.name}</h3>
                 </div>
 
                 {/* QR direto sobre o vidro, sem tile de fundo — decisão de
@@ -211,7 +213,7 @@ export function EditLeadModal({
                   </span>
                 </button>
 
-                <p className="text-[11px] text-white/35">Escaneie ou clique para abrir</p>
+                <p className="text-[11px] text-white/50">Escaneie ou clique para abrir</p>
               </div>
             </div>
           );
@@ -225,7 +227,7 @@ export function EditLeadModal({
               value={formData.name}
               onChange={(e) => handleInputChange("name", e.target.value)}
               placeholder="Nome do lead"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
@@ -235,7 +237,7 @@ export function EditLeadModal({
               value={formData.company}
               onChange={(e) => handleInputChange("company", e.target.value)}
               placeholder="Nome da empresa"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
@@ -245,14 +247,14 @@ export function EditLeadModal({
               value={formData.phone}
               onChange={(e) => handleInputChange("phone", e.target.value)}
               placeholder="(11) 99999-9999"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
           <div className="space-y-2">
             <Label className="text-white/70 text-sm font-medium">Etapa</Label>
             <Select value={formData.stage} onValueChange={(value) => handleInputChange("stage", value)}>
-              <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/70">
+              <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70">
                 <SelectValue>{getStageSelected()}</SelectValue>
               </SelectTrigger>
               <SelectContent>
@@ -274,19 +276,30 @@ export function EditLeadModal({
               value={formData.email || ""}
               onChange={(e) => handleInputChange("email", e.target.value)}
               placeholder="email@exemplo.com"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
-          <div className="space-y-2">
-            <Label className="text-white/70 text-sm font-medium">Valor (Opcional)</Label>
-            <Input
-              value={formData.value || ""}
-              onChange={(e) => handleValueChange(e.target.value)}
-              placeholder="R$ 0,00"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
-              inputMode="decimal"
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label className="text-white/70 text-sm font-medium">Valor (Opcional)</Label>
+              <Input
+                value={formData.value || ""}
+                onChange={(e) => handleValueChange(e.target.value)}
+                placeholder="R$ 0,00"
+                className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
+                inputMode="decimal"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white/70 text-sm font-medium">Data de Fechamento</Label>
+              <DatePicker
+                curto
+                placeholder="Previsão"
+                date={formData.data_fechamento ? parseISO(formData.data_fechamento) : undefined}
+                setDate={(d) => handleInputChange("data_fechamento", d ? format(d, "yyyy-MM-dd") : "")}
+              />
+            </div>
           </div>
 
           <div className="space-y-2">
@@ -297,7 +310,7 @@ export function EditLeadModal({
                 onChange={(e) => handleInputChange("proposta_url", e.target.value)}
                 placeholder="https://..."
                 inputMode="url"
-                className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
               />
               {formData.proposta_url.trim() && (
                 <button
@@ -305,7 +318,7 @@ export function EditLeadModal({
                   onClick={() => window.open(normalizarUrl(formData.proposta_url) ?? "", "_blank", "noopener,noreferrer")}
                   title="Abrir proposta"
                   aria-label="Abrir proposta"
-                  className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl bg-white/[0.03] border border-white/[0.05] text-white/70 hover:text-white hover:bg-white/[0.08] transition-colors"
+                  className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl bg-white/[0.06] text-white/70 hover:text-white hover:bg-white/10 transition-colors"
                 >
                   <ExportSquare className="w-4 h-4" />
                 </button>
@@ -319,7 +332,7 @@ export function EditLeadModal({
               value={formData.notes || ""}
               onChange={(e) => handleInputChange("notes", e.target.value)}
               placeholder="Observações sobre o lead"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
@@ -336,49 +349,24 @@ export function EditLeadModal({
 
             <div className="space-y-2">
               <Label className="text-white/70 text-sm font-medium">Hora da Reunião</Label>
-              <TimePicker
+              <TimePicker className="h-11"
                 value={formData.meeting_time}
                 onChange={(time) => handleInputChange("meeting_time", time)}
               />
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/[0.05] rounded-xl">
-            <div className="space-y-0.5">
-              <Label className="text-white font-medium">Reunião Realizada?</Label>
-              <p className="text-white/40 text-xs text-balance">
-                Marque se a reunião com este lead já aconteceu.
-              </p>
-            </div>
-            <Switch
-              checked={formData.reuniao_realizada}
-              onCheckedChange={(checked) => handleInputChange("reuniao_realizada", checked)}
-            />
-          </div>
-
-          <div className="flex items-center justify-between p-4 bg-red-500/5 border border-red-500/10 rounded-xl">
-            <div className="space-y-0.5">
-              <Label className="text-red-400 font-medium">Reunião Cancelada?</Label>
-              <p className="text-red-400/40 text-xs text-balance">
-                Clique para limpar os dados de agendamento.
-              </p>
-            </div>
-            <Button 
-              type="button" 
-              variant="outline" 
-              size="sm"
-              onClick={handleCancelMeeting}
-              className="border-red-500/30 text-red-500 hover:bg-red-500/20 hover:text-red-400 transition-all rounded-lg gap-2"
-            >
-              <CalendarRemove className="w-3.5 h-3.5" />
-              Limpar
-            </Button>
-          </div>
+          <ReuniaoDoLead
+            realizada={!!formData.reuniao_realizada}
+            onRealizada={(valor) => handleInputChange("reuniao_realizada", valor)}
+            marcada={!!(formData.meeting_date || formData.meeting_time)}
+            onLimpar={handleCancelMeeting}
+          />
 
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
           <motion.div
           >
             <button type="button" onClick={() => onOpenChange(false)} className="acao-texto">Cancelar</button>

@@ -38,11 +38,11 @@ export function ClientsList({ clients, onEditClient, onDeleteClient, planColors 
   if (clients.length === 0) {
     return (
       <div className="surface-flat no-elevation rounded-3xl p-20 text-center">
-        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-[2.5rem] border border-white/5 bg-white/5">
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-[2.5rem] bg-white/[0.06]">
           <Profile2User className="h-10 w-10 text-white/20" />
         </div>
         <h3 className="mb-2 text-lg font-semibold tracking-tight text-white">Nenhum cliente por aqui</h3>
-        <p className="mx-auto max-w-xs text-sm text-white/40">Ajuste a busca e os filtros, ou cadastre um novo cliente.</p>
+        <p className="mx-auto max-w-xs text-sm text-white/50">Ajuste a busca e os filtros, ou cadastre um novo cliente.</p>
       </div>
     );
   }
@@ -65,7 +65,7 @@ export function ClientsList({ clients, onEditClient, onDeleteClient, planColors 
                 transition={{ duration: 0.25 }}
                 className={cn(
                   'origin-left whitespace-nowrap text-sm font-semibold leading-snug',
-                  isSelected ? 'text-white' : 'text-white/40',
+                  isSelected ? 'text-white' : 'text-white/50',
                 )}
               >
                 {client.company}
@@ -91,7 +91,7 @@ export function ClientsList({ clients, onEditClient, onDeleteClient, planColors 
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute inset-0 truncate text-[10px] text-white/30"
+                    className="absolute inset-0 truncate text-[11px] text-white/50"
                   >
                     {client.plan || 'Sem plano'}
                   </motion.p>
