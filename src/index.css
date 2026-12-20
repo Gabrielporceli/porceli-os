@@ -837,6 +837,12 @@ button:focus-visible,
   /* Tons coloridos do vidro (mesmo material, cor translúcida na lente) */
   .lqg-lens--primary { background-color: rgba(104, 41, 192, 0.9); }
   .lqg-btn:hover .lqg-lens--primary { background-color: rgba(104, 41, 192, 0.98); }
+  /* O mesmo cinza dos cards (.surface-flat) e do "Hoje" do Calendário. */
+  .lqg-lens--cinza {
+    background-color: rgba(47, 45, 46, 0.72);
+    backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
+    -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
+  }
   .lqg-lens--success { background-color: rgba(22, 163, 74, 0.55); }
   .lqg-btn:hover .lqg-lens--success { background-color: rgba(22, 163, 74, 0.72); }
   .lqg-lens--danger { background-color: rgba(220, 38, 38, 0.55); }
@@ -1728,8 +1734,11 @@ button.vidro-vermelho:hover:not(:disabled) {
 .acao-texto:disabled { opacity: .4; cursor: default; }
 
 /* ── Hover do botão grande neutro: clareia a lente ── */
-.lqg-btn:hover:not(:disabled) .lqg-lens:not(.lqg-lens--primary):not(.lqg-lens--success):not(.lqg-lens--danger) {
+.lqg-btn:hover:not(:disabled) .lqg-lens:not(.lqg-lens--primary):not(.lqg-lens--success):not(.lqg-lens--danger):not(.lqg-lens--cinza) {
   background-color: rgba(255, 255, 255, 0.1);
+}
+.lqg-btn:hover:not(:disabled) .lqg-lens--cinza {
+  background-color: rgba(70, 67, 69, 0.8);
 }
 
 /* ── Logo de carregamento "respirando" ── */
