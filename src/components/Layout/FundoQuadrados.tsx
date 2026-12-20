@@ -1,8 +1,9 @@
 import { useEffect, useRef } from "react";
+import { appBackgroundStyle } from "@/lib/appBackground";
 import { corDoComponente } from "@/lib/corDoComponente";
 
 /**
- * Fundo do site porcelicompany.com.br, em cinza: quadrados de 64px que
+ * Wallpaper do OS com os quadrados do site por cima: linhas a cada 64px que
  * acendem em volta do componente CLICÁVEL sob o mouse, na cor dele (branco
  * quando ele não tem cor) (no site é a
  * `.cta-grade-branca`).
@@ -115,6 +116,8 @@ export function FundoQuadrados() {
 
   return (
     <div ref={raiz} className="fundo-quadrados" aria-hidden="true">
+      <div className="absolute inset-0" style={appBackgroundStyle} />
+      <div className="fundo-linhas" />
       <div ref={luz} className="fundo-luz" style={{ width: RAIO * 2, height: RAIO * 2, left: -RAIO, top: -RAIO }}>
         <div ref={grade} className="fundo-luz-grade" style={{ left: RAIO, top: RAIO }} />
       </div>
