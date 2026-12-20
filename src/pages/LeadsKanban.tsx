@@ -31,7 +31,6 @@ import { DeconstructedCard } from "@/components/ui/deconstructed-card";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useLeads, type Lead } from "@/hooks/useLeads";
 import { useStages, type Stage } from "@/hooks/useStages";
-import { useToast } from "@/hooks/use-toast";
 import { NOISE_LAYER_URL } from "@/lib/appBackground";
 
 import {
@@ -144,7 +143,6 @@ const nomeDaEtapa = (nome: string) =>
 export default function LeadsKanban() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
-  const { toast } = useToast();
 
   const {
     leads,
@@ -421,11 +419,6 @@ export default function LeadsKanban() {
       });
     } catch (error) {
       console.error("Erro ao atualizar lead:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível atualizar o lead.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -434,11 +427,6 @@ export default function LeadsKanban() {
       await deleteLead(leadId);
     } catch (error) {
       console.error("Erro ao deletar lead:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível excluir o lead.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -447,11 +435,6 @@ export default function LeadsKanban() {
       await createStage(newStageData);
     } catch (error) {
       console.error("Erro ao criar etapa:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível criar a etapa.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -466,11 +449,6 @@ export default function LeadsKanban() {
       await updateStage(selectedStage.id, updatedStage);
     } catch (error) {
       console.error("Erro ao atualizar etapa:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível atualizar a etapa.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -479,11 +457,6 @@ export default function LeadsKanban() {
       await deleteStage(stageId);
     } catch (error) {
       console.error("Erro ao deletar etapa:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível excluir a etapa.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -501,11 +474,6 @@ export default function LeadsKanban() {
       await createLead(newLeadData);
     } catch (error) {
       console.error("Erro ao criar lead:", error);
-      toast({
-        title: "Erro",
-        description: "Não foi possível criar o lead.",
-        variant: "destructive",
-      });
     }
   };
 
@@ -568,11 +536,6 @@ export default function LeadsKanban() {
         prev.map((l) => (l.id === draggableId ? { ...l, stage: previousStage } : l))
       );
 
-      toast({
-        title: "Erro",
-        description: "Não foi possível mover o lead. Tente novamente.",
-        variant: "destructive",
-      });
     }
   };
 

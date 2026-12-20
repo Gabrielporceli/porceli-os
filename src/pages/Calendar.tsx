@@ -327,12 +327,12 @@ export default function Calendar() {
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get("connected") === "google") {
-      toast({ title: "✅ Google Calendar conectado!" });
+      toast({ title: "Google Calendar conectado!" });
       window.history.replaceState({}, "", window.location.pathname);
       fetchGoogleEvents();
     }
     if (params.get("connected") === "notion") {
-      toast({ title: "✅ Notion conectado!" });
+      toast({ title: "Notion conectado!" });
       window.history.replaceState({}, "", window.location.pathname);
       fetchNotionTasks();
     }
@@ -564,7 +564,7 @@ export default function Calendar() {
 
       let meetingLink = "";
       if (createMeetLink) {
-        toast({ title: "Gerando link Google Meet..." });
+        toast({ id: "nova-atividade", title: "Gerando link do Google Meet...", variant: "carregando" });
         const googleTask = supabase.functions.invoke("google-calendar-events", {
           headers: { Authorization: `Bearer ${session.access_token}` },
           body: {
@@ -583,7 +583,7 @@ export default function Calendar() {
 
         if (googleResponse.error) throw new Error(`Google: ${googleResponse.error.message}`);
         meetingLink = googleResponse.data?.event?.hangoutLink || "";
-        toast({ title: "Evento criado no Google Calendar!" });
+        toast({ id: "nova-atividade", title: "Evento criado no Google Calendar!" });
         fetchGoogleEvents();
       } else {
         const recLabel = recurrenceType && recurrenceType !== 'none' ? RECURRENCE_LABELS[recurrenceType as keyof typeof RECURRENCE_LABELS] : undefined;
@@ -602,7 +602,7 @@ export default function Calendar() {
           clients: newEventClient ? [newEventClient] : []
         }, ...prev]);
 
-        toast({ title: "Sincronizando com Notion..." });
+        toast({ id: "nova-atividade", title: "Salvando no Notion...", variant: "carregando" });
         
         const { data: criada, error: notionError } = await supabase.functions.invoke("notion-tasks", {
           headers: { Authorization: `Bearer ${session.access_token}` },
@@ -625,7 +625,7 @@ export default function Calendar() {
           else definirChecklist(criada.id, []);
         }
 
-        toast({ title: "Tarefa criada no Notion!" });
+        toast({ id: "nova-atividade", title: "Tarefa criada no Notion!" });
         fetchNotionTasks();
       }
 
@@ -642,7 +642,7 @@ export default function Calendar() {
       }
     } catch (err: any) {
       console.error("Erro na criação:", err);
-      toast({ title: "Erro na criação", description: err.message, variant: "destructive" });
+      toast({ id: "nova-atividade", title: "Erro na criação", description: err.message, variant: "destructive" });
     } finally {
       setCreatingEvent(false);
     }

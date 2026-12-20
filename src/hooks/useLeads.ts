@@ -248,7 +248,7 @@ export function useLeads() {
       console.error('Erro ao atualizar etapa do lead:', error);
       toast({
         title: 'Erro',
-        description: 'Não foi possível atualizar a etapa do lead',
+        description: 'Não foi possível mover o lead. Tente novamente.',
         variant: 'destructive',
       });
       throw error;
