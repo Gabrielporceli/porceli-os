@@ -1589,7 +1589,7 @@ export default function Calendar() {
                   <Switch
                     checked={selectedDay ? isDayLocked(selectedDay) : false}
                     onCheckedChange={() => selectedDay && toggleLockDay(selectedDay)}
-                    className="scale-[0.6] -my-1"
+                    altura={18}
                   />
                 </label>
               </div>

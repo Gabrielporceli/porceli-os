@@ -1,19 +1,19 @@
 /**
- * Funil de prospecção desenhado como funil: uma camada por etapa, na ordem
- * do Kanban, cada uma mais estreita que a anterior.
+ * Etapas do funil: o valor em aberto no topo, uma barra dividida pelo valor de
+ * cada etapa e a lista na ordem do Kanban (cor, nome, leads e valor).
  *
- * A LARGURA É FIXA POR POSIÇÃO, não pela contagem. Os dados reais não são
- * monotônicos (às vezes há mais leads em "Em atendimento" que em "Sem
- * atendimento"), e largura por contagem faria o funil alargar no meio — vira
- * um vaso, não um funil. A contagem aparece no número e na intensidade da
- * cor da camada.
+ * A cor é a mesma da coluna no Kanban, em tom mais claro para o card escuro.
+ * Etapa sem lead continua na lista: zerada também é informação.
  */
 import { Card } from "@/components/ui/card";
+import { AnimatedValue } from "@/components/ui/AnimatedValue";
 import { cn } from "@/lib/utils";
 
 interface Etapa {
   name: string;
   count: number;
+  value: number;
+  color: string;
 }
 
 interface Props {
@@ -21,62 +21,63 @@ interface Props {
   className?: string;
 }
 
-/** Largura da camada do topo e da base do funil (fração do card). */
-const TOPO = 1;
-const BASE = 0.34;
+/** Cor da coluna do Kanban ("bg-green-500") → tom usado aqui. */
+const TONS: Record<string, string> = {
+  gray: "#b9b6b8", slate: "#b9b6b8", zinc: "#b9b6b8",
+  green: "#6fd39a", emerald: "#6fd39a", teal: "#5fd0c5", cyan: "#6fd0ea",
+  blue: "#8cc4ff", indigo: "#9aa5ff", purple: "#b48cf5", violet: "#b48cf5",
+  pink: "#f59ac8", red: "#ff9a7c", rose: "#ff9a7c", orange: "#ffb070",
+  yellow: "#f4d774", amber: "#f4d774", lime: "#cdf06a",
+};
+const tomDe = (cor: string) => TONS[cor.match(/bg-([a-z]+)/)?.[1] ?? ""] ?? TONS.gray;
+const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 export function FunnelCard({ etapas, className }: Props) {
-  const total = etapas.reduce((s, e) => s + e.count, 0);
-  const max = Math.max(1, ...etapas.map((e) => e.count));
-  const n = etapas.length;
-  // Largura da borda de CIMA de cada camada; a de baixo é a de cima da próxima.
-  const largura = (i: number) => (n <= 1 ? TOPO : TOPO - ((TOPO - BASE) * i) / n);
+  const leads = etapas.reduce((s, e) => s + e.count, 0);
+  const total = etapas.reduce((s, e) => s + e.value, 0);
+  const comValor = etapas.filter((e) => e.value > 0);
 
   return (
     <Card className={cn("surface-flat flex flex-col p-5", className)}>
-      <div className="mb-5 flex items-baseline justify-between gap-3">
-        <h3 className="text-sm font-black uppercase tracking-widest text-white/60">
-          Funil de prospecção
-        </h3>
-        <span className="shrink-0 text-[10px] font-black uppercase tracking-widest text-white/35">
-          {total} lead{total === 1 ? "" : "s"}
-        </span>
+      <div className="flex items-baseline justify-between gap-3">
+        <h3 className="text-[10px] font-black uppercase tracking-widest text-white/50">Etapas do funil</h3>
+        <span className="shrink-0 text-xs text-white/50">{leads} lead{leads === 1 ? "" : "s"}</span>
       </div>
 
-      {n === 0 ? (
+      {etapas.length === 0 ? (
         <p className="m-auto text-sm text-white/40">Nenhuma etapa no funil</p>
       ) : (
-        <div className="flex min-h-[360px] flex-1 flex-col gap-1.5">
-          {etapas.map((e, i) => {
-            const cima = largura(i);
-            const baixo = largura(i + 1);
-            // Recuo de cada lado da borda de baixo, relativo à largura da camada.
-            const recuo = ((cima - baixo) / 2 / cima) * 100;
-            // Mais leads = camada mais acesa. Nunca apagada de todo: zerada
-            // ainda precisa ler como parte do funil.
-            const intensidade = 0.06 + 0.22 * (e.count / max);
+        <>
+          <p className="mt-3 text-3xl font-semibold tracking-tighter tabular-nums text-white">
+            <AnimatedValue value={reais(total)} />
+          </p>
 
-            return (
-              <div
+          <div className="my-4 flex h-9 gap-1" aria-hidden>
+            {comValor.length === 0 && <span className="flex-1 rounded-lg bg-white/[0.08]" />}
+            {comValor.map((e) => (
+              <span
                 key={e.name}
-                className="relative mx-auto flex min-h-[44px] flex-1 flex-col items-center justify-center text-center"
-                style={{
-                  width: `${cima * 100}%`,
-                  clipPath: `polygon(0 0, 100% 0, ${100 - recuo}% 100%, ${recuo}% 100%)`,
-                  // Neutro de propósito: o roxo fica reservado a destaque.
-                  background: `rgba(244, 244, 244, ${intensidade})`,
-                }}
-              >
-                <span className="text-lg font-semibold leading-none tabular-nums text-white">
-                  {e.count}
+                title={`${e.name}: ${reais(e.value)}`}
+                className="min-w-2 rounded-lg transition-[flex-grow] duration-500 ease-out"
+                style={{ background: tomDe(e.color), flexGrow: e.value, flexBasis: 0 }}
+              />
+            ))}
+          </div>
+
+          <ul className="flex flex-1 flex-col">
+            {etapas.map((e) => (
+              <li key={e.name} className="flex min-h-11 flex-1 items-center gap-3 border-t border-white/10 py-2 text-sm">
+                <i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: tomDe(e.color) }} />
+                <span className="min-w-0 flex-1 truncate text-white/85">
+                  {e.name} <span className="ml-1 tabular-nums text-white/50">{e.count}</span>
                 </span>
-                <span className="mt-1 max-w-[70%] truncate text-[10px] font-black uppercase tracking-widest text-white/60">
-                  {e.name}
+                <span className={cn("shrink-0 tabular-nums", e.value > 0 ? "font-semibold text-white" : "text-white/40")}>
+                  {e.value > 0 ? reais(e.value) : "Sem valor"}
                 </span>
-              </div>
-            );
-          })}
-        </div>
+              </li>
+            ))}
+          </ul>
+        </>
       )}
     </Card>
   );

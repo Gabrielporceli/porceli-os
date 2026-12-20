@@ -1,6 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { StatsCard } from "@/components/Dashboard/StatsCard";
 import { FunnelCard } from "@/components/Dashboard/FunnelCard";
+import { MetaMesCard } from "@/components/Dashboard/MetaMesCard";
 import { MiniSparklineCard } from "@/components/Dashboard/MiniSparklineCard";
 import {
   Calendar,
@@ -69,13 +70,13 @@ export default function Dashboard() {
     /*
       BENTO GRID DESCONSTRUÍDA — 6 colunas a partir de xl (4 no md), linhas
       de no mínimo 150px. O que importa é a MISTURA de formatos: poucos
-      quadradinhos 1×1, blocos largos 2×1, cards de lista 2×2, o funil 2×3 e
-      o gráfico 4×4. No xl cada bloco tem posição fixa (col/row-start) pra o
+      quadradinhos 1×1, blocos largos 2×1, a meta e as listas 2×2, o funil
+      2×3 e o gráfico 4×3. No xl cada bloco tem posição fixa (col/row-start) pra o
       desenho não depender da ordem do código; abaixo disso a grade flui
       (`grid-flow-row-dense`).
 
       Ordem no celular (`max-md:order-N`): o que se olha primeiro vem antes —
-      números do mês, A receber/Vencidos, O ano, gráfico de crescimento — e o
+      números do mês, a meta, A receber/Vencidos, O ano, gráfico de crescimento — e o
       funil de prospecção e os indicadores menores descem. No computador a
       posição é a do mapa acima (order não vale a partir de md).
 
@@ -85,11 +86,11 @@ export default function Dashboard() {
 
       Mapa no xl (colunas 1-6):
         linha 1   [ Faturamento ][MRR][ARR][   Funil    ]
-        linha 2   [    O ano    ][Cli][Vcr][   Funil    ]
-        linha 3   [    O ano    ][Recebíveis][   Funil    ]
-        linha 4-5 [      Gráfico 4×4       ][  Saúde 2×2 ]
-        linha 6   [                        ][Comparativo]
-        linha 7   [                        ][Churn][Conc]
+        linha 2   [ Meta do mês ][Cli][Vcr][   Funil    ]
+        linha 3   [ Meta do mês ][Recebíveis][   Funil    ]
+        linha 4-5 [      Gráfico 4×3       ][  O ano 2×2 ]
+        linha 6   [      Gráfico 4×3       ][  Saúde 2×2 ]
+        linha 7   [ Comparativo ][Churn][Conc][  Saúde 2×2 ]
     */
     <div className="grid animate-fade-in grid-flow-row-dense grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4 md:gap-5 md:auto-rows-[minmax(150px,auto)] xl:grid-cols-6">
       {/* Faturamento previsto do mês — tudo que vence no mês (pago +
@@ -106,6 +107,9 @@ export default function Dashboard() {
         </div>
       </Card>
 
+      {/* Meta do mês — 2×2, logo abaixo do faturamento que enche o anel. */}
+      <MetaMesCard previsto={d.faturamentoGeralMesAtual} className="h-full col-span-2 max-md:order-1 md:row-span-2 xl:col-start-1 xl:row-start-2" />
+
       {/* Números principais — 1×1, borda curvada + círculo de vidro. */}
       <StatsCard title={curto ? "MRR" : "MRR (Mensal)"} value={d.formatCurrency(d.monthlyRevenue)} icon={DollarCircle} description="Mensalidades valendo hoje" valueClassName={stat} className="h-full max-md:order-2 xl:col-start-3 xl:row-start-1" />
       <StatsCard title={curto ? "12 meses" : "Previsão 12 meses"} value={d.formatCurrency(d.receitaPrevista12m)} icon={TrendUp} description={`${d.formatCurrency(d.receitaContratada12m)} já contratado`} valueClassName={stat} className="h-full max-md:order-3 xl:col-start-4 xl:row-start-1" />
@@ -118,7 +122,7 @@ export default function Dashboard() {
       {/* O ano — lista 2×2. */}
       <Lista
         titulo={`O ano de ${d.revenueKPIs.currentYear}`}
-        className="col-span-2 max-md:order-7 md:row-span-2 xl:col-start-1 xl:row-start-2"
+        className="col-span-2 max-md:order-7 md:row-span-2 xl:col-start-5 xl:row-start-4"
         linhas={[
           { label: "Total faturado", value: d.formatCurrency(d.revenueKPIs.totalCurrent) },
           { label: "Recebido", value: d.formatCurrency(d.revenueKPIs.totalPaidCurrentYear) },
@@ -154,17 +158,17 @@ export default function Dashboard() {
         </div>
       </Card>
 
-      {/* Gráfico — bloco grande, 4×4. */}
+      {/* Gráfico — bloco grande, 4×3. */}
       <RevenueYoYChart
         financialEntries={d.financialEntries as any[]}
-        className="h-full col-span-2 max-md:order-8 md:col-span-4 xl:col-start-1 xl:row-start-4 xl:row-span-4"
+        className="h-full col-span-2 max-md:order-8 md:col-span-4 xl:col-start-1 xl:row-start-4 xl:row-span-3"
       />
 
       {/* Saúde do negócio — lista 2×2. */}
       <Lista
         titulo="Saúde do negócio"
         claro
-        className="col-span-2 max-md:order-10 md:row-span-2 xl:col-start-5 xl:row-start-4"
+        className="col-span-2 max-md:order-10 md:row-span-2 xl:col-start-5 xl:row-start-6"
         linhas={[
           { label: "LTV", value: d.formatCurrency(d.ltv) },
           { label: "Ticket médio", value: d.formatCurrency(d.ticketMedioContratosAtivos) },
@@ -183,7 +187,7 @@ export default function Dashboard() {
         formatar={(v) => pct(v)}
         trend={d.variacaoComparativoMensal >= 0 ? "up" : "down"}
         data={d.comparativoTrend}
-        className="h-full col-span-2 max-md:order-[11] xl:col-start-5 xl:row-start-6"
+        className="h-full col-span-2 max-md:order-[11] xl:col-start-1 xl:row-start-7"
       />
 
       {/* Dois quadradinhos pra fechar. */}
@@ -196,7 +200,7 @@ export default function Dashboard() {
         // Churn subindo é ruim: verde só se a curva caiu no período.
         trend={d.churnTrend[d.churnTrend.length - 1].value <= d.churnTrend[0].value ? "up" : "down"}
         data={d.churnTrend}
-        className="h-full max-md:order-[12] xl:col-start-5 xl:row-start-7"
+        className="h-full max-md:order-[12] xl:col-start-3 xl:row-start-7"
       />
       <MiniSparklineCard
         flat
@@ -207,7 +211,7 @@ export default function Dashboard() {
         trend={d.concentracaoReceita <= 30 ? "up" : "down"}
         color={d.concentracaoReceita <= 30 ? "#22c55e" : "#ef4444"}
         data={d.concentracaoTrend}
-        className="h-full max-md:order-[13] xl:col-start-6 xl:row-start-7"
+        className="h-full max-md:order-[13] xl:col-start-4 xl:row-start-7"
       />
     </div>
   );

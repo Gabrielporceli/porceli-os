@@ -1,7 +1,8 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion } from "framer-motion";
-import { Loader2, Square } from 'lucide-react';
-import { Bank, Card as CreditCard, Scan, TickSquare } from 'iconsax-react';
+import { Loader2 } from 'lucide-react';
+import { MarcaVidro } from '@/components/ui/marca-vidro';
+import { Bank, Card as CreditCard, Scan } from 'iconsax-react';
 import { Switch } from "@/components/ui/switch";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { Label } from "@/components/ui/label";
@@ -507,10 +508,7 @@ export function RenegotiationModal({
                         selected ? "bg-white/[0.03]" : "hover:bg-white/[0.03]"
                       )}
                     >
-                      {selected
-                        ? <TickSquare className="w-4 h-4 text-white/70 flex-shrink-0" />
-                        : <Square className="w-4 h-4 text-white/20 flex-shrink-0" />
-                      }
+                      <MarcaVidro marcada={selected} tamanho={20} />
                       <div className="flex-1 min-w-0">
                         <p className="text-white/70 text-sm truncate">{entry.reference}</p>
                         <p className="text-white/40 text-xs">Venc. {formatDateBR(entry.due_date)}</p>

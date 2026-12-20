@@ -288,7 +288,7 @@ export default function PadroesLab() {
         <Par
           n={5}
           titulo="Interruptor (toggle)"
-          regra="Um desenho só: trilho 44×24, bolinha 20, 300ms ease-out, ligado = vidro roxo. Sem mola, sem esticar, sem som."
+          regra="Um desenho só (ui/switch): trilho 64×28, pílula que vira gota de vidro ao atravessar, ligado = roxo."
           onde="Switch 52×32 (bolinha 24 que estica 6px, mola, háptico). Calendário o reduz com scale-75; 8 telas usam."
           antes={
             <label className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.04] p-3">

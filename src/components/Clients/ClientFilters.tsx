@@ -185,7 +185,6 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
                         id={`status-${status}`}
                         checked={localFilters.status.includes(status)}
                         onCheckedChange={(checked) => handleStatusChange(status, checked as boolean)}
-                        className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                       />
                       <Label
                         htmlFor={`status-${status}`}
@@ -222,7 +221,6 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
                           id={`plan-${plan}`}
                           checked={localFilters.plan.includes(plan)}
                           onCheckedChange={(checked) => handlePlanChange(plan, checked as boolean)}
-                          className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
                         />
                         <Label
                           htmlFor={`plan-${plan}`}

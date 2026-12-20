@@ -41,7 +41,7 @@ export function NodeFields({ id, data, scenario, isPage, hasRevenue }: NodeField
             type="checkbox"
             checked={isPreviewDisabled(data)}
             onChange={(e) => set({ noPreview: e.target.checked })}
-            className="h-3 w-3 accent-porceli-purple"
+            className="marca-css nodrag" data-claro=""
           />
         </label>
       )}
@@ -84,7 +84,7 @@ export function NodeFields({ id, data, scenario, isPage, hasRevenue }: NodeField
             type="checkbox"
             checked={isLeadStep(data)}
             onChange={(e) => set({ isLead: e.target.checked })}
-            className="h-3 w-3 accent-porceli-purple"
+            className="marca-css nodrag" data-claro=""
           />
         </label>
       )}

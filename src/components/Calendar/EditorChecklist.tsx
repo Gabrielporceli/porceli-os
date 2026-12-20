@@ -24,7 +24,7 @@ export function EditorChecklist({
     <div className="space-y-1.5">
       {itens.map((item, i) => (
         <div key={i} className="group flex h-10 items-center gap-3 rounded-xl border border-white/[0.12] bg-white/[0.06] pl-3.5 pr-2 transition-colors focus-within:border-white/25">
-          <span className="h-4 w-4 shrink-0 rounded-full border border-white/20" aria-hidden />
+          <span className="h-4 w-4 shrink-0 rounded-[30%] border border-white/30" aria-hidden />
           <input
             value={item}
             onChange={(e) => onChange(itens.map((x, j) => (j === i ? e.target.value : x)))}

@@ -12,6 +12,7 @@ import { useMemo, useState } from "react";
 import { ExportSquare, SearchNormal1, Trash } from "iconsax-react";
 import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
+import { MarcaVidro } from "@/components/ui/marca-vidro";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { usePauta, type Ideia } from "./usePauta";
@@ -101,14 +102,11 @@ function Linha({
           type="button"
           onClick={() => onAtualizar(ideia.id, { feito: !ideia.feito })}
           title={ideia.feito ? "Marcar como não feito" : "Marcar como feito"}
-          className={cn(
-            "mt-1 grid h-4 w-4 place-content-center rounded border text-[10px] transition-colors",
-            ideia.feito
-              ? "border-primary bg-primary text-white"
-              : "border-white/25 hover:border-white/50"
-          )}
+          role="checkbox"
+          aria-checked={ideia.feito}
+          className="mt-0.5 block rounded-[30%]"
         >
-          {ideia.feito ? "OK" : ""}
+          <MarcaVidro marcada={ideia.feito} tamanho={18} />
         </button>
       </td>
 

@@ -173,7 +173,6 @@ export function ExpenseModal({ onAddExpense, open: externalOpen, onOpenChange: e
               id="isRecurring"
               checked={formData.isRecurring}
               onCheckedChange={(checked) => setFormData({ ...formData, isRecurring: checked as boolean })}
-              className="border-white/20 data-[state=checked]:bg-primary data-[state=checked]:border-primary"
             />
             <Label htmlFor="isRecurring" className="text-sm font-medium text-white/70 cursor-pointer">Despesa recorrente</Label>
           </div>

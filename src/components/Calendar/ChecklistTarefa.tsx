@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { ArrowDown2, TickCircle } from "iconsax-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { cn } from "@/lib/utils";
+import { MarcaVidro } from "@/components/ui/marca-vidro";
 import { alternarItem, carregarChecklists, tarefaProvisoria, useChecklist, type ItemChecklist } from "./checklistStore";
 
 /**
@@ -47,10 +48,8 @@ export function ChecklistTarefa({ taskId }: { taskId: string }) {
             onClick={() => alternar(i)}
             className="flex w-full items-start gap-3 rounded-lg px-1 py-1 text-left text-sm text-white/80 hover:bg-white/[0.03]"
           >
-            {i.feito
-              ? <TickCircle size={16} variant="Bold" className="mt-0.5 shrink-0 text-green-400" />
-              : <span className="mt-0.5 h-4 w-4 shrink-0 rounded-full border border-white/35" />}
-            <span className={i.feito ? "text-white/40 line-through" : ""}>{i.texto}</span>
+            <MarcaVidro marcada={i.feito} tamanho={18} className="mt-px" />
+            <span className={cn("transition-colors duration-300", i.feito && "text-white/40 line-through")}>{i.texto}</span>
           </button>
         ))}
       </div>
@@ -135,7 +134,7 @@ export function ProximoItemChecklist({ taskId }: { taskId: string }) {
                 onClick={() => alternarNaLista(i)}
                 className="flex w-full items-center gap-3 rounded-lg px-2 py-1.5 text-left text-sm transition-colors hover:bg-white/[0.05]"
               >
-                <Bolinha feito={i.feito} />
+                <MarcaVidro marcada={i.feito} tamanho={18} />
                 <span className={cn("transition-colors", i.feito ? "text-white/35 line-through" : "text-white/85")}>{i.texto}</span>
               </motion.button>
             ))}
@@ -175,9 +174,9 @@ export function ProximoItemChecklist({ taskId }: { taskId: string }) {
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -10 }}
               transition={{ duration: 0.22, ease: "easeOut" }}
-              className="group/item flex min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left"
+              className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2 text-left"
             >
-              <Bolinha feito={riscando === mostrado.id} hover />
+              <MarcaVidro marcada={riscando === mostrado.id} tamanho={18} />
               <span className="relative min-w-0 truncate text-sm">
                 <span className={cn("transition-colors duration-300", riscando === mostrado.id ? "text-white/40" : "text-white/85")}>
                   {mostrado.texto}
@@ -203,26 +202,3 @@ export function ProximoItemChecklist({ taskId }: { taskId: string }) {
 
 /** Abrir e fechar partes do card: altura e opacidade juntas, sem corte seco. */
 const TRANSICAO = { duration: 0.28, ease: [0.22, 1, 0.36, 1] as const };
-
-/** Círculo da etapa: vazio, ou verde com ✓ (animado) quando feita. */
-function Bolinha({ feito, hover = false }: { feito: boolean; hover?: boolean }) {
-  return (
-    <span className={cn(
-      "relative flex h-5 w-5 shrink-0 items-center justify-center rounded-full border transition-colors duration-200",
-      feito ? "border-green-400" : "border-white/40",
-      hover && !feito && "group-hover/item:border-green-400",
-    )}>
-      <motion.span
-        initial={false}
-        animate={{ scale: feito ? 1 : 0, opacity: feito ? 1 : 0 }}
-        transition={{ type: "spring", stiffness: 500, damping: 28 }}
-        className="flex"
-      >
-        <TickCircle size={20} variant="Bold" className="text-green-400" />
-      </motion.span>
-      {hover && !feito && (
-        <TickCircle size={14} variant="Bold" className="absolute text-green-400 opacity-0 transition-opacity group-hover/item:opacity-60" />
-      )}
-    </span>
-  );
-}

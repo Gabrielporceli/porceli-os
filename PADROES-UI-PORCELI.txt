@@ -80,16 +80,22 @@ Evita: cada tela com um seletor feito à mão, cada um com um estilo.
 
 
 -------------------------------------------------------------------------------
-5. INTERRUPTOR (TOGGLE)
+5. INTERRUPTOR (TOGGLE) E CAIXA DE MARCAR
 -------------------------------------------------------------------------------
-Regra: um desenho só.
+Regra: um desenho só de cada, em vidro (Liquid Glass).
 
-  - trilho 44×24, bolinha branca 20 (2px de folga)
-  - transição de 300ms ease-out
-  - ligado = vidro roxo; desligado = branco a 12%
-  - sem mola, sem esticar a bolinha, sem som
+  Interruptor (ui/switch)
+  - trilho 64×28, pílula branca que vira uma gota de vidro enquanto atravessa
+  - clicar, arrastar ou dar um peteleco; teclado também
+  - ligado = roxo; desligado = cinza; ação perigosa = vermelho
+  - dentro de pílula pequena: altura={18}, nunca scale
 
-Evita: tamanhos diferentes por tela, interruptor reduzido com scale.
+  Caixa de marcar (ui/checkbox; só o desenho: ui/marca-vidro)
+  - 22px, canto de 30%, contorno branco quando vazia, roxa com ✓ quando marcada
+  - no clique o vidro incha com luz BRANCA, nunca azul
+  - notas e mapa de funil usam a versão em CSS (.marca-css)
+
+Evita: tamanhos diferentes por tela, caixa ou interruptor desenhado à mão.
 
 
 -------------------------------------------------------------------------------
