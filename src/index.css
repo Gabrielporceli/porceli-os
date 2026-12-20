@@ -1887,11 +1887,12 @@ html.teclado-aberto .agente-foco {
   position: absolute;
   width: 100vw;
   height: 100vh;
-  background-image:
-    linear-gradient(to right, #6829c0 1px, transparent 1px),
-    linear-gradient(to bottom, #6829c0 1px, transparent 1px);
-  background-size: 64px 64px;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  /* A cor é o fundo e as linhas são a máscara: assim a cor também transiciona
+     ao passar de um botão para outro. */
+  background-color: var(--luz, rgba(255, 255, 255, 0.5));
+  -webkit-mask: linear-gradient(to right, #000 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(to bottom, #000 1px, transparent 1px) 0 0 / 64px 64px;
+  mask: linear-gradient(to right, #000 1px, transparent 1px) 0 0 / 64px 64px, linear-gradient(to bottom, #000 1px, transparent 1px) 0 0 / 64px 64px;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.6s ease;
 }
 .fundo-luz[data-parada],
 .fundo-luz[data-parada] .fundo-luz-grade { transition: none; }
