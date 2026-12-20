@@ -128,7 +128,8 @@ export default function FunnelMaps() {
       const top = el.getBoundingClientRect().top + window.scrollY - (Number(el.dataset.shift) || 0);
       if (window.innerWidth >= 768) {
         // Desktop: as colunas ocupam a mesma faixa da barra lateral (16px do topo,
-        // 16px do fundo), então a paleta fica do tamanho dela.
+        // 16px do fundo), então a paleta fica do tamanho dela. O mesmo desconto vale
+        // embaixo (marginBottom), senão o respiro da página sobra e cria rolagem.
         setBoxShift(16 - top);
         setBoxHeight(Math.max(420, window.innerHeight - 16 - 16));
       } else {
@@ -144,7 +145,7 @@ export default function FunnelMaps() {
   if (!isReady || !activeMap) return <PageLoader />;
 
   return (
-    <div ref={boxRef} data-shift={boxShift} style={{ height: boxHeight ?? 'calc(100vh - 180px)', marginTop: boxShift }}>
+    <div ref={boxRef} data-shift={boxShift} style={{ height: boxHeight ?? 'calc(100vh - 180px)', marginTop: boxShift, marginBottom: boxShift }}>
       <FunnelCanvas
         key={activeMap.id}
         nodes={activeMap.nodes}
