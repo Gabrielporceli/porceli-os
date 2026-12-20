@@ -347,9 +347,14 @@ export default function Calendar() {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
 
-      // Envia o intervalo do mês sendo exibido para a edge function buscar exatamente esses eventos
-      const timeMin = new Date(Date.UTC(currentDate.getFullYear(), currentDate.getMonth(), 1, 0, 0, 0)).toISOString();
-      const timeMax = new Date(Date.UTC(currentDate.getFullYear(), currentDate.getMonth() + 1, 0, 23, 59, 59)).toISOString();
+      // Busca as 6 semanas que a grade mostra, para os dias dos meses vizinhos
+      // também trazerem a contagem certa.
+      const inicio = new Date(currentDate.getFullYear(), currentDate.getMonth(), 1);
+      inicio.setDate(1 - inicio.getDay());
+      const fim = new Date(inicio);
+      fim.setDate(fim.getDate() + 42);
+      const timeMin = inicio.toISOString();
+      const timeMax = fim.toISOString();
 
       const { data, error } = await supabase.functions.invoke("google-calendar-events", {
         headers: { Authorization: `Bearer ${session.access_token}` },
@@ -1101,7 +1106,7 @@ export default function Calendar() {
           data={calendarData}
           onDaySelect={(date: Date) => (compacto ? setPanelDate(date) : setSelectedDay(date.getDate()))}
           onToggleLock={(date: Date) => toggleLockDay(date.getDate())}
-          isDayLocked={(date: Date) => isDayLocked(date.getDate())}
+          isDayLocked={(date: Date) => lockedDays.includes(format(date, "yyyy-MM-dd"))}
           rightActions={
             // A agenda se atualiza sozinha (ao abrir, ao trocar de mês e ao voltar
             // para a aba). Botão só quando a conexão caiu e é preciso refazê-la.
@@ -1574,14 +1579,14 @@ export default function Calendar() {
             </div>
 
             {/* Direita: formulário (rótulo em cima de cada campo, sem caixas dentro de caixas) */}
-            <div className="w-full md:w-[330px] shrink-0 md:overflow-y-auto overflow-x-hidden scrollbar-hide p-4 md:p-5 flex flex-col gap-5">
+            <div className="w-full md:w-[380px] shrink-0 md:overflow-y-auto overflow-x-hidden scrollbar-hide p-4 md:p-5 flex flex-col gap-5">
               <div className="flex items-center justify-between gap-3">
-                <p className="text-sm font-semibold text-white">
+                <p className="whitespace-nowrap text-sm font-semibold text-white">
                   <TrocaTexto>{createMeetLink ? "Novo evento no Google" : "Nova atividade"}</TrocaTexto>
                 </p>
                 <label
                   className={cn(
-                    "flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pl-2.5 pr-1 text-[11px] font-bold uppercase tracking-widest transition-[color,background-color,border-color] duration-300",
+                    "flex shrink-0 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-full border py-1 pl-2.5 pr-1 text-[11px] font-bold uppercase tracking-widest transition-[color,background-color,border-color] duration-300",
                     selectedDay && isDayLocked(selectedDay)
                       ? "border-red-500/30 bg-red-500/10 text-red-400"
                       : "border-white/10 text-white/50 hover:text-white/70"

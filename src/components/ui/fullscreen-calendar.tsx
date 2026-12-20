@@ -4,7 +4,6 @@ import * as React from "react"
 import {
   add,
   eachDayOfInterval,
-  endOfMonth,
   endOfWeek,
   format,
   getDay,
@@ -91,9 +90,10 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
 
   const days = semana
     ? eachDayOfInterval({ start: startOfWeek(selectedDay), end: endOfWeek(selectedDay) })
-    : eachDayOfInterval({
+    : // Sempre 6 semanas: a grade tem o mesmo tamanho em todos os meses.
+      eachDayOfInterval({
         start: startOfWeek(firstDayCurrentMonth),
-        end: endOfWeek(endOfMonth(firstDayCurrentMonth)),
+        end: add(startOfWeek(firstDayCurrentMonth), { days: 41 }),
       })
 
   /** Escolhe um dia e avisa a página (ela mostra as atividades dele). */
