@@ -135,11 +135,6 @@ export function RenewContractModal({ isOpen, contract, onClose, onConfirm, isPen
             >
                     {/* Content */}
                     <div className="overflow-y-auto custom-scrollbar p-6" style={{ maxHeight: '65vh' }}>
-                        <style>{`
-                            .custom-scrollbar::-webkit-scrollbar { width: 6px; }
-                            .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-                            .custom-scrollbar::-webkit-scrollbar-thumb { background: rgba(234, 179, 8, 0.2); border-radius: 10px; }
-                        `}</style>
 
                         <form id="renew-contract-form" onSubmit={handleSubmit} className="space-y-8">
                             {/* Current Contract Info */}

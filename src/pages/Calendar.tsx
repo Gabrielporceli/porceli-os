@@ -1254,21 +1254,6 @@ export default function Calendar() {
               o corpo todo rola junto, uma coluna só. A rolagem própria de cada
               lado só vale a partir de md. */}
           <div className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden border-t border-white/[0.06]">
-            <style>{`
-              .custom-scrollbar::-webkit-scrollbar {
-                width: 6px;
-              }
-              .custom-scrollbar::-webkit-scrollbar-track {
-                background: transparent;
-              }
-              .custom-scrollbar::-webkit-scrollbar-thumb {
-                background: rgba(104, 41, 192, 0.2);
-                border-radius: 10px;
-              }
-              .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-                background: rgba(104, 41, 192, 0.4);
-              }
-            `}</style>
 
             {/* Esquerda: lista de atividades.
                 mask-image: fade suave no topo/base da área de scroll — sem

@@ -185,18 +185,6 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
       >
           {/* Content */}
           <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-6">
-            <style>{`
-              .custom-scrollbar::-webkit-scrollbar {
-                width: 6px;
-              }
-              .custom-scrollbar::-webkit-scrollbar-track {
-                background: transparent;
-              }
-              .custom-scrollbar::-webkit-scrollbar-thumb {
-                background: rgba(104, 41, 192, 0.2);
-                border-radius: 10px;
-              }
-            `}</style>
 
             <form id="edit-contract-form" onSubmit={handleSubmit} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5">

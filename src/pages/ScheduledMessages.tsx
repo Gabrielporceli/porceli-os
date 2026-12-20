@@ -133,25 +133,6 @@ function NewMessageModal({ onClose, onCreate, isCreating, clients }: NewMessageM
         chip={<DialogTitle className="truncate font-semibold tracking-tight">Agendar Mensagem</DialogTitle>}
       >
         <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-6 space-y-6">
-          <style>{`
-            .custom-scrollbar::-webkit-scrollbar {
-              width: 8px;
-            }
-            .custom-scrollbar::-webkit-scrollbar-track {
-              background: transparent;
-            }
-            .custom-scrollbar::-webkit-scrollbar-thumb {
-              background: #6829c0;
-              border-radius: 4px;
-            }
-            .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-              background: #7C3AED;
-            }
-            .custom-scrollbar {
-              scrollbar-width: thin;
-              scrollbar-color: #6829c0 transparent;
-            }
-          `}</style>
           {/* Cliente (opcional) */}
           <div className="space-y-2">
             <Label className="text-white/70 text-xs font-bold uppercase tracking-widest ml-1">Cliente <span className="text-white/50 lowercase">(opcional)</span></Label>

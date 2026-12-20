@@ -527,8 +527,16 @@ button:focus-visible,
   }
   .dc-modal > .dc-single > .dc-body-content {
     overflow-y: auto;
-    scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+  }
+  /* Janelas rolam sem mostrar a barra. Vale para todas, inclusive as futuras: não
+     precisa de classe no modal. Só o terminal dos agentes mantém a dele. */
+  :is([role="dialog"], [role="alertdialog"]),
+  :is([role="dialog"], [role="alertdialog"]) *:not(.xterm-viewport) {
+    scrollbar-width: none !important;
+  }
+  :is([role="dialog"], [role="alertdialog"])::-webkit-scrollbar,
+  :is([role="dialog"], [role="alertdialog"]) *:not(.xterm-viewport)::-webkit-scrollbar {
+    display: none;
   }
 
   /* Modal: o mesmo cinza, bem mais sólido. O modal fica sobre a tela já

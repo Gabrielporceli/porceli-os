@@ -474,13 +474,6 @@ export function RenegotiationModal({
         chip={<DialogTitle className="truncate font-semibold tracking-tight">Renegociar Pagamentos</DialogTitle>}
       >
         <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar p-6 space-y-6">
-          <style>{`
-            .custom-scrollbar::-webkit-scrollbar { width: 8px; }
-            .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
-            .custom-scrollbar::-webkit-scrollbar-thumb { background: #6829c0; border-radius: 4px; }
-            .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #7C3AED; }
-            .custom-scrollbar { scrollbar-width: thin; scrollbar-color: #6829c0 transparent; }
-          `}</style>
 
             {/* Seleção de cobranças */}
             <div className="space-y-3">

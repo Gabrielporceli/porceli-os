@@ -62,18 +62,6 @@ export function DeleteClientDialog({
       >
           {/* Content */}
           <div className="p-6 space-y-8 overflow-y-auto custom-scrollbar">
-            <style>{`
-              .custom-scrollbar::-webkit-scrollbar {
-                width: 6px;
-              }
-              .custom-scrollbar::-webkit-scrollbar-track {
-                background: transparent;
-              }
-              .custom-scrollbar::-webkit-scrollbar-thumb {
-                background: rgba(239, 68, 68, 0.2);
-                border-radius: 10px;
-              }
-            `}</style>
 
             {/* Warning Section */}
             <div className="bg-red-500/5 border border-red-500/10 rounded-2xl p-4">

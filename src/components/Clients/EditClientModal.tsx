@@ -114,25 +114,6 @@ export function EditClientModal({
         className="text-white max-w-3xl max-h-[85vh] !overflow-hidden"
         chip={<DialogTitle className="truncate font-semibold tracking-tight">Editar Cliente</DialogTitle>}
       >
-        <style>{`
-          .custom-scrollbar::-webkit-scrollbar {
-            width: 8px;
-          }
-          .custom-scrollbar::-webkit-scrollbar-track {
-            background: transparent;
-          }
-          .custom-scrollbar::-webkit-scrollbar-thumb {
-            background: #6829c0;
-            border-radius: 4px;
-          }
-          .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-            background: #6B21D3;
-          }
-          .custom-scrollbar {
-            scrollbar-width: thin;
-            scrollbar-color: #6829c0 transparent;
-          }
-        `}</style>
 
         {/* Content with Custom Scrollbar */}
         <div className="flex-1 min-h-0 overflow-y-auto custom-scrollbar">
