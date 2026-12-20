@@ -26,6 +26,8 @@ import { Input } from "@/components/ui/input";
 // Padrão dos formulários em modal (o mesmo que .modal-legivel aplica no index.css):
 // rótulo 11px em maiúsculas a 70%, campo com fundo 6%, borda 12%; no foco a borda só clareia.
 const ROTULO_FORM = "text-[11px] font-bold uppercase tracking-widest text-white/70";
+// "Nunca" é o campo sem escolha: mesma cor dos placeholders.
+const VALOR_VAZIO = "[&>span]:text-white/40";
 const CAMPO_FORM = "h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white placeholder:text-white/40 transition-colors focus:border-white/25";
 import { Switch } from "@/components/ui/switch";
 import { ChecklistTarefa, ProximoItemChecklist } from "@/components/Calendar/ChecklistTarefa";
@@ -1615,7 +1617,7 @@ export default function Calendar() {
                   <div className="space-y-1.5">
                     <Label className={ROTULO_FORM}>Repetir</Label>
                     <Select value={recurrenceType || "none"} onValueChange={(val) => setRecurrenceType(val === "none" ? "" as any : val as any)}>
-                      <SelectTrigger className="w-full h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white transition-colors focus:border-white/25 data-[state=open]:border-white/25">
+                      <SelectTrigger className={cn("w-full h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white transition-colors focus:border-white/25 data-[state=open]:border-white/25", !recurrenceType && VALOR_VAZIO)}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -1739,7 +1741,7 @@ export default function Calendar() {
                    setRecurrenceType(type as any);
                  }}
                >
-                 <SelectTrigger className="w-full bg-white/[0.03] border-white/[0.08] text-white/70 h-9">
+                 <SelectTrigger className={cn("w-full bg-white/[0.03] border-white/[0.08] text-white/70 h-9", !recurrenceType && VALOR_VAZIO)}>
                    <SelectValue placeholder="Selecione a recorrência" />
                  </SelectTrigger>
                  <SelectContent>
@@ -1850,7 +1852,7 @@ export default function Calendar() {
                 <div className="space-y-1">
                   <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Recorrência</label>
                   <Select value={editRecurrence || "none"} onValueChange={(val) => setEditRecurrence(val === "none" ? "" : val as any)}>
-                    <SelectTrigger className="w-full bg-white/[0.03] border-white/[0.08] text-white/70 h-10 text-sm">
+                    <SelectTrigger className={cn("w-full bg-white/[0.03] border-white/[0.08] text-white/70 h-10 text-sm", !editRecurrence && VALOR_VAZIO)}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>

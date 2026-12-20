@@ -548,7 +548,8 @@ button:focus-visible,
     color: #fff;
   }
   .modal-legivel input::placeholder,
-  .modal-legivel textarea::placeholder {
+  .modal-legivel textarea::placeholder,
+  .modal-legivel button[role="combobox"][data-placeholder] > span {
     color: rgba(255, 255, 255, 0.4);
   }
   /* Foco: a borda só clareia (sem cor). A regra acima tem especificidade
