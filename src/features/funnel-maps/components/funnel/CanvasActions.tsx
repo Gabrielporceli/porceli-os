@@ -34,7 +34,7 @@ export function CanvasActions({
     <div className="flex flex-col items-center gap-1.5">
     {/* Mesmas abas em pílula do resto do sistema (regra 4): a pílula de vidro
         desliza de um cenário para o outro, sem cor própria por cenário. */}
-    <div className="nodrag nopan liquid-glass rounded-full p-0.5" aria-label="Cenário da projeção">
+    <div className="nodrag nopan mapa-flutua rounded-full p-0.5" aria-label="Cenário da projeção">
       <PillTabs
         items={SCENARIOS.map((s) => ({
           value: s.id,
@@ -88,7 +88,7 @@ const DICA_CENARIO: Partial<Record<Scenario, string>> = {
 };
 
 /** Barra de botões flutuante: pílula de vidro, sem borda (padrão das superfícies). */
-const BARRA = 'nodrag nopan liquid-glass flex items-center gap-0.5 rounded-full p-1';
+const BARRA = 'nodrag nopan mapa-flutua flex items-center gap-0.5 rounded-full p-1';
 
 function Btn({
   title, disabled, active, onClick, children,

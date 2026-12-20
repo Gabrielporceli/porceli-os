@@ -12,11 +12,12 @@
  * (/dev/notas) conseguir exercitar o diálogo de verdade — a tela real fica
  * atrás do login.
  */
+import { Action, Cancel } from "@radix-ui/react-alert-dialog";
 import { Trash } from "iconsax-react";
 import { Icon } from "@/components/ui/icon";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import {
-  AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent,
+  AlertDialog, AlertDialogContent,
   AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 
@@ -24,7 +25,7 @@ interface Props {
   /** Título da nota em questão. `null` mantém o diálogo fechado. */
   titulo: string | null;
   /** O que está sendo excluído; muda o título e o texto do diálogo. */
-  rotulo?: "nota" | "pasta";
+  rotulo?: "nota" | "pasta" | "mapa";
   /** Só pra pasta: quantas notas vão junto. */
   quantidade?: number;
   onCancelar: () => void;
@@ -49,6 +50,11 @@ export function ConfirmarExclusao({ titulo, rotulo = "nota", quantidade = 0, onC
                   : null}
                 ? Não há desfazer.
               </>
+            ) : rotulo === "mapa" ? (
+              <>
+                Excluir <b className="text-white">{titulo || "este mapa"}</b>? Os cards e as
+                ligações dele saem do sistema e não há desfazer.
+              </>
             ) : (
               <>
                 Excluir <b className="text-white">{titulo || "esta nota"}</b>? O texto
@@ -58,10 +64,11 @@ export function ConfirmarExclusao({ titulo, rotulo = "nota", quantidade = 0, onC
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="items-center gap-6 pt-4">
-          <AlertDialogCancel asChild>
+          {/* Direto do Radix: as versões de ui/alert-dialog pintam o fundo do botão por baixo do vidro. */}
+          <Cancel asChild>
             <button type="button" className="acao-texto">Cancelar</button>
-          </AlertDialogCancel>
-          <AlertDialogAction asChild>
+          </Cancel>
+          <Action asChild>
             <LiquidGlassButton
               tint="danger"
               onClick={onConfirmar}
@@ -69,7 +76,7 @@ export function ConfirmarExclusao({ titulo, rotulo = "nota", quantidade = 0, onC
             >
               Excluir
             </LiquidGlassButton>
-          </AlertDialogAction>
+          </Action>
         </AlertDialogFooter>
       </AlertDialogContent>
     </AlertDialog>

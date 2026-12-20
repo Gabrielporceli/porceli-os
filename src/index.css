@@ -1649,6 +1649,14 @@ button:focus-visible,
     inset -2px -2px 2px -2px color-mix(in srgb, white 35%, transparent),
     0 2px 8px rgba(0, 0, 0, 0.18);
 }
+/* Mapa de funil: o quadro é o próprio vidro do painel (sem o preto do React Flow)
+   e o que flutua sobre ele é o cinza principal um passo mais claro. */
+.funnel-flow.react-flow { --xy-background-color: transparent; background: transparent; }
+.mapa-flutua, .funnel-flow .react-flow__controls, .funnel-flow .react-flow__minimap {
+  background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), rgba(47, 45, 46, 0.86) !important;
+  backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
+  -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
+}
 .funnel-flow .react-flow__controls, .quadro-flow .react-flow__controls {
   border-radius: 9999px;
   padding: 4px;
@@ -1664,7 +1672,7 @@ button:focus-visible,
   color: rgba(255, 255, 255, 0.7);
   transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
-.funnel-flow .react-flow__controls-button:hover, .quadro-flow .react-flow__controls-button:hover { background: rgba(255, 255, 255, 0.11); color: #fff; }
+.funnel-flow .react-flow__controls-button:hover, .quadro-flow .react-flow__controls-button:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
 .funnel-flow .react-flow__controls-button:active, .quadro-flow .react-flow__controls-button:active { transform: scale(0.97); }
 .funnel-flow .react-flow__controls-button svg, .quadro-flow .react-flow__controls-button svg { fill: currentColor; max-width: 12px; max-height: 12px; }
 

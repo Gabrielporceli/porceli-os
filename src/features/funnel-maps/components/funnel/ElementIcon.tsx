@@ -16,8 +16,8 @@ export function ElementIcon({ category, variant, size = 44 }: ElementIconProps) 
   if (category === 'page') {
     return (
       <div
-        className="overflow-hidden rounded border bg-white/95 shadow-sm"
-        style={{ width: size, height: size * 1.15, borderColor: `${def.color}55` }}
+        className="overflow-hidden rounded bg-white/95 shadow-sm"
+        style={{ width: size, height: size * 1.15 }}
       >
         <div className="flex items-center gap-[3px] px-1 py-[3px]" style={{ background: `${def.color}22` }}>
           <span className="h-1 w-1 rounded-full bg-porceli-gray-400" />
@@ -40,14 +40,14 @@ export function ElementIcon({ category, variant, size = 44 }: ElementIconProps) 
   return (
     <div className="relative flex items-center justify-center" style={{ width: size, height: size }}>
       <div
-        className={`flex items-center justify-center border border-white/10 shadow-md ${isDiamond ? 'rotate-45 rounded-md' : 'rounded-full'}`}
+        className={`flex items-center justify-center shadow-md ${isDiamond ? 'rotate-45 rounded-md' : 'rounded-full'}`}
         style={{ width: size * 0.82, height: size * 0.82, background: color }}
       >
         <Icon size={size * 0.4} color="white" strokeWidth={2} className={isDiamond ? '-rotate-45' : ''} />
       </div>
       {variant.paid && (
         <span
-          className="absolute bottom-0 right-0 flex items-center justify-center rounded-full border-2 border-white bg-emerald-500 font-bold text-white"
+          className="absolute bottom-0 right-0 flex items-center justify-center rounded-full border-2 border-[#343133] bg-emerald-500 font-bold text-white"
           style={{ width: size * 0.32, height: size * 0.32, fontSize: size * 0.2 }}
         >
           $

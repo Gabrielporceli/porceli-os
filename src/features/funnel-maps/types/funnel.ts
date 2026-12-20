@@ -135,11 +135,12 @@ export interface ElementVariant {
   paid?: boolean;
 }
 
+/** Uma cor só, a da marca: quem separa os tipos é a forma (círculo, losango, página). */
 export const CATEGORY_DEFS: Record<FunnelNodeCategory, { label: string; color: string }> = {
-  traffic: { label: 'Fontes de Tráfego', color: '#0ea5e9' },
-  page: { label: 'Páginas', color: '#6829c0' },
-  action: { label: 'Ações', color: '#f59e0b' },
-  offline: { label: 'Offline', color: '#22c55e' },
+  traffic: { label: 'Fontes de Tráfego', color: '#6829C0' },
+  page: { label: 'Páginas', color: '#6829C0' },
+  action: { label: 'Ações', color: '#6829C0' },
+  offline: { label: 'Offline', color: '#6829C0' },
 };
 
 export const ELEMENT_LIBRARY: Record<FunnelNodeCategory, ElementVariant[]> = {

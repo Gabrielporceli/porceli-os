@@ -7,7 +7,7 @@ export function AlignGuides({ x, y }: { x?: number; y?: number }) {
   const { zoom } = useViewport();
   if (x === undefined && y === undefined) return null;
   const thickness = 1.5 / zoom;
-  const color = 'rgba(167, 139, 250, 0.95)';
+  const color = '#6829C0';
 
   return (
     <ViewportPortal>

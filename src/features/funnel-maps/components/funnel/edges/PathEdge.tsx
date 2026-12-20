@@ -37,7 +37,7 @@ export function PathEdge(props: EdgeProps) {
         interactionWidth={28}
         style={{
           ...style,
-          stroke: selected ? '#8B5CF6' : 'rgba(139, 92, 246, 0.6)',
+          stroke: selected ? '#F4F4F4' : '#6829C0',
           strokeWidth: selected ? 2.5 : 2,
           strokeDasharray: dashed ? '6 5' : undefined,
         }}
@@ -45,7 +45,7 @@ export function PathEdge(props: EdgeProps) {
       {!selected && rate < 100 && (
         <EdgeLabelRenderer>
           <span
-            className="nodrag nopan pointer-events-none absolute rounded-full bg-[#6829c0] px-1.5 py-0.5 text-[11px] font-black tabular-nums text-white"
+            className="nodrag nopan pointer-events-none absolute rounded-full bg-[#6829C0] px-1.5 py-0.5 text-[11px] font-black tabular-nums text-white"
             style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)` }}
           >
             {rate}%
@@ -55,7 +55,7 @@ export function PathEdge(props: EdgeProps) {
       {selected && (
         <EdgeLabelRenderer>
           <div
-            className="nodrag nopan pointer-events-auto absolute flex overflow-hidden rounded-xl border border-white/10 bg-[#343133] shadow-lg"
+            className="nodrag nopan pointer-events-auto absolute flex overflow-hidden rounded-xl bg-[#343133] shadow-lg"
             style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)` }}
           >
             <Tool active={curve === 'bezier'} title="Linha curva" onClick={() => updateEdgeData(id, { curve: 'bezier' })}>
@@ -92,7 +92,7 @@ function Tool({
       onClick={onClick}
       className={`flex h-6 w-7 items-center justify-center transition-colors ${
         active
-          ? 'bg-[#6829c0] text-white'
+          ? 'bg-[#6829C0] text-white'
           : danger
             ? 'text-white/70 hover:bg-red-500 hover:text-white'
             : 'text-white/50 hover:bg-white/10 hover:text-white'

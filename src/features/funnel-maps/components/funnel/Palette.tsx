@@ -76,7 +76,7 @@ export function Palette({ onDragStart }: PaletteProps) {
     <aside className="surface-flat no-elevation flex w-60 shrink-0 flex-col overflow-hidden rounded-3xl text-white xl:w-72">
       {/* SearchNormal1 + collapse */}
       <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
-        <div className="flex flex-1 items-center gap-2 rounded-full bg-white/[0.03] px-3 py-1.5">
+        <div className="flex flex-1 items-center gap-2 rounded-full bg-white/[0.06] px-3 py-1.5">
           <SearchNormal1 size={13} className="shrink-0 text-white/50" />
           <input
             value={query}
@@ -102,7 +102,7 @@ export function Palette({ onDragStart }: PaletteProps) {
           items={TABS.map((x) => ({ value: x.id, label: x.label }))}
           value={tab}
           onChange={(v) => setTab(v as FunnelNodeCategory)}
-          className="[&>button]:!px-1 [&>button]:!text-[10px]"
+          className="[&>button]:!px-1 [&>button]:!text-[11px]"
         />
       </div>
 
@@ -130,20 +130,20 @@ export function Palette({ onDragStart }: PaletteProps) {
               title="Card personalizado com todas as métricas"
               className="flex w-16 cursor-grab flex-col items-center gap-1 rounded-lg p-1 hover:bg-white/[0.06] active:cursor-grabbing"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed border-white/20 text-white/50">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white/70">
                 <Add size={18} />
               </span>
-              <span className="w-full truncate text-center text-[9px] leading-tight text-white/50">Criar</span>
+              <span className="w-full truncate text-center text-[11px] leading-tight text-white/50">Criar</span>
             </div>
           </Section>
 
           {/* Tools */}
           <Section title="Ferramentas">
             <div className="flex flex-wrap gap-1.5">
-              <ToolChip icon={Stickynote} label="Nota" className="bg-amber-300/15 text-amber-200" onDragStart={(e) => onDragStart(e, { type: 'noteNode' })} />
-              <ToolChip icon={ImageIcon} label="Imagem" className="bg-white/[0.06] text-white/70" onDragStart={(e) => onDragStart(e, { type: 'imageNode' })} />
-              <ToolChip icon={Chart} label="Forecast" className="bg-primary/25 text-white" onDragStart={(e) => onDragStart(e, { type: 'forecastNode' })} />
-              <ToolChip icon={Filter} label="Funil" className="bg-primary/25 text-white" onDragStart={(e) => onDragStart(e, { type: 'funnelChartNode' })} />
+              <ToolChip icon={Stickynote} label="Nota" className="bg-white/[0.06] text-white/70 hover:bg-white/10" onDragStart={(e) => onDragStart(e, { type: 'noteNode' })} />
+              <ToolChip icon={ImageIcon} label="Imagem" className="bg-white/[0.06] text-white/70 hover:bg-white/10" onDragStart={(e) => onDragStart(e, { type: 'imageNode' })} />
+              <ToolChip icon={Chart} label="Projeção" className="bg-white/[0.06] text-white/70 hover:bg-white/10" onDragStart={(e) => onDragStart(e, { type: 'forecastNode' })} />
+              <ToolChip icon={Filter} label="Funil" className="bg-white/[0.06] text-white/70 hover:bg-white/10" onDragStart={(e) => onDragStart(e, { type: 'funnelChartNode' })} />
             </div>
           </Section>
         </div>
@@ -155,7 +155,7 @@ export function Palette({ onDragStart }: PaletteProps) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mb-4">
-      <p className="mb-2 border-b border-white/[0.06] pb-1 text-[11px] font-semibold text-white/50">{title}</p>
+      <p className="mb-2 text-[11px] font-semibold text-white/50">{title}</p>
       {children}
     </div>
   );
@@ -181,7 +181,7 @@ function Grid({
           className="flex w-16 cursor-grab flex-col items-center gap-1 rounded-lg p-1 hover:bg-white/[0.06] active:cursor-grabbing"
         >
           <ElementIcon category={category} variant={variant} size={44} />
-          <span className="w-full truncate text-center text-[9px] leading-tight text-white/50">{variant.label}</span>
+          <span className="w-full line-clamp-2 break-words text-center text-[11px] leading-tight text-white/50">{variant.label}</span>
         </div>
       ))}
     </div>
@@ -203,7 +203,7 @@ function ToolChip({
     <div
       draggable
       onDragStart={onDragStart}
-      className={`flex cursor-grab items-center gap-1.5 rounded-full px-3 py-1.5 transition-transform duration-150 active:scale-[.97] active:cursor-grabbing ${className}`}
+      className={`flex cursor-grab items-center gap-1.5 rounded-full px-3 py-1.5 transition-[background-color,transform] duration-150 active:scale-[.97] active:cursor-grabbing ${className}`}
     >
       <Icon size={13} /> <span className="text-[11px] font-medium">{label}</span>
     </div>

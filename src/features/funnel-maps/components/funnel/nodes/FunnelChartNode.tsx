@@ -8,8 +8,8 @@ import { useFunnelActions } from '../funnelContext';
 
 type FunnelChartProps = NodeProps & { data: { chart?: FunnelChartData; scenario?: Scenario } };
 
-// Do roxo claro ao escuro: cada etapa um tom mais fundo, como o funil do Dashboard.
-const SHADES = ['#8B5CF6', '#7C4DE0', '#6829C0', '#5A22A8', '#4A1D8F', '#3D1877'];
+// Do roxo da marca ao mais fundo, os mesmos tons dos dias do Calendário.
+const SHADES = ['#6829C0', '#6225A7', '#58218C', '#4A1C6E', '#3F185E', '#34144D'];
 
 const pct = (v: number) => `${v >= 10 ? Math.round(v * 100) : Math.round(v * 1000) / 10}%`;
 
@@ -23,7 +23,7 @@ function FunnelChartNodeImpl({ id, data }: FunnelChartProps) {
   const width = (s: FunnelStage) => Math.max(14, (s.people / max) * 100);
 
   return (
-    <div className="group w-[24rem] cursor-grab select-none rounded-2xl border border-black/10 bg-[#F4F4F4] p-4 text-[#343133] shadow-lg shadow-black/40">
+    <div className="group w-[24rem] cursor-grab select-none rounded-2xl bg-[#F4F4F4] p-4 text-[#343133] shadow-lg shadow-black/40">
       <div className="mb-3 flex items-center gap-2">
         <span className="flex-1 text-[10px] font-black uppercase tracking-widest text-[#343133]/50">Funil</span>
         <span className="rounded-md bg-[#6829C0] px-1.5 py-0.5 text-[9px] font-black uppercase tracking-widest text-white">

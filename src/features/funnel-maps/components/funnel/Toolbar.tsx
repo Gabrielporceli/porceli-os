@@ -42,7 +42,7 @@ export function Toolbar({ map, maps, saved, onRename, onSwitch, onNew, onDelete,
           if (e.key === 'Enter') e.currentTarget.blur();
         }}
         placeholder="Nome do mapa"
-        className="w-48 rounded-full bg-white/[0.03] px-3.5 py-1.5 text-sm font-medium text-white outline-none transition-colors placeholder:text-white/50 hover:bg-white/[0.06] focus:bg-white/[0.06] sm:w-56"
+        className="w-48 rounded-full bg-white/[0.06] px-3.5 py-1.5 text-sm font-medium text-white outline-none transition-colors placeholder:text-white/50 hover:bg-white/10 focus:bg-white/10 sm:w-56"
       />
 
       {/* Seletor de mapa: o menu aberto é o do sistema (Select), em cinza sólido
@@ -97,7 +97,7 @@ export function Toolbar({ map, maps, saved, onRename, onSwitch, onNew, onDelete,
           disabled={maps.length <= 1}
           title={maps.length <= 1 ? 'Mantenha ao menos um mapa' : 'Excluir mapa'}
           aria-label="Excluir mapa"
-          className="h-9 w-9 text-white/70 hover:text-rose-300"
+          className="h-9 w-9 text-white/70 hover:text-red-400"
         >
           <Trash size={13} />
         </LiquidGlassButton>

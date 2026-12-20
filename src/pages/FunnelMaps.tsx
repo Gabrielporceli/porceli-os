@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { PageLoader } from '@/components/ui/PageLoader';
 import { usePageReady } from '@/hooks/usePageReady';
+import { toast } from 'sonner';
+import { ConfirmarExclusao } from '@/features/notes/ConfirmarExclusao';
 import { FunnelCanvas } from '@/features/funnel-maps/components/funnel/FunnelCanvas';
 import { Toolbar } from '@/features/funnel-maps/components/funnel/Toolbar';
 import { useFunnelMaps } from '@/features/funnel-maps/hooks/useFunnelMaps';
@@ -18,6 +20,7 @@ export default function FunnelMaps() {
   const { maps, isLoading, createMap, updateMap, deleteMap } = useFunnelMaps();
   const [activeId, setActiveId] = useState<string | null>(null);
   const [saved, setSaved] = useState(true);
+  const [excluindo, setExcluindo] = useState(false);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const initialized = useRef(false);
 
@@ -79,6 +82,7 @@ export default function FunnelMaps() {
   }, [createMap]);
 
   const handleDelete = useCallback(async () => {
+    setExcluindo(false);
     if (!activeMap || maps.length <= 1) return;
     await deleteMap(activeMap.id);
     setActiveId(maps.find((m) => m.id !== activeMap.id)?.id ?? null);
@@ -95,7 +99,8 @@ export default function FunnelMaps() {
         const created = await createMap(imported.name, { nodes: imported.nodes, edges: imported.edges });
         setActiveId(created.id);
       } catch (err) {
-        alert(err instanceof Error ? err.message : 'Falha ao importar arquivo.');
+        console.error('Erro ao importar mapa de funil:', err);
+        toast.error('Não deu para importar', { description: 'Confira se é um arquivo exportado desta página.' });
       }
     },
     [createMap],
@@ -153,11 +158,17 @@ export default function FunnelMaps() {
             onRename={handleRename}
             onSwitch={handleSwitch}
             onNew={handleNew}
-            onDelete={handleDelete}
+            onDelete={() => setExcluindo(true)}
             onExport={handleExport}
             onImport={handleImport}
           />
         }
+      />
+      <ConfirmarExclusao
+        rotulo="mapa"
+        titulo={excluindo ? activeMap.name : null}
+        onCancelar={() => setExcluindo(false)}
+        onConfirmar={handleDelete}
       />
     </div>
   );

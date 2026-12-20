@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback } from 'react';
 import { supabase } from '@/integrations/supabase/client';
-import { useToast } from '@/hooks/use-toast';
+import { toast } from 'sonner';
 import type { FunnelMap, FunnelMapEdge, FunnelMapNode } from '../types/funnel';
 
 interface FunnelMapRow {
@@ -30,7 +30,6 @@ function rowToMap(row: FunnelMapRow): FunnelMap {
 export function useFunnelMaps() {
   const [maps, setMaps] = useState<FunnelMap[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const { toast } = useToast();
 
   const fetchMaps = useCallback(async () => {
     try {
@@ -46,11 +45,11 @@ export function useFunnelMaps() {
       setMaps((data ?? []).map(rowToMap));
     } catch (error) {
       console.error('Erro ao carregar mapas de funil:', error);
-      toast({ title: 'Erro', description: 'Não foi possível carregar os mapas de funil', variant: 'destructive' });
+      toast.error('Não foi possível carregar os mapas de funil');
     } finally {
       setIsLoading(false);
     }
-  }, [toast]);
+  }, []);
 
   const createMap = useCallback(
     async (name: string, seed?: { nodes?: FunnelMapNode[]; edges?: FunnelMapEdge[] }): Promise<FunnelMap> => {
@@ -69,14 +68,14 @@ export function useFunnelMaps() {
         .single();
 
       if (error) {
-        toast({ title: 'Erro', description: 'Não foi possível criar o mapa', variant: 'destructive' });
+        toast.error('Não foi possível criar o mapa');
         throw error;
       }
       const created = rowToMap(data);
       setMaps((prev) => [created, ...prev]);
       return created;
     },
-    [toast],
+    [],
   );
 
   const updateMap = useCallback(async (id: string, patch: Partial<Pick<FunnelMap, 'name' | 'nodes' | 'edges'>>) => {
@@ -96,12 +95,12 @@ export function useFunnelMaps() {
     async (id: string) => {
       const { error } = await supabase.from('funnel_maps').delete().eq('id', id);
       if (error) {
-        toast({ title: 'Erro', description: 'Não foi possível excluir o mapa', variant: 'destructive' });
+        toast.error('Não foi possível excluir o mapa');
         throw error;
       }
       setMaps((prev) => prev.filter((m) => m.id !== id));
     },
-    [toast],
+    [],
   );
 
   useEffect(() => {

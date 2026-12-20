@@ -101,7 +101,7 @@ function PageNodeImpl({ id, data, selected }: PageNodeProps) {
         <NodeIncoming incoming={computed?.incoming} tone={tone} scenario={data.scenario} className="px-3.5 py-1.5" />
 
         {/* Browser chrome */}
-        <div className={`flex items-center gap-1.5 border-b px-3.5 py-1 ${tone.chrome}`}>
+        <div className={`flex items-center gap-1.5 px-3.5 py-1 ${tone.chrome}`}>
           <span className={`min-w-0 flex-1 truncate text-[9px] ${tone.muted}`}>
             {data.url ? normalizeUrl(data.url).replace(/^https?:\/\//, '') : variant.label}
           </span>
