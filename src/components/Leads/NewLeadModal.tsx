@@ -3,17 +3,16 @@ import { lerMoeda } from "@/lib/utils";
 import { useState } from "react";
 import { motion } from "framer-motion";
 import { Dialog, DialogContent, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Add, CalendarRemove } from 'iconsax-react';
+import { Add } from 'iconsax-react';
 
 import { DatePicker } from "@/components/ui/date-picker";
 import { TimePicker } from "@/components/ui/time-picker";
 import { format, parseISO } from "date-fns";
-import { Switch } from "@/components/ui/switch";
+import { ReuniaoDoLead } from "@/components/Leads/ReuniaoDoLead";
 
 interface Stage {
   id: string;
@@ -243,37 +242,12 @@ export function NewLeadModal({
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/[0.06] rounded-xl">
-            <div className="space-y-0.5">
-              <Label className="text-white font-medium">Reunião Realizada?</Label>
-              <p className="text-white/50 text-xs text-balance">
-                Marque se esta reunião já aconteceu.
-              </p>
-            </div>
-            <Switch
-              checked={formData.reuniao_realizada}
-              onCheckedChange={(checked) => handleInputChange("reuniao_realizada", checked)}
-            />
-          </div>
-
-          <div className="flex items-center justify-between p-4 bg-red-500/5 border border-red-500/10 rounded-xl">
-            <div className="space-y-0.5">
-              <Label className="text-red-400 font-medium">Reunião Cancelada?</Label>
-              <p className="text-red-400/40 text-xs text-balance">
-                Clique para limpar os dados de agendamento.
-              </p>
-            </div>
-            <Button 
-              type="button" 
-              variant="outline" 
-              size="sm"
-              onClick={handleCancelMeeting}
-              className="border-red-500/30 text-red-500 hover:bg-red-500/20 hover:text-red-400 transition-all rounded-lg gap-2"
-            >
-              <CalendarRemove className="w-3.5 h-3.5" />
-              Limpar
-            </Button>
-          </div>
+          <ReuniaoDoLead
+            realizada={!!formData.reuniao_realizada}
+            onRealizada={(valor) => handleInputChange("reuniao_realizada", valor)}
+            marcada={!!(formData.meeting_date || formData.meeting_time)}
+            onLimpar={handleCancelMeeting}
+          />
 
           </div>
         </div>
