@@ -292,9 +292,9 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
   do botão sempre num elemento (<span>), nunca solto, senão ele não acompanha.
 
 
-19. BORDA DOS CAMPOS (texto, lista de escolha, data, horário)
+19. CAMPOS SEM BORDA (texto, lista de escolha, data, horário)
 ------------------------------------------------------------
-  A mesma luz do vidro, mais baixa que a dos botões; acende em foco ou aberto.
-  Nada de traço cinza em volta. Input, Textarea e SelectTrigger já vêm assim;
-  campo feito à mão leva a classe .campo-vidro. Campos lado a lado têm a mesma
-  altura.
+  Só o preenchimento cinza; em foco ou aberto o fundo clareia. A luz do vidro
+  fica para o que é peça: cards, botões e caixa de marcar. Input, Textarea e
+  SelectTrigger já vêm assim; campo feito à mão leva a classe .campo-vidro.
+  Campos lado a lado têm a mesma altura.

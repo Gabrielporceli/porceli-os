@@ -1730,7 +1730,7 @@ export default function Calendar() {
               </div>
             </div>
 
-            <div className="space-y-1 p-3 bg-white/[0.03] border border-white/[0.05] rounded-xl mt-1">
+            <div className="space-y-1 p-3 bg-white/[0.03] rounded-xl mt-1">
                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Recorrencia</label>
                <Select
                  value={recurrenceType || "none"}
