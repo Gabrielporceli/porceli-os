@@ -345,7 +345,7 @@ export default function Notes() {
           // Com ele a lista rola por dentro e as notas já aparecem.
           <aside className="surface-flat space-y-4 overflow-y-auto p-3.5 max-lg:max-h-[228px] lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)]">
             <div className="space-y-2">
-              <span className="px-1 text-[10px] font-black uppercase tracking-widest text-white/40">
+              <span className="px-1 text-[10px] font-black uppercase tracking-widest text-white/50">
                 Pastas
               </span>
               <FolderTree
@@ -376,13 +376,13 @@ export default function Notes() {
 
               {aba === "notas" && (
                 <>
-                  <div className="flex min-w-[180px] flex-1 items-center gap-2 rounded-full bg-white/[0.04] px-3.5 py-2">
-                    <Icon as={SearchNormal1} size={16} className="text-white/35" />
+                  <div className="flex min-w-[180px] flex-1 items-center gap-2 rounded-full bg-white/[0.03] px-3.5 py-2">
+                    <Icon as={SearchNormal1} size={16} className="text-white/50" />
                     <input
                       value={busca}
                       onChange={(e) => setBusca(e.target.value)}
                       placeholder="Buscar notas…"
-                      className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/25 outline-none"
+                      className="min-w-0 flex-1 bg-transparent text-sm text-white placeholder:text-white/50 outline-none"
                     />
                   </div>
                 </>
@@ -441,10 +441,10 @@ export default function Notes() {
                       <Icon
                         as={b.kind === "mapa" ? Hierarchy2 : Diagram}
                         size={22}
-                        className="mb-3 text-white/40"
+                        className="mb-3 text-white/50"
                       />
                       <p className="truncate text-sm font-bold text-white">{b.title}</p>
-                      <p className="mt-0.5 text-xs text-white/35">
+                      <p className="mt-0.5 text-xs text-white/50">
                         {b.kind === "mapa" ? "mapa mental" : "fluxograma"} · {b.nodes.length} card
                         {b.nodes.length === 1 ? "" : "s"}
                       </p>
@@ -527,9 +527,9 @@ function Vazio({ titulo, texto }: { titulo: string; texto: string }) {
   return (
     <section className="surface-flat p-5">
       <div className="rounded-2xl bg-white/[0.03] px-4 py-16 text-center">
-        <Icon as={NoteText} size={30} className="mx-auto mb-3 text-white/25" />
-        <p className="text-sm text-white/45">{titulo}</p>
-        <p className="mx-auto mt-1 max-w-sm text-xs text-white/30">{texto}</p>
+        <Icon as={NoteText} size={30} className="mx-auto mb-3 text-white/20" />
+        <p className="text-sm text-white/50">{titulo}</p>
+        <p className="mx-auto mt-1 max-w-sm text-xs text-white/50">{texto}</p>
       </div>
     </section>
   );

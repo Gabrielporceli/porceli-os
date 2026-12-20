@@ -12,7 +12,16 @@ BASE: PALETA E SUPERFÍCIES
 Paleta
   - #2F2D2E  cinza grafite: a cor padrão das superfícies.
   - #F4F4F4  cinza claro: uso pontual, para contraste.
+  - #121212  fundo da tela e do terminal dos agentes.
   - #6829C0  roxo: SÓ em card de destaque e em detalhe pequeno (ver regra 7).
+  Nenhum outro cinza cheio, e nenhum puxando para o azul.
+
+Tons de branco sobre o escuro (não inventar intermediário)
+  - texto: 100% título e valor · 70% leitura · 50% rótulo e placeholder ·
+    20% só ícone inativo
+  - preenchimento: 3% área dentro do card · 6% campo e botão · 10% escolhido ·
+    20% forte
+  - linha: 6% · 10% · 20% · 40% (foco)
 
 Superfícies (cards, painéis, modais) — todas com:
   - desfoque de fundo: backdrop-filter: blur(20px) saturate(180%) brightness(1.12)
@@ -62,7 +71,7 @@ Evita: "Cancelar" vermelho e "Salvar" roxo com o mesmo peso visual.
 Regra: em listas, ação por linha é ícone (círculo de vidro de 32px).
 Excluir só fica vermelho no hover.
 
-  - círculo 32×32, ícone 14px, branco a 65% (branco no hover)
+  - círculo 32×32, ícone 14px, branco a 70% (branco no hover)
   - "Excluir" neutro em repouso; no hover: ícone rosa claro e fundo vermelho a 14%
   - o nome da ação vai no title/tooltip
 
@@ -106,7 +115,7 @@ transparente, texto branco e ícone na mesma cor, mais forte. Sem borda, sem
 bisel.
 
   - fundo: a cor do status a 20% (ex.: verde-500/20)
-  - texto: branco a 90%
+  - texto: branco
   - ícone: a cor do status, tom mais claro (ex.: verde-300)
   - 11px, cantos totalmente arredondados
 
@@ -119,7 +128,7 @@ Evita: texto colorido com borda colorida, que parece botão e cansa a leitura.
 Regra: roxo nunca em texto, borda, foco ou barra de rolagem.
 
   - foco: anel branco a 40%
-  - barra de rolagem: branco a 14% (22% no hover)
+  - barra de rolagem: branco a 10% (20% no hover)
   - link/ação de texto ("Limpar filtro"): ação de texto neutra, não roxa
   - roxo permitido: fundo de botão principal, card de destaque, ícone,
     interruptor ligado
@@ -296,6 +305,6 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
 19. CAMPOS SEM BORDA (texto, lista de escolha, data, horário)
 ------------------------------------------------------------
   Só o preenchimento cinza; em foco ou aberto o fundo clareia. A luz do vidro
-  fica para o que é peça: cards e botões. A caixa de marcar também não tem borda. Input, Textarea e
-  SelectTrigger já vêm assim; campo feito à mão leva a classe .campo-vidro.
+  fica para o que é peça: cards e botões. A caixa de marcar também não tem borda. Input,
+  Textarea e SelectTrigger já vêm assim; campo feito à mão leva a classe .campo-vidro.
   Campos lado a lado têm a mesma altura.

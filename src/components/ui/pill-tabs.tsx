@@ -108,7 +108,7 @@ export function PillTabs({ items, value, onChange, className, size = "sm", fill 
     <div
       ref={wrapRef}
       role="tablist"
-      className={cn("relative items-center gap-1 rounded-full bg-white/[0.04] p-1", fill ? "flex w-full" : "inline-flex flex-wrap", className)}
+      className={cn("relative items-center gap-1 rounded-full bg-white/[0.03] p-1", fill ? "flex w-full" : "inline-flex flex-wrap", className)}
     >
       {pill && <MobilePillBlob geom={pill.geom} windowW={pill.w} slot={pill.slot} />}
       {items.map((item) => {
@@ -131,7 +131,7 @@ export function PillTabs({ items, value, onChange, className, size = "sm", fill 
               // `fill` reparte a largura entre as abas (uma linha só, no
               // celular): o respiro lateral encolhe pra caberem 4 rótulos.
               fill && "px-1 text-[10px] tracking-[0.04em]",
-              ativa ? "lqg-text text-white" : "text-white/50 hover:text-white/80"
+              ativa ? "lqg-text text-white" : "text-white/50 hover:text-white"
             )}
           >
             {item.label}

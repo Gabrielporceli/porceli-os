@@ -71,7 +71,7 @@ export function MetaAnoCard({ faturado, className }: Props) {
           <p className="text-4xl font-semibold tracking-tighter text-white tabular-nums">
             <AnimatedValue value={`${Math.round(pct * 100)}%`} />
           </p>
-          <p className="mt-1 text-xs text-white/60">de {reais(meta)}</p>
+          <p className="mt-1 text-xs text-white/70">de {reais(meta)}</p>
         </div>
       </div>
 
@@ -84,7 +84,7 @@ export function MetaAnoCard({ faturado, className }: Props) {
               onSubmit={(e) => { e.preventDefault(); confirmar(); }}
               className="flex items-center gap-2"
             >
-              <label className="flex h-9 items-center gap-1.5 rounded-xl bg-white/[0.08] px-3 text-sm text-white/60 focus-within:bg-white/[0.12]">
+              <label className="flex h-9 items-center gap-1.5 rounded-xl bg-white/[0.06] px-3 text-sm text-white/70 focus-within:bg-white/10">
                 R$
                 <input
                   autoFocus

@@ -259,7 +259,7 @@ const NotchedFromClickOrigin = React.forwardRef<
             title="Fechar"
             className="surface-modal flex h-full w-full items-center justify-center !rounded-full transition-transform hover:scale-105 active:scale-95 focus:outline-none focus-visible:ring-2 focus-visible:ring-white/50"
           >
-            <X className="relative z-10 h-[18px] w-[18px] text-white/85" />
+            <X className="relative z-10 h-[18px] w-[18px] text-white" />
             <span className="sr-only">Fechar</span>
           </DialogPrimitive.Close>
         }

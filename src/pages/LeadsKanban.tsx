@@ -632,14 +632,14 @@ export default function LeadsKanban() {
                       <h3 className="font-black text-white text-xs uppercase tracking-[0.15em] truncate">
                         {stage.name}
                       </h3>
-                      <span className="text-[10px] font-black text-white/30 leading-none flex-shrink-0">
+                      <span className="text-[10px] font-black text-white/50 leading-none flex-shrink-0">
                         {count}
                       </span>
                     </div>
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="text-white/30 hover:bg-white/10 hover:text-white w-7 h-7 rounded-lg shrink-0"
+                      className="text-white/50 hover:bg-white/10 hover:text-white w-7 h-7 rounded-lg shrink-0"
                       onClick={() => handleEditStage(stage)}
                       data-no-pan
                     >
@@ -693,7 +693,7 @@ export default function LeadsKanban() {
                                               {...provided.dragHandleProps}
                                               data-dnd-handle
                                               style={{ touchAction: "none" }}
-                                              className="shrink-0 touch-none text-white/25 hover:text-white/70 transition-colors cursor-grab active:cursor-grabbing"
+                                              className="shrink-0 touch-none text-white/20 hover:text-white/70 transition-colors cursor-grab active:cursor-grabbing"
                                             >
                                               <GripVertical className="w-3.5 h-3.5" />
                                             </div>
@@ -740,7 +740,7 @@ export default function LeadsKanban() {
                                                   onClick={(e) => e.stopPropagation()}
                                                   onPointerDown={(e) => e.stopPropagation()}
                                                   title="Abrir proposta"
-                                                  className="shrink-0 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/[0.12] hover:text-white transition-colors"
+                                                  className="shrink-0 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/10 hover:text-white transition-colors"
                                                 >
                                                   <DocumentText size={12} />
                                                   Proposta
@@ -756,7 +756,7 @@ export default function LeadsKanban() {
                                               })}
                                             </span>
                                             {lead.meeting_date && !lead.reuniao_realizada && (
-                                              <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-white/90">
+                                              <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-white">
                                                 {new Date(lead.meeting_date).toLocaleString('pt-BR', {
                                                   day: '2-digit', month: '2-digit',
                                                   hour: '2-digit', minute: '2-digit'
@@ -769,7 +769,7 @@ export default function LeadsKanban() {
                                     </div>
                                   </ContextMenuTrigger>
 
-                                  <ContextMenuContent className="liquid-glass border-white/[0.05]">
+                                  <ContextMenuContent className="liquid-glass border-white/[0.06]">
                                     <ContextMenuItem
                                       onClick={() => handleEditLead(lead)}
                                       className="text-white data-[highlighted]:bg-primary/80 data-[highlighted]:text-white"
@@ -782,7 +782,7 @@ export default function LeadsKanban() {
                                         setLeadToDelete(lead);
                                         setIsDeleteLeadDialogOpen(true);
                                       }}
-                                      className="text-red-400 data-[highlighted]:bg-white/[0.05] data-[highlighted]:text-red-400"
+                                      className="text-red-400 data-[highlighted]:bg-white/[0.06] data-[highlighted]:text-red-400"
                                     >
                                       <Trash className="w-4 h-4 mr-2" />
                                       Excluir Lead
@@ -797,7 +797,7 @@ export default function LeadsKanban() {
                         {provided.placeholder}
 
                         {filteredLeads.length === 0 && (
-                          <div className="border-2 border-dashed border-white/[0.08] rounded-2xl p-6 text-center">
+                          <div className="border-2 border-dashed border-white/[0.06] rounded-2xl p-6 text-center">
                             <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/20">
                               Arraste leads para cá
                             </p>

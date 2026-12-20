@@ -38,7 +38,7 @@ export function FunnelCard({ etapas, className }: Props) {
       </div>
 
       {etapas.length === 0 ? (
-        <p className="m-auto text-sm text-white/40">Nenhuma etapa no funil</p>
+        <p className="m-auto text-sm text-white/50">Nenhuma etapa no funil</p>
       ) : (
         <>
           <p className="mt-3 text-3xl font-semibold tracking-tighter tabular-nums text-white">
@@ -46,7 +46,7 @@ export function FunnelCard({ etapas, className }: Props) {
           </p>
 
           <div className="my-4 flex h-9 gap-1" aria-hidden>
-            {comValor.length === 0 && <span className="flex-1 rounded-lg bg-white/[0.08]" />}
+            {comValor.length === 0 && <span className="flex-1 rounded-lg bg-white/[0.06]" />}
             {comValor.map((e) => (
               <span
                 key={e.name}
@@ -61,10 +61,10 @@ export function FunnelCard({ etapas, className }: Props) {
             {etapas.map((e) => (
               <li key={e.name} className="flex min-h-11 flex-1 items-center gap-3 border-t border-white/10 py-2 text-sm">
                 <i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: corDe(e, etapas) }} />
-                <span className="min-w-0 flex-1 truncate text-white/85">
+                <span className="min-w-0 flex-1 truncate text-white">
                   {e.name} <span className="ml-1 tabular-nums text-white/50">{e.count}</span>
                 </span>
-                <span className={cn("shrink-0 tabular-nums", e.value > 0 ? "font-semibold text-white" : "text-white/40")}>
+                <span className={cn("shrink-0 tabular-nums", e.value > 0 ? "font-semibold text-white" : "text-white/50")}>
                   {e.value > 0 ? reais(e.value) : "Sem valor"}
                 </span>
               </li>

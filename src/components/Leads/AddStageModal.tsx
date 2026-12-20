@@ -67,7 +67,7 @@ export function AddStageModal({ open, onOpenChange, onAddStage }: AddStageModalP
               value={stageName}
               onChange={(e) => setStageName(e.target.value)}
               placeholder="Ex: Negociação, Fechamento..."
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
               required
             />
           </div>
@@ -75,7 +75,7 @@ export function AddStageModal({ open, onOpenChange, onAddStage }: AddStageModalP
           <div className="space-y-2">
             <Label className="text-white/70 text-sm font-medium">Cor da Etapa</Label>
             <Select value={selectedColor} onValueChange={setSelectedColor}>
-              <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/70">
+              <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70">
                 <SelectValue>
                   {getColorSelected()}
                 </SelectValue>

@@ -130,8 +130,8 @@ export const QuadroNo = memo(function QuadroNo({ id, data, selected }: NodeProps
             rows={2}
           />
         ) : (
-          <span className={`line-clamp-3 break-words ${tamanhoTexto} ${peso} text-white/90`}>
-            {d.texto || <span className="text-white/30">duplo clique</span>}
+          <span className={`line-clamp-3 break-words ${tamanhoTexto} ${peso} text-white`}>
+            {d.texto || <span className="text-white/50">duplo clique</span>}
           </span>
         )}
       </div>

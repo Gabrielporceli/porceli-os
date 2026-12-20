@@ -98,7 +98,7 @@ export function TagsManagementModal({ open, onOpenChange }: TagsManagementModalP
         <div className="overflow-y-auto p-6" style={{ maxHeight: '65vh' }}>
           <div className="space-y-6">
             {/* Create New Tag */}
-          <div className="liquid-glass border-white/[0.05] rounded-2xl p-5 space-y-4">
+          <div className="liquid-glass border-white/[0.06] rounded-2xl p-5 space-y-4">
             <div className="flex items-center justify-between">
               <h4 className="font-semibold text-white">Nova Tag</h4>
               {!isCreating && (
@@ -122,7 +122,7 @@ export function TagsManagementModal({ open, onOpenChange }: TagsManagementModalP
                     value={newTagName}
                     onChange={(e) => setNewTagName(e.target.value)}
                     placeholder="Ex: Cliente VIP"
-                    className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
                   />
                 </div>
                 <div className="space-y-2">
@@ -172,23 +172,23 @@ export function TagsManagementModal({ open, onOpenChange }: TagsManagementModalP
           </div>
 
           {/* Existing Tags */}
-          <div className="liquid-glass border-white/[0.05] rounded-2xl p-5">
+          <div className="liquid-glass border-white/[0.06] rounded-2xl p-5">
             <h4 className="font-semibold text-white mb-4">Tags Existentes</h4>
             {tags.length === 0 ? (
-              <div className="py-8 text-center bg-white/[0.01] border border-dashed border-white/[0.05] rounded-xl">
-                <p className="text-white/40 text-sm">Nenhuma tag criada ainda</p>
+              <div className="py-8 text-center bg-white/[0.03] border border-dashed border-white/[0.06] rounded-xl">
+                <p className="text-white/50 text-sm">Nenhuma tag criada ainda</p>
               </div>
             ) : (
               <div className="grid grid-cols-1 gap-3">
                 {tags.map((tag) => (
-                  <div key={tag.id} className="group flex items-center justify-between p-4 liquid-glass hover:bg-white/[0.02] border border-white/[0.05] rounded-2xl transition-all">
+                  <div key={tag.id} className="group flex items-center justify-between p-4 liquid-glass hover:bg-white/[0.03] border border-white/[0.06] rounded-2xl transition-all">
                     {editingTag?.id === tag.id ? (
                       <div className="flex flex-col gap-4 w-full">
                         <div className="flex items-center gap-3">
                           <Input
                             value={editingTag.name}
                             onChange={(e) => setEditingTag({ ...editingTag, name: e.target.value })}
-                            className="bg-white/[0.05] border-white/[0.1] text-white h-10 rounded-xl"
+                            className="bg-white/[0.06] border-white/10 text-white h-10 rounded-xl"
                             placeholder="Editar nome"
                           />
                         </div>
@@ -205,7 +205,7 @@ export function TagsManagementModal({ open, onOpenChange }: TagsManagementModalP
                             />
                           ))}
                         </div>
-                        <div className="flex gap-2 justify-end pt-2 border-t border-white/5">
+                        <div className="flex gap-2 justify-end pt-2 border-t border-white/[0.06]">
                           <motion.div
                           >
                             <LiquidGlassButton

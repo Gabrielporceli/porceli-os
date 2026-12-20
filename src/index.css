@@ -119,57 +119,57 @@ button:focus-visible,
 }
 
 /*
-  ===== PADRÃO DE COR DE TEXTO (hierarquia de 5 níveis) =====
-  Escala única de brilho pra texto sobre o fundo escuro. Antes o sistema
-  tinha 12+ valores de opacidade soltos (/10 /20 /25 /30 /35 /40 /45 /50 /60
-  /70 /80 /90), o que fazia o mesmo tipo de texto aparecer ora claro demais,
-  ora escuro demais dependendo da tela. Consolidado nestes 5 papéis (passos
-  válidos da escala de opacidade do Tailwind — o modificador /N só gera regra
-  pra 0,5,10,20,25,30,40,50,60,70,75,80,90,95,100):
+  ===== CINZAS DO SISTEMA =====
+  Cores cheias: #121212 (fundo da tela), #2F2D2E (superfície: modal, menu, card)
+  e #F4F4F4 (card claro). Nenhum outro cinza, e nenhum puxando para o azul.
 
-    Título / valor-chave  →  text-white        (100%)  h1-h4, R$, nomes
-    Corpo / leitura       →  text-white/70     (70%)   parágrafos, valores de campo
-    Label / metadado      →  text-white/50     (50%)   labels de form, timestamps
-    Apoio / placeholder   →  text-white/40     (40%)   hints, "opcional", captions
-    Fraco / decorativo    →  text-white/20     (20%)   ícones inativos, empty states
+  Texto sobre o escuro
+    Título / valor        →  text-white
+    Corpo / leitura       →  text-white/70
+    Rótulo / placeholder  →  text-white/50
+    Decorativo            →  text-white/20   ícone inativo; nunca texto que se lê
+  Preenchimento
+    Área dentro do card   →  bg-white/[0.03]
+    Campo e botão         →  bg-white/[0.06]
+    Escolhido / hover     →  bg-white/10
+    Forte                 →  bg-white/20
+  Linha
+    border-white/[0.06] · /10 · /20 · /40 (foco)
 
-  Ao adicionar texto novo, use SEMPRE um destes 5 — não invente opacidades
-  intermediárias. Cores de acento (text-primary roxo, text-destructive
-  vermelho, verde/azul de status) são intencionais e ficam fora desta escala.
+  Não invente opacidades intermediárias. Roxo, vermelho e as cores de status
+  ficam fora desta escala.
 */
 
 /* Porceli Company Theme - Dark Mode with Purple Accents */
 @layer base {
   :root {
-    --background: 240 6% 7%;
-    /* #121212 approximation or direct hex in HSL */
-    --foreground: 0 0% 88%;
-    /* #e1e1e1 */
+    --background: 0 0% 7%;
+    --foreground: 0 0% 100%;
 
-    --card: 240 6% 7%;
-    --card-foreground: 0 0% 88%;
+    --card: 330 2% 18%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 240 6% 7%;
-    --popover-foreground: 0 0% 88%;
+    --popover: 330 2% 18%;
+    --popover-foreground: 0 0% 100%;
 
     --primary: 265 65% 46%;
     /* #6829c0 (Official Standard Purple) */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 0 0% 15%;
+    --secondary: 330 1% 23%;
     --secondary-foreground: 0 0% 100%;
 
-    --muted: 0 0% 15%;
-    --muted-foreground: 0 0% 64%;
+    --muted: 330 1% 23%;
+    --muted-foreground: 330 1% 60%;
 
-    --accent: 0 0% 25%;
+    --accent: 330 1% 27%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 0 0% 25%;
-    --input: 0 0% 15%;
+    --border: 330 1% 23%;
+    --input: 330 1% 23%;
     --ring: 265 65% 46%;
 
     --radius: 1rem;
@@ -196,7 +196,7 @@ button:focus-visible,
 
   body {
     background-color: #121212 !important;
-    color: #e1e1e1 !important;
+    color: #ffffff !important;
     font-family: 'Founders Grotesk', sans-serif;
     overflow-x: hidden;
   }
@@ -210,7 +210,7 @@ button:focus-visible,
   h4,
   h5,
   h6 {
-    color: #eaeaea !important;
+    color: #ffffff !important;
     @apply font-bold;
   }
 
@@ -227,7 +227,7 @@ button:focus-visible,
   }
 
   .liquid-glass-ghost:hover {
-    background: rgba(255, 255, 255, 0.04) !important;
+    background: rgba(255, 255, 255, 0.03) !important;
   }
 
   .gradient-text {
@@ -241,7 +241,7 @@ button:focus-visible,
   }
 
   .glass-premium {
-    background: rgba(10, 10, 10, 0.98);
+    background: rgba(18, 18, 18, 0.98);
     backdrop-filter: blur(40px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
@@ -275,7 +275,7 @@ button:focus-visible,
 
   /* ── Tints ── */
   .btn-glass        { background: rgba(18, 18, 18, 0.50) !important; }
-  .btn-glass:hover  { background: rgba(28, 28, 30, 0.55) !important; }
+  .btn-glass:hover  { background: rgba(28, 28, 28, 0.55) !important; }
 
   .btn-glass-primary,
   .bg-primary:not([role="switch"]):not([data-state]):not(.badge):not(.btn-danger-glass):not(.liquid-glass-ghost),
@@ -305,7 +305,7 @@ button:focus-visible,
      levemente mais opaco para legibilidade, elevação contida. */
   .liquid-glass {
     position: relative;
-    background: rgba(28, 28, 34, 0.28) !important;
+    background: rgba(28, 28, 28, 0.28) !important;
     backdrop-filter: blur(20px) saturate(180%) brightness(1.12) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.12) !important;
     border: none !important;
@@ -365,7 +365,7 @@ button:focus-visible,
     z-index: -2;
     pointer-events: none;
     background-image:
-      linear-gradient(rgba(28, 28, 34, 0.28), rgba(28, 28, 34, 0.28)),
+      linear-gradient(rgba(28, 28, 28, 0.28), rgba(28, 28, 28, 0.28)),
       linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
       url("/app-bg.webp");
     background-repeat: no-repeat;
@@ -551,7 +551,7 @@ button:focus-visible,
   .modal-legivel input::placeholder,
   .modal-legivel textarea::placeholder,
   .modal-legivel button[role="combobox"][data-placeholder] > span {
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.5);
   }
   /* Foco: a borda só clareia (sem cor). A regra acima tem especificidade
      maior que os focus: do Tailwind, então o foco precisa morar aqui. */
@@ -570,7 +570,7 @@ button:focus-visible,
 
   /* Elementos liquid-glass aninhados: mesmo material, bevel mais suave */
   .liquid-glass .liquid-glass {
-    background: rgba(28, 28, 34, 0.26) !important;
+    background: rgba(28, 28, 28, 0.26) !important;
     backdrop-filter: blur(14px) saturate(170%) brightness(1.1) !important;
     -webkit-backdrop-filter: blur(14px) saturate(170%) brightness(1.1) !important;
     border: none !important;
@@ -607,7 +607,7 @@ button:focus-visible,
      especificidade, e quem vem depois vence — vale também aninhado.
      Usado nos mini-cards do Funil de Prospecção. */
   .liquid-glass.shadow-header-btn {
-    background: rgba(255, 255, 255, 0.13) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     border-color: transparent !important;
@@ -645,7 +645,7 @@ button:focus-visible,
   */
   .dc-single {
     position: relative;
-    background: rgba(28, 28, 34, 0.28);
+    background: rgba(28, 28, 28, 0.28);
     backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
     -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
     /* SEM box-shadow aqui: box-shadow calcula pela caixa retangular e não
@@ -706,7 +706,7 @@ button:focus-visible,
     appearance: none;
     border: none;
     background: transparent;
-    color: rgba(255, 255, 255, 0.95);
+    color: rgba(255, 255, 255, 1);
     --glass-reflex-light: 1;
     --glass-reflex-dark: 1;
   }
@@ -724,7 +724,7 @@ button:focus-visible,
        sólido/tingido do botão — reduzido pra ficar "menos branco". */
     --glass-reflex-light: 0.65;
     --glass-reflex-dark: 1;
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgba(255, 255, 255, 0.06);
 
     /* Chrome/Edge refratam via SVG; Safari cai de volta para blur. */
     backdrop-filter: blur(8px) url(#liquid-glass-refraction) saturate(150%);
@@ -753,7 +753,7 @@ button:focus-visible,
      Como o backdrop da pílula só enxergava o fundo chapado do header, um
      fill translúcido equivalente fica visualmente idêntico — sem o bug. */
   .lqg-lens--nav {
-    background-color: rgba(255, 255, 255, 0.13) !important;
+    background-color: rgba(255, 255, 255, 0.1) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
     box-shadow:
@@ -805,7 +805,7 @@ button:focus-visible,
      sem tingir o fundo do card. */
   .status-card {
     position: relative;
-    background-color: rgba(255, 255, 255, 0.05);
+    background-color: rgba(255, 255, 255, 0.06);
     backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
     -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
     box-shadow:
@@ -830,14 +830,14 @@ button:focus-visible,
   }
 
   .sidebar-glass {
-    background: rgba(10, 10, 10, 0.6) !important;
+    background: rgba(18, 18, 18, 0.6) !important;
     backdrop-filter: blur(40px) saturate(1.5) !important;
     -webkit-backdrop-filter: blur(40px) saturate(1.5) !important;
     border-right: 1px solid rgba(255, 255, 255, 0.05) !important;
   }
 
   .active-item-pill {
-    background: rgba(255, 255, 255, 0.05) !important;
+    background: rgba(255, 255, 255, 0.06) !important;
     backdrop-filter: blur(10px) !important;
     border: 1px solid rgba(255, 255, 255, 0.1) !important;
     box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.02) !important;
@@ -896,7 +896,7 @@ button:focus-visible,
   }
 
   .nav-item-dark-pill {
-    background: #1a1a1a !important;
+    background: #2F2D2E !important;
     color: #fff !important;
     border-radius: 9999px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
@@ -977,7 +977,7 @@ button:focus-visible,
 
   .message-bubble.bg-porceli-gray-700:hover,
   div.message-bubble.bg-porceli-gray-700:hover {
-    background-color: #404040 !important;
+    background-color: #2F2D2E !important;
     /* Original gray-700 color */
   }
 
@@ -1000,7 +1000,7 @@ button:focus-visible,
 
   .dashboard-glow:hover {
     transform: translateY(-4px);
-    @apply shadow-[0_20px_40px_-15px_#000000b3] bg-white/[0.05];
+    @apply shadow-[0_20px_40px_-15px_#000000b3] bg-white/[0.06];
     /* border removido daqui — controlado por Tailwind por card para não sobrescrever bordas coloridas */
     z-index: 10;
   }
@@ -1085,7 +1085,7 @@ button:focus-visible,
   }
 
   .dropdown-item:hover {
-    background-color: rgba(255, 255, 255, 0.08) !important;
+    background-color: rgba(255, 255, 255, 0.06) !important;
   }
 
 
@@ -1155,7 +1155,7 @@ button:focus-visible,
 [data-radix-dropdown-menu-item]:focus,
 .dropdown-menu-item:hover,
 .select-item:hover {
-  background: rgba(255, 255, 255, 0.08) !important;
+  background: rgba(255, 255, 255, 0.06) !important;
   backdrop-filter: blur(12px) !important;
   -webkit-backdrop-filter: blur(12px) !important;
   border: 1px solid rgba(255, 255, 255, 0.15) !important;
@@ -1189,7 +1189,7 @@ button:focus-visible,
 [data-radix-select-item]:hover,
 .dropdown-menu-item:hover,
 .select-item:hover {
-  background-color: #525252 !important;
+  background-color: rgba(255, 255, 255, 0.06) !important;
   color: white !important;
 }
 
@@ -1207,12 +1207,12 @@ button:focus-visible,
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.2);
 }
 
 /* Firefox */
@@ -1366,7 +1366,7 @@ button:focus-visible,
 .nota-editor {
   font-size: 0.875rem;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.78);
+  color: rgba(255, 255, 255, 0.7);
   /* Sem isto o navegador desenha o anel de foco padrão em volta do
      contenteditable inteiro ao marcar um checkbox da checklist — a "tarja
      roxa" em volta da nota inteira, não do checkbox. */
@@ -1407,11 +1407,11 @@ button:focus-visible,
   background: rgba(255, 255, 255, 0.03);
   padding: 0.35rem 0.5rem 0.35rem 0.75rem;
   font-style: italic;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.7);
 }
 
 .nota-editor code {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 0.25rem;
   padding: 0.1rem 0.25rem;
   font-size: 0.7rem;
@@ -1473,7 +1473,7 @@ button:focus-visible,
   flex-shrink: 0;
   border-radius: 30%;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.2);
   transition: background-color 250ms ease, transform 250ms cubic-bezier(.34, 1.56, .64, 1);
 }
 .nota-editor ul[data-type="taskList"] input[type="checkbox"]:active, .marca-css:active { transform: scale(1.16); }
@@ -1515,7 +1515,7 @@ button:focus-visible,
 /* Texto de ajuda quando a nota está vazia. */
 .nota-editor p.is-editor-empty:first-child::before {
   content: attr(data-placeholder);
-  color: rgba(255,255,255,0.22);
+  color: rgba(255, 255, 255, 0.5);
   float: left; height: 0; pointer-events: none;
 }
 
@@ -1601,7 +1601,7 @@ button:focus-visible,
   border: none;
   border-radius: 9999px;
   background: transparent;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.7);
   transition: background-color 150ms ease, color 150ms ease, transform 150ms ease;
 }
 .funnel-flow .react-flow__controls-button:hover, .quadro-flow .react-flow__controls-button:hover { background: rgba(255, 255, 255, 0.11); color: #fff; }
@@ -1647,8 +1647,8 @@ button.vidro-vermelho:hover:not(:disabled) {
   display: inline-flex; align-items: center; justify-content: center; gap: .375rem;
   height: 2rem; padding: 0 .875rem; border-radius: 9999px;
   font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: rgba(255, 255, 255, .85);
-  background: rgba(255, 255, 255, .06);
+  color: rgba(255, 255, 255, 1);
+  background: rgba(255, 255, 255, 0.06);
   box-shadow:
     inset 0 0 0 1px rgba(255, 255, 255, .08),
     inset 1.8px 3px 0 -2px rgba(255, 255, 255, .45),
@@ -1671,7 +1671,7 @@ button.vidro-vermelho:hover:not(:disabled) {
 .acao-texto {
   display: inline-flex; align-items: center; gap: .375rem;
   font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
-  color: rgba(255, 255, 255, .5);
+  color: rgba(255, 255, 255, 0.5);
   white-space: nowrap;
   transition: color 200ms ease, transform 150ms ease;
 }
@@ -1682,7 +1682,7 @@ button.vidro-vermelho:hover:not(:disabled) {
 
 /* ── Hover do botão grande neutro: clareia a lente ── */
 .lqg-btn:hover:not(:disabled) .lqg-lens:not(.lqg-lens--primary):not(.lqg-lens--success):not(.lqg-lens--danger) {
-  background-color: rgba(255, 255, 255, .11);
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* ── Logo de carregamento "respirando" ── */
@@ -1721,7 +1721,7 @@ button.vidro-vermelho:hover:not(:disabled) {
   background: transparent;
 }
 .agent-term .xterm .xterm-viewport::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 999px;
 }
 
@@ -1739,7 +1739,7 @@ button.vidro-vermelho:hover:not(:disabled) {
   inset: 4px;
   border-radius: 3px;
   border: 2px solid var(--term-cor, #a78bfa);
-  background: #0b0b0f;
+  background: #121212;
   opacity: 0;
   transform: scale(0.5);
   transition: opacity 0.15s ease, transform 0.15s ease;

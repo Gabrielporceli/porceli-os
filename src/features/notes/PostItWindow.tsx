@@ -146,12 +146,12 @@ export function PostItWindow({
         onPointerUp={soltar}
         onPointerCancel={soltar}
         className={cn(
-          "flex shrink-0 items-center gap-2 border-b border-white/[0.07] px-3.5 py-2.5",
+          "flex shrink-0 items-center gap-2 border-b border-white/[0.06] px-3.5 py-2.5",
           grande && "cursor-grab touch-none active:cursor-grabbing"
         )}
       >
         <span className="h-1.5 w-1.5 shrink-0 rounded-full" style={{ background: cor.fita }} />
-        <span className="flex-1 truncate text-xs font-black tracking-tight text-white/85">
+        <span className="flex-1 truncate text-xs font-black tracking-tight text-white">
           {titulo || "Sem título"}
         </span>
 
@@ -170,7 +170,7 @@ export function PostItWindow({
             onClick={onSincronizar}
             disabled={sincronizando}
             title="Enviar esta nota para o cofre"
-            className="shrink-0 rounded-full p-1.5 text-white/45 transition-colors hover:bg-white/10 hover:text-white/80 disabled:opacity-40"
+            className="shrink-0 rounded-full p-1.5 text-white/50 transition-colors hover:bg-white/10 hover:text-white disabled:opacity-40"
           >
             <Icon as={Refresh} size={14} className={sincronizando ? "animate-spin" : ""} />
           </button>
@@ -180,7 +180,7 @@ export function PostItWindow({
             type="button"
             onClick={onExcluir}
             title="Excluir nota"
-            className="shrink-0 rounded-full p-1.5 text-white/45 transition-colors hover:bg-rose-500/15 hover:text-rose-300"
+            className="shrink-0 rounded-full p-1.5 text-white/50 transition-colors hover:bg-rose-500/15 hover:text-rose-300"
           >
             <Icon as={Trash} size={14} />
           </button>
@@ -189,7 +189,7 @@ export function PostItWindow({
           type="button"
           onClick={onFechar}
           title="Fechar"
-          className="shrink-0 rounded-full p-1.5 text-white/45 transition-colors hover:bg-white/10 hover:text-white"
+          className="shrink-0 rounded-full p-1.5 text-white/50 transition-colors hover:bg-white/10 hover:text-white"
         >
           <Icon as={CloseCircle} size={15} />
         </button>

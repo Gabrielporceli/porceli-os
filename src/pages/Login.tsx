@@ -113,7 +113,7 @@ const Login = () => {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
-                  className="text-porceli-gray-400 text-xs"
+                  className="text-white/50 text-xs"
                 >
                   Faça login para continuar
                 </motion.p>
@@ -131,7 +131,7 @@ const Login = () => {
                   >
                     <div className="relative flex items-center overflow-hidden rounded-lg">
                       <div className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors duration-300 z-10 ${
-                        focusedInput === "email" ? 'text-porceli-purple' : 'text-white/40'
+                        focusedInput === "email" ? 'text-porceli-purple' : 'text-white/50'
                       }`}>
                         <Sms className="w-4 h-4" />
                       </div>
@@ -142,7 +142,7 @@ const Login = () => {
                         onChange={(e) => setEmail(e.target.value)}
                         onFocus={() => setFocusedInput("email")}
                         onBlur={() => setFocusedInput(null)}
-                        className="campo-vidro w-full bg-white/[0.03] border-white/5 focus:border-white/40 focus:bg-white/[0.07] text-white placeholder:text-white/20 h-12 rounded-2xl transition-all duration-300 pl-10 pr-3 focus:shadow-[0_0_20px_rgba(104,41,192,0.1)] outline-none"
+                        className="campo-vidro w-full bg-white/[0.03] border-white/[0.06] focus:border-white/40 focus:bg-white/[0.06] text-white placeholder:text-white/50 h-12 rounded-2xl transition-all duration-300 pl-10 pr-3 focus:shadow-[0_0_20px_rgba(104,41,192,0.1)] outline-none"
                         required
                       />
                     </div>
@@ -157,7 +157,7 @@ const Login = () => {
                   >
                     <div className="relative flex items-center overflow-hidden rounded-lg">
                       <div className={`absolute left-3 top-1/2 -translate-y-1/2 transition-colors duration-300 z-10 ${
-                        focusedInput === "password" ? 'text-porceli-purple' : 'text-white/40'
+                        focusedInput === "password" ? 'text-porceli-purple' : 'text-white/50'
                       }`}>
                         <Lock className="w-4 h-4" />
                       </div>
@@ -168,7 +168,7 @@ const Login = () => {
                         onChange={(e) => setPassword(e.target.value)}
                         onFocus={() => setFocusedInput("password")}
                         onBlur={() => setFocusedInput(null)}
-                        className="campo-vidro w-full bg-white/[0.03] border-white/5 focus:border-white/40 focus:bg-white/[0.07] text-white placeholder:text-white/20 h-12 rounded-2xl transition-all duration-300 pl-10 pr-12 focus:shadow-[0_0_20px_rgba(104,41,192,0.1)] outline-none"
+                        className="campo-vidro w-full bg-white/[0.03] border-white/[0.06] focus:border-white/40 focus:bg-white/[0.06] text-white placeholder:text-white/50 h-12 rounded-2xl transition-all duration-300 pl-10 pr-12 focus:shadow-[0_0_20px_rgba(104,41,192,0.1)] outline-none"
                         required
                       />
                       <button
@@ -177,9 +177,9 @@ const Login = () => {
                         className="absolute right-3 top-1/2 -translate-y-1/2 focus:outline-none z-10"
                       >
                         {showPassword ? (
-                          <Eye className="w-4 h-4 text-white/40 hover:text-porceli-purple transition-colors duration-300" />
+                          <Eye className="w-4 h-4 text-white/50 hover:text-porceli-purple transition-colors duration-300" />
                         ) : (
-                          <EyeSlash className="w-4 h-4 text-white/40 hover:text-porceli-purple transition-colors duration-300" />
+                          <EyeSlash className="w-4 h-4 text-white/50 hover:text-porceli-purple transition-colors duration-300" />
                         )}
                       </button>
                     </div>
@@ -189,8 +189,8 @@ const Login = () => {
                 {/* Remember me */}
                 <div className="flex items-center justify-between pt-1">
                   <div className="flex items-center space-x-3">
-                    <Checkbox id="remember-me" className="[--glass-surface:#101010]" checked={rememberMe} onCheckedChange={(v) => setRememberMe(v === true)} />
-                    <label htmlFor="remember-me" className="text-sm text-porceli-gray-300 cursor-pointer hover:text-white transition-colors duration-200">
+                    <Checkbox id="remember-me" className="[--glass-surface:#121212]" checked={rememberMe} onCheckedChange={(v) => setRememberMe(v === true)} />
+                    <label htmlFor="remember-me" className="text-sm text-white/70 cursor-pointer hover:text-white transition-colors duration-200">
                       Lembrar de mim
                     </label>
                   </div>

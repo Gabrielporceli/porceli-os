@@ -206,7 +206,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                     id="client"
                     value={formData.client}
                     onChange={(e) => handleInputChange('client', e.target.value)}
-                    className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
+                    className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
                     required
                   />
                 </div>
@@ -217,7 +217,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                     id="type"
                     value={formData.type}
                     onChange={(e) => handleInputChange('type', e.target.value)}
-                    className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
+                    className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
                     required
                   />
                 </div>
@@ -234,7 +234,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                       value={formData.monthlyValue}
                       onChange={handleMonthlyValueChange}
                       onBlur={handleMonthlyValueBlur}
-                      className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 pl-9 focus:border-white/40 transition-all text-sm font-bold"
+                      className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 pl-9 focus:border-white/40 transition-all text-sm font-bold"
                       placeholder="0,00"
                       required
                     />
@@ -255,7 +255,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                       else if (val < 1 && e.target.value !== "") handleInputChange('payment_day', "1");
                       else handleInputChange('payment_day', e.target.value);
                     }}
-                    className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
+                    className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none"
                     required
                   />
                 </div>
@@ -269,7 +269,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                   placeholder="https://..."
                   value={formData.contract_url}
                   onChange={(e) => handleInputChange('contract_url', e.target.value)}
-                  className="bg-white/[0.02] border-white/[0.05] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
+                  className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-10 focus:border-white/40 transition-all text-sm"
                 />
               </div>
 
@@ -298,7 +298,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
               <div className="space-y-1.5">
                 <Label htmlFor="status" className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Status do Contrato</Label>
                 <Select value={formData.status} onValueChange={(value) => handleInputChange('status', value)}>
-                  <SelectTrigger className="bg-white/[0.02] border-white/[0.05] h-10 rounded-xl text-white/70 text-sm">
+                  <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-10 rounded-xl text-white/70 text-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -313,7 +313,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
               <div className="space-y-1.5">
                 <Label className="text-white/50 text-[10px] font-bold uppercase tracking-widest ml-1">Tipo de receita</Label>
                 <Select value={formData.category} onValueChange={(value) => handleInputChange('category', value)}>
-                  <SelectTrigger className="bg-white/[0.02] border-white/[0.05] h-10 rounded-xl text-white/70 text-sm">
+                  <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-10 rounded-xl text-white/70 text-sm">
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -325,11 +325,11 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
               </div>
 
               {revisao !== null && (
-                <div className="space-y-2 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
+                <div className="space-y-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
                   <p className="text-[10px] font-black uppercase tracking-widest text-white/50">
                     Parcelamento anterior no Asaas
                   </p>
-                  <p className="text-[11px] text-white/45">
+                  <p className="text-[11px] text-white/50">
                     Ao salvar, o sistema cria um parcelamento novo no Asaas. Os boletos futuros do anterior saem para não ficar duplicado.
                   </p>
                   {revisao.semCodigo ? (
@@ -341,24 +341,24 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
                     revisao.boletos.map((b) => (
                       <div key={b.payment_id} className="flex items-start justify-between gap-3 text-xs">
                         <div className="min-w-0">
-                          <p className={b.ok ? "text-white/80" : "text-white/50"}>{brl(Number(b.value))} · venc. {dataBR(b.dueDate)}</p>
-                          {b.description && <p className="truncate text-white/35">{b.description}</p>}
+                          <p className={b.ok ? "text-white/70" : "text-white/50"}>{brl(Number(b.value))} · venc. {dataBR(b.dueDate)}</p>
+                          {b.description && <p className="truncate text-white/50">{b.description}</p>}
                           {!b.ok && b.motivo && <p className="text-amber-300/80">{b.motivo}</p>}
                         </div>
-                        <span className={b.ok ? "shrink-0 font-bold text-red-400" : "shrink-0 font-bold text-white/40"}>
+                        <span className={b.ok ? "shrink-0 font-bold text-red-400" : "shrink-0 font-bold text-white/50"}>
                           {b.ok ? "Será removido" : "Fica no Asaas"}
                         </span>
                       </div>
                     ))
                   )}
-                  <p className="pt-1 text-[11px] text-white/40">Confira e clique em Salvar para concluir.</p>
+                  <p className="pt-1 text-[11px] text-white/50">Confira e clique em Salvar para concluir.</p>
                 </div>
               )}
             </form>
           </div>
 
           {/* Footer fixo */}
-          <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+          <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
             <motion.div>
               <button type="button" onClick={onClose} className="acao-texto">Cancelar</button>
             </motion.div>

@@ -169,7 +169,7 @@ export function ProjectionChart({ contracts = [], activeContractsCount, financia
                             <div key={String(p.dataKey)} className="flex items-center justify-between gap-1.5">
                               <div className="flex items-center gap-2">
                                 <div className="size-2.5 rounded-sm" style={{ backgroundColor: p.color }} />
-                                <span className="text-xs font-medium text-white/40">Faturamento</span>
+                                <span className="text-xs font-medium text-white/50">Faturamento</span>
                               </div>
                               <span className="text-sm font-semibold text-white">{formatCurrency(p.value as number)}</span>
                             </div>
@@ -203,7 +203,7 @@ export function ProjectionChart({ contracts = [], activeContractsCount, financia
           </ChartContainer>
         ) : (
           <div className="flex flex-col items-center justify-center h-[400px] space-y-4">
-            <div className="w-16 h-16 bg-white/5 rounded-2xl flex items-center justify-center opacity-20">
+            <div className="w-16 h-16 bg-white/[0.06] rounded-2xl flex items-center justify-center opacity-20">
               <TrendUp className="w-8 h-8 text-white" />
             </div>
             <p className="text-white/20 text-sm font-medium">Nenhum dado disponível para exibir</p>

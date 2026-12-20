@@ -30,11 +30,11 @@ export function StatsCard({ title, value, icon: IconCmp, trend, description, cla
       className={cn("animate-premium-in", className)}
       circle={
         <span className="liquid-glass flex h-full w-full items-center justify-center !rounded-full">
-          <Ic size={18} className="relative z-10 text-white/85" />
+          <Ic size={18} className="relative z-10 text-white" />
         </span>
       }
       chip={
-        <span className="min-w-0 truncate text-white/75 text-[11px] font-black uppercase tracking-widest whitespace-nowrap">
+        <span className="min-w-0 truncate text-white/70 text-[11px] font-black uppercase tracking-widest whitespace-nowrap">
           {title}
         </span>
       }
@@ -43,7 +43,7 @@ export function StatsCard({ title, value, icon: IconCmp, trend, description, cla
         <AnimatedValue value={String(value)} />
       </p>
       {description && (
-        <p className="text-white/55 text-xs mt-1 leading-relaxed font-medium">{description}</p>
+        <p className="text-white/50 text-xs mt-1 leading-relaxed font-medium">{description}</p>
       )}
       {trend && (
         <div className="flex items-center mt-2.5">

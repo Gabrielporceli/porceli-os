@@ -26,7 +26,7 @@ export function DeleteExpenseDialog({
         <p className="text-white/70 text-sm leading-relaxed px-6 pb-2">
           Tem certeza que deseja excluir a despesa <span className="text-white font-bold">"{expenseDescription}"</span>? Essa ação não poderá ser desfeita e os dados serão removidos permanentemente.
         </p>
-        <div className="grid grid-cols-2 gap-3 p-6 pt-4 border-t border-white/[0.05] shrink-0">
+        <div className="grid grid-cols-2 gap-3 p-6 pt-4 border-t border-white/[0.06] shrink-0">
           <motion.div 
             className="flex-1"
           >

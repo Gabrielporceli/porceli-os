@@ -16,7 +16,7 @@ const MARGEM = { x: 40, top: 40, bottom: 120 };
 const TAMPA = 1.2;
 const INCHA = 1.18;
 /** Sem borda, é o fundo que mostra a caixa vazia. */
-const VAZIA = "rgba(255,255,255,.16)";
+const VAZIA = "rgba(255,255,255,.2)";
 
 export function MarcaVidro({ marcada, tamanho = 20, className }: { marcada: boolean; tamanho?: number; className?: string }) {
   const raiz = React.useRef<HTMLSpanElement>(null);
@@ -104,7 +104,7 @@ export function MarcaVidro({ marcada, tamanho = 20, className }: { marcada: bool
   return (
     <span ref={raiz} aria-hidden data-theme="dark" className={cn("relative block shrink-0", className)} style={{ width: tamanho, height: tamanho }}>
       {!pronto && (
-        <span className={cn("absolute inset-0 flex items-center justify-center rounded-[30%] transition-colors", marcada ? "bg-[#6829c0]" : "bg-white/[0.16]")}>
+        <span className={cn("absolute inset-0 flex items-center justify-center rounded-[30%] transition-colors", marcada ? "bg-[#6829c0]" : "bg-white/20")}>
           {marcada && (
             <svg viewBox="0 0 20 20" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full"><path d="m4.6 10.4 3.8 3.6 7.4-8" /></svg>
           )}

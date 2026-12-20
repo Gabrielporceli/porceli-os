@@ -65,7 +65,7 @@ export function Palette({ onDragStart }: PaletteProps) {
         type="button"
         onClick={() => setCollapsed(false)}
         title="Mostrar elementos"
-        className="surface-flat no-elevation flex w-10 shrink-0 flex-col items-center rounded-3xl pt-4 text-white/40 hover:text-white"
+        className="surface-flat no-elevation flex w-10 shrink-0 flex-col items-center rounded-3xl pt-4 text-white/50 hover:text-white"
       >
         <SidebarRight size={16} />
       </button>
@@ -75,28 +75,28 @@ export function Palette({ onDragStart }: PaletteProps) {
   return (
     <aside className="surface-flat no-elevation flex w-60 shrink-0 flex-col overflow-hidden rounded-3xl text-white xl:w-72">
       {/* SearchNormal1 + collapse */}
-      <div className="flex items-center gap-2 border-b border-white/5 px-4 py-3">
-        <div className="flex flex-1 items-center gap-2 rounded-full bg-white/[0.04] px-3 py-1.5">
-          <SearchNormal1 size={13} className="shrink-0 text-white/40" />
+      <div className="flex items-center gap-2 border-b border-white/[0.06] px-4 py-3">
+        <div className="flex flex-1 items-center gap-2 rounded-full bg-white/[0.03] px-3 py-1.5">
+          <SearchNormal1 size={13} className="shrink-0 text-white/50" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Buscar…"
-            className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/40"
+            className="w-full bg-transparent text-sm text-white outline-none placeholder:text-white/50"
           />
         </div>
         <button
           type="button"
           onClick={() => setCollapsed(true)}
           title="Recolher painel"
-          className="shrink-0 text-white/40 hover:text-white"
+          className="shrink-0 text-white/50 hover:text-white"
         >
           <SidebarLeft size={15} />
         </button>
       </div>
 
       {/* Pill-segmented tabs */}
-      <div className="border-b border-white/5 p-2">
+      <div className="border-b border-white/[0.06] p-2">
         <PillTabs
           fill
           items={TABS.map((x) => ({ value: x.id, label: x.label }))}
@@ -128,9 +128,9 @@ export function Palette({ onDragStart }: PaletteProps) {
               draggable
               onDragStart={(e) => onDragStart(e, payloadFor(tab, 'custom'))}
               title="Card personalizado com todas as métricas"
-              className="flex w-16 cursor-grab flex-col items-center gap-1 rounded-lg p-1 hover:bg-white/5 active:cursor-grabbing"
+              className="flex w-16 cursor-grab flex-col items-center gap-1 rounded-lg p-1 hover:bg-white/[0.06] active:cursor-grabbing"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed border-white/20 text-white/40">
+              <span className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-dashed border-white/20 text-white/50">
                 <Add size={18} />
               </span>
               <span className="w-full truncate text-center text-[9px] leading-tight text-white/50">Criar</span>
@@ -141,9 +141,9 @@ export function Palette({ onDragStart }: PaletteProps) {
           <Section title="Ferramentas">
             <div className="flex flex-wrap gap-1.5">
               <ToolChip icon={Stickynote} label="Nota" className="bg-amber-300/15 text-amber-200" onDragStart={(e) => onDragStart(e, { type: 'noteNode' })} />
-              <ToolChip icon={ImageIcon} label="Imagem" className="bg-white/[0.06] text-white/80" onDragStart={(e) => onDragStart(e, { type: 'imageNode' })} />
-              <ToolChip icon={Chart} label="Forecast" className="bg-primary/25 text-white/90" onDragStart={(e) => onDragStart(e, { type: 'forecastNode' })} />
-              <ToolChip icon={Filter} label="Funil" className="bg-primary/25 text-white/90" onDragStart={(e) => onDragStart(e, { type: 'funnelChartNode' })} />
+              <ToolChip icon={ImageIcon} label="Imagem" className="bg-white/[0.06] text-white/70" onDragStart={(e) => onDragStart(e, { type: 'imageNode' })} />
+              <ToolChip icon={Chart} label="Forecast" className="bg-primary/25 text-white" onDragStart={(e) => onDragStart(e, { type: 'forecastNode' })} />
+              <ToolChip icon={Filter} label="Funil" className="bg-primary/25 text-white" onDragStart={(e) => onDragStart(e, { type: 'funnelChartNode' })} />
             </div>
           </Section>
         </div>
@@ -155,7 +155,7 @@ export function Palette({ onDragStart }: PaletteProps) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="mb-4">
-      <p className="mb-2 border-b border-white/5 pb-1 text-[11px] font-semibold text-white/40">{title}</p>
+      <p className="mb-2 border-b border-white/[0.06] pb-1 text-[11px] font-semibold text-white/50">{title}</p>
       {children}
     </div>
   );
@@ -178,7 +178,7 @@ function Grid({
           draggable
           onDragStart={(e) => onDragStart(e, payloadFor(category, variant.id))}
           title={variant.label}
-          className="flex w-16 cursor-grab flex-col items-center gap-1 rounded-lg p-1 hover:bg-white/5 active:cursor-grabbing"
+          className="flex w-16 cursor-grab flex-col items-center gap-1 rounded-lg p-1 hover:bg-white/[0.06] active:cursor-grabbing"
         >
           <ElementIcon category={category} variant={variant} size={44} />
           <span className="w-full truncate text-center text-[9px] leading-tight text-white/50">{variant.label}</span>

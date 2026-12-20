@@ -33,7 +33,7 @@ function Botao({ titulo, ativo, onClick, children }: {
       onMouseDown={(e) => { e.preventDefault(); onClick(); }}
       className={
         "flex h-7 items-center gap-1.5 rounded-lg px-2 text-[11px] font-semibold transition-colors " +
-        (ativo ? "bg-white/15 text-white" : "text-white/50 hover:bg-white/10 hover:text-white")
+        (ativo ? "bg-white/20 text-white" : "text-white/50 hover:bg-white/10 hover:text-white")
       }
     >
       {children}
@@ -53,7 +53,7 @@ function Barra({ editor }: { editor: Editor }) {
   const c = () => editor.chain().focus();
 
   return (
-    <div className="mb-2 flex flex-wrap items-center gap-1 border-b border-white/[0.07] pb-2">
+    <div className="mb-2 flex flex-wrap items-center gap-1 border-b border-white/[0.06] pb-2">
       <Botao titulo="Citação" ativo={emCitacao} onClick={() => c().toggleBlockquote().run()}>
         <Quote size={13} /> Citação
       </Botao>

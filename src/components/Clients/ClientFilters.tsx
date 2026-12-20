@@ -90,24 +90,24 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
       {/* Filters Panel - Slide from right */}
       <div className="fixed inset-y-0 right-0 z-[1000000] w-full max-w-md p-4 flex animate-slide-in-right">
         <LiquidGlass
-          className="modal-legivel h-full w-full shadow-2xl border-l border-white/[0.05] flex flex-col overflow-hidden !rounded-3xl"
+          className="modal-legivel h-full w-full shadow-2xl border-l border-white/[0.06] flex flex-col overflow-hidden !rounded-3xl"
           refraction={false}
           material="surface-modal"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Header */}
-          <div className="flex items-center justify-between p-6 border-b border-white/[0.05]">
+          <div className="flex items-center justify-between p-6 border-b border-white/[0.06]">
             <div className="flex items-center gap-3">
               <div>
                 <h2 className="text-2xl font-bold text-white tracking-tight">Filtros</h2>
-                <p className="text-white/40 text-sm">Refine a visualização dos clientes</p>
+                <p className="text-white/50 text-sm">Refine a visualização dos clientes</p>
               </div>
             </div>
             <Button
               onClick={onClose}
               variant="ghost"
               size="icon"
-              className="text-white/40 hover:text-white hover:bg-white/10 rounded-xl transition-colors"
+              className="text-white/50 hover:text-white hover:bg-white/10 rounded-xl transition-colors"
             >
               <X className="w-5 h-5" />
             </Button>
@@ -149,7 +149,7 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
             <div className="space-y-10">
               {/* Nome da Empresa */}
               <div className="space-y-4">
-                <h3 className="text-[11px] font-black text-white/40 uppercase tracking-[0.2em] border-b border-white/[0.05] pb-2">
+                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-[0.2em] border-b border-white/[0.06] pb-2">
                   Empresa
                 </h3>
                 <div className="space-y-2">
@@ -159,14 +159,14 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
                     placeholder="Buscar por nome..."
                     value={localFilters.location}
                     onChange={(e) => setLocalFilters(prev => ({ ...prev, location: e.target.value }))}
-                    className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+                    className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
                   />
                 </div>
               </div>
 
               {/* Status */}
               <div className="space-y-4">
-                <h3 className="text-[11px] font-black text-white/40 uppercase tracking-[0.2em] border-b border-white/[0.05] pb-2">
+                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-[0.2em] border-b border-white/[0.06] pb-2">
                   Status do Cliente
                 </h3>
                 <div className="grid grid-cols-1 gap-3">
@@ -177,7 +177,7 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
                         "flex items-center space-x-3 p-3 rounded-xl border transition-all cursor-pointer",
                         localFilters.status.includes(status)
                           ? "vidro-roxo text-white"
-                          : "liquid-glass border-white/[0.05] hover:border-white/10"
+                          : "liquid-glass border-white/[0.06] hover:border-white/10"
                       )}
                       onClick={() => handleStatusChange(status, !localFilters.status.includes(status))}
                     >
@@ -199,12 +199,12 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
 
               {/* Tipo de Plano */}
               <div className="space-y-4">
-                <h3 className="text-[11px] font-black text-white/40 uppercase tracking-[0.2em] border-b border-white/[0.05] pb-2">
+                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-[0.2em] border-b border-white/[0.06] pb-2">
                   Tipo de Plano
                 </h3>
                 <div className="grid grid-cols-1 gap-3">
                   {plansLoading ? (
-                    <div className="text-white/40">Carregando planos...</div>
+                    <div className="text-white/50">Carregando planos...</div>
                   ) : (
                     planOptions.map((plan) => (
                       <div 
@@ -213,7 +213,7 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
                           "flex items-center space-x-3 p-3 rounded-xl border transition-all cursor-pointer",
                           localFilters.plan.includes(plan)
                             ? "vidro-roxo text-white"
-                            : "liquid-glass border-white/[0.05] hover:border-white/10"
+                            : "liquid-glass border-white/[0.06] hover:border-white/10"
                         )}
                         onClick={() => handlePlanChange(plan, !localFilters.plan.includes(plan))}
                       >
@@ -236,7 +236,7 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
 
               {/* Período do Fim de Contrato */}
               <div className="space-y-4">
-                <h3 className="text-[11px] font-black text-white/40 uppercase tracking-[0.2em] border-b border-white/[0.05] pb-2">
+                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-[0.2em] border-b border-white/[0.06] pb-2">
                   Vencimento de Contrato
                 </h3>
                 <div className="grid grid-cols-1 gap-4">
@@ -274,7 +274,7 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
           </div>
 
           {/* Botões */}
-          <div className="p-6 border-t border-white/[0.05]">
+          <div className="p-6 border-t border-white/[0.06]">
             <div className="flex gap-4">
               <motion.div className="flex-1">
                 <Button

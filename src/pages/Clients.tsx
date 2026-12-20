@@ -203,16 +203,16 @@ export default function Clients() {
   if (isLoading) {
     return (
       <div className="space-y-6 md:space-y-8 animate-fade-in">
-        <div className="h-8 bg-Porceli-gray-700 rounded animate-pulse" />
-        <div className="h-12 bg-Porceli-gray-700 rounded animate-pulse" />
+        <div className="h-8 bg-white/[0.06] rounded animate-pulse" />
+        <div className="h-12 bg-white/[0.06] rounded animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-24 bg-Porceli-gray-700 rounded animate-pulse" />
+            <div key={i} className="h-24 bg-white/[0.06] rounded animate-pulse" />
           ))}
         </div>
         <div className="space-y-4">
           {[...Array(5)].map((_, i) => (
-            <div key={i} className="h-20 bg-Porceli-gray-700 rounded animate-pulse" />
+            <div key={i} className="h-20 bg-white/[0.06] rounded animate-pulse" />
           ))}
         </div>
       </div>
@@ -247,7 +247,7 @@ export default function Clients() {
       <div className="surface-flat order-last hidden p-5 md:order-none md:block">
         <div className="flex items-center gap-2 mb-3">
           <span className="text-white font-semibold text-sm">Mapa de Clientes</span>
-          <span className="text-xs text-white/40 bg-white/5 px-2 py-0.5 rounded-full">
+          <span className="text-xs text-white/50 bg-white/[0.06] px-2 py-0.5 rounded-full">
             {clients.filter((c: any) => c.latitude && c.longitude).length} no mapa
           </span>
         </div>

@@ -94,7 +94,7 @@ function Tool({
         active
           ? 'bg-[#6829c0] text-white'
           : danger
-            ? 'text-white/60 hover:bg-red-500 hover:text-white'
+            ? 'text-white/70 hover:bg-red-500 hover:text-white'
             : 'text-white/50 hover:bg-white/10 hover:text-white'
       }`}
     >

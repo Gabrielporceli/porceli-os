@@ -27,8 +27,8 @@ import { Input } from "@/components/ui/input";
 // rótulo 11px em maiúsculas a 70%, campo com fundo 6%, borda 12%; no foco a borda só clareia.
 const ROTULO_FORM = "text-[11px] font-bold uppercase tracking-widest text-white/70";
 // "Nunca" é o campo sem escolha: mesma cor dos placeholders.
-const VALOR_VAZIO = "[&>span]:text-white/40";
-const CAMPO_FORM = "h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white placeholder:text-white/40 transition-colors focus:border-white/25";
+const VALOR_VAZIO = "[&>span]:text-white/50";
+const CAMPO_FORM = "h-10 rounded-xl bg-white/[0.06] border-white/10 text-sm text-white placeholder:text-white/50 transition-colors focus:border-white/20";
 import { Switch } from "@/components/ui/switch";
 import { ChecklistTarefa, ProximoItemChecklist } from "@/components/Calendar/ChecklistTarefa";
 import { carregarChecklists, definirChecklist } from "@/components/Calendar/checklistStore";
@@ -77,11 +77,11 @@ interface NotionTask {
 }
 
 const TASK_COLORS: Record<string, string> = {
-  purple: "bg-primary/20 text-white/90",
-  blue:   "bg-blue-500/20 text-white/90",
-  green:  "bg-green-500/20 text-white/90",
-  orange: "bg-orange-500/20 text-white/90",
-  pink:   "bg-pink-500/20 text-white/90",
+  purple: "bg-primary/20 text-white",
+  blue:   "bg-blue-500/20 text-white",
+  green:  "bg-green-500/20 text-white",
+  orange: "bg-orange-500/20 text-white",
+  pink:   "bg-pink-500/20 text-white",
 };
 
 const RECURRENCE_LABELS: Record<"daily" | "weekly" | "biweekly" | "monthly", string> = {
@@ -104,14 +104,14 @@ const toDateKey = (y: number, m: number, d: number) =>
   `${y}-${String(m + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
 
 const EVENT_COLORS: Record<string, string> = {
-  "1": "bg-blue-500/20 text-white/90",
-  "2": "bg-green-500/20 text-white/90",
-  "3": "bg-purple-500/20 text-white/90",
-  "4": "bg-pink-500/20 text-white/90",
-  "5": "bg-yellow-500/20 text-white/90",
-  "6": "bg-orange-500/20 text-white/90",
-  "7": "bg-cyan-500/20 text-white/90",
-  default: "bg-primary/20 text-white/90",
+  "1": "bg-blue-500/20 text-white",
+  "2": "bg-green-500/20 text-white",
+  "3": "bg-purple-500/20 text-white",
+  "4": "bg-pink-500/20 text-white",
+  "5": "bg-yellow-500/20 text-white",
+  "6": "bg-orange-500/20 text-white",
+  "7": "bg-cyan-500/20 text-white",
+  default: "bg-primary/20 text-white",
 };
 
 const MONTHS = [
@@ -1130,10 +1130,10 @@ export default function Calendar() {
 
       {/* Painel lateral — Atividades do dia (navegável) */}
       <aside className="flex w-full shrink-0 flex-col overflow-hidden rounded-3xl surface-flat lg:w-[340px]">
-        <div className="p-5 border-b border-white/5 shrink-0 flex items-center justify-between gap-3">
+        <div className="p-5 border-b border-white/[0.06] shrink-0 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h3 className="text-lg font-semibold text-white tracking-tight">{panelLabel}</h3>
-            <p className="text-white/65 text-xs mt-0.5 truncate first-letter:uppercase">
+            <p className="text-white/70 text-xs mt-0.5 truncate first-letter:uppercase">
               {panelDate.toLocaleDateString('pt-BR', { weekday: 'long', day: '2-digit', month: 'long' })}
             </p>
           </div>
@@ -1145,7 +1145,7 @@ export default function Calendar() {
                 title={isDayLocked(panelDate.getDate()) ? "Destrancar dia" : "Trancar dia"}
                 className={cn(
                   "w-8 h-8 rounded-lg flex items-center justify-center transition-colors",
-                  isDayLocked(panelDate.getDate()) ? "bg-red-500/20 text-red-300" : "text-white/65 hover:text-white hover:bg-white/10",
+                  isDayLocked(panelDate.getDate()) ? "bg-red-500/20 text-red-300" : "text-white/70 hover:text-white hover:bg-white/10",
                 )}
               >
                 {isDayLocked(panelDate.getDate()) ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
@@ -1154,21 +1154,21 @@ export default function Calendar() {
             <button
               onClick={() => shiftPanelDay(-1)}
               title="Dia anterior"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
             >
               <ArrowLeft2 className="w-4 h-4" />
             </button>
             <button
               onClick={() => setPanelDate(new Date())}
               title="Hoje"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
             >
               <CalendarIcon className="w-4 h-4" />
             </button>
             <button
               onClick={() => shiftPanelDay(1)}
               title="Próximo dia"
-              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/65 hover:text-white hover:bg-white/10 transition-colors"
+              className="w-8 h-8 rounded-lg flex items-center justify-center text-white/70 hover:text-white hover:bg-white/10 transition-colors"
             >
               <ArrowRight2 className="w-4 h-4" />
             </button>
@@ -1199,7 +1199,7 @@ export default function Calendar() {
                     {st !== 'pending' && (
                       <span className={cn(
                         "shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full",
-                        st === 'done' ? "bg-green-500/20 text-white/90" : "bg-blue-500/20 text-white/90"
+                        st === 'done' ? "bg-green-500/20 text-white" : "bg-blue-500/20 text-white"
                       )}>
                         {st === 'done' ? 'Concluído' : 'Andamento'}
                       </span>
@@ -1219,7 +1219,7 @@ export default function Calendar() {
                   <div className="mt-3 h-1 rounded-full bg-white/10 overflow-hidden">
                     <div className={cn(
                       "h-full rounded-full",
-                      st === 'done' ? "w-full bg-green-400" : st === 'ongoing' ? "w-1/2 bg-blue-400" : "w-1/4 bg-white/30"
+                      st === 'done' ? "w-full bg-green-400" : st === 'ongoing' ? "w-1/2 bg-blue-400" : "w-1/4 bg-white/20"
                     )} />
                   </div>
                 </div>
@@ -1247,7 +1247,7 @@ export default function Calendar() {
               partes (lista e formulário) NÃO rolam cada uma no seu quadradinho:
               o corpo todo rola junto, uma coluna só. A rolagem própria de cada
               lado só vale a partir de md. */}
-          <div className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden border-t border-white/[0.05]">
+          <div className="flex flex-col md:flex-row flex-1 min-h-0 overflow-y-auto md:overflow-hidden border-t border-white/[0.06]">
             <style>{`
               .custom-scrollbar::-webkit-scrollbar {
                 width: 6px;
@@ -1278,7 +1278,7 @@ export default function Calendar() {
             <div
               ref={dayModalListRef}
               onScroll={updateDayModalFade}
-              className="shrink-0 md:shrink md:flex-1 md:min-h-0 md:overflow-y-auto custom-scrollbar scrollbar-hide p-4 md:p-5 border-b md:border-b-0 md:border-r border-white/[0.05]"
+              className="shrink-0 md:shrink md:flex-1 md:min-h-0 md:overflow-y-auto custom-scrollbar scrollbar-hide p-4 md:p-5 border-b md:border-b-0 md:border-r border-white/[0.06]"
               style={edgeFadeStyle(dayModalFade)}
             >
               <div>
@@ -1395,11 +1395,11 @@ export default function Calendar() {
 
               return (
                 <>
-                <p className="mb-3 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40">
+                <p className="mb-3 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
                   A fazer · {pendentes.length}
                 </p>
                 {pendentes.length === 0 && (
-                  <p className="mb-2 flex items-center gap-2 rounded-xl border border-white/[0.05] bg-white/[0.02] px-4 py-3 text-sm text-white/55">
+                  <p className="mb-2 flex items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3 text-sm text-white/50">
                     <TickCircle size={16} variant="Bold" className="text-green-400" /> Tudo feito por hoje.
                   </p>
                 )}
@@ -1448,7 +1448,7 @@ export default function Calendar() {
                         onClick={(e) => { e.stopPropagation(); abrirEdicao(); }}
                         className="liquid-glass flex h-full w-full items-center justify-center !rounded-full transition-transform hover:scale-105 active:scale-95"
                       >
-                        <Edit className="relative z-10 w-[18px] h-[18px] text-white/85" />
+                        <Edit className="relative z-10 w-[18px] h-[18px] text-white" />
                       </button>
                     }
                     chip={
@@ -1456,7 +1456,7 @@ export default function Calendar() {
                         <div
                           {...prov.dragHandleProps}
                           onClick={(e) => e.stopPropagation()}
-                          className="-ml-1 flex shrink-0 items-center text-white/35 hover:text-white/70 cursor-grab active:cursor-grabbing transition-colors"
+                          className="-ml-1 flex shrink-0 items-center text-white/50 hover:text-white/70 cursor-grab active:cursor-grabbing transition-colors"
                           title="Arraste para reordenar"
                         >
                           <GripVertical className="w-4 h-4" />
@@ -1464,10 +1464,10 @@ export default function Calendar() {
                         <span
                           className={cn(
                             "h-2 w-2 shrink-0 rounded-full",
-                            cardStatus === 'done' ? "bg-green-400" : cardStatus === 'ongoing' ? "bg-blue-400" : "bg-white/35"
+                            cardStatus === 'done' ? "bg-green-400" : cardStatus === 'ongoing' ? "bg-blue-400" : "bg-white/20"
                           )}
                         />
-                        <span className="truncate text-[11px] font-black uppercase tracking-widest text-white/75">
+                        <span className="truncate text-[11px] font-black uppercase tracking-widest text-white/70">
                           {cardStatus === 'done' ? 'Concluído' : cardStatus === 'ongoing' ? 'Em andamento' : 'Pendente'}
                         </span>
                       </div>
@@ -1501,7 +1501,7 @@ export default function Calendar() {
                       {nomeCliente && (
                         <div className="flex min-w-0 items-center gap-1.5">
                           <Tag className="w-3.5 h-3.5 flex-shrink-0 text-white/50" />
-                          <span className="truncate max-w-[220px] text-xs font-semibold text-white/80">{nomeCliente}</span>
+                          <span className="truncate max-w-[220px] text-xs font-semibold text-white/70">{nomeCliente}</span>
                         </div>
                       )}
                     </div>
@@ -1523,7 +1523,7 @@ export default function Calendar() {
                     <button
                       type="button"
                       onClick={() => setMostrarConcluidas((v) => !v)}
-                      className="flex w-full items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/40 transition-colors hover:text-white/70"
+                      className="flex w-full items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white/70"
                     >
                       Concluídas · {concluidos.length}
                       <ArrowDown2 size={12} className={cn("transition-transform duration-300", !mostrarConcluidas && "-rotate-90")} />
@@ -1549,14 +1549,14 @@ export default function Calendar() {
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.25, ease: "easeOut", delay: 0.05 + n * 0.045 }}
                               onClick={() => { setEditingItem(item); setIsEditActivityModalOpen(true); }}
-                              className="flex w-full items-center gap-3 rounded-xl border border-white/[0.04] bg-white/[0.02] px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.05]"
+                              className="flex w-full items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.06]"
                             >
                               <TickCircle size={16} variant="Bold" className="shrink-0 text-green-400/80" />
                               <span className="min-w-0 flex-1 truncate text-sm text-white/50 line-through decoration-white/20">{item.title}</span>
                               {item.time && !(item as any).isAllDay && (
-                                <span className="shrink-0 text-[11px] font-semibold text-white/35">{formatTime(item.time)}</span>
+                                <span className="shrink-0 text-[11px] font-semibold text-white/50">{formatTime(item.time)}</span>
                               )}
-                              {cliente && <span className="max-w-[130px] shrink-0 truncate text-[11px] font-semibold text-white/35">{cliente}</span>}
+                              {cliente && <span className="max-w-[130px] shrink-0 truncate text-[11px] font-semibold text-white/50">{cliente}</span>}
                             </motion.button>
                           );
                         })}
@@ -1617,7 +1617,7 @@ export default function Calendar() {
                   <div className="space-y-1.5">
                     <Label className={ROTULO_FORM}>Repetir</Label>
                     <Select value={recurrenceType || "none"} onValueChange={(val) => setRecurrenceType(val === "none" ? "" as any : val as any)}>
-                      <SelectTrigger className={cn("w-full h-10 rounded-xl bg-white/[0.06] border-white/[0.12] text-sm text-white transition-colors focus:border-white/25 data-[state=open]:border-white/25", !recurrenceType && VALOR_VAZIO)}>
+                      <SelectTrigger className={cn("w-full h-10 rounded-xl bg-white/[0.06] border-white/10 text-sm text-white transition-colors focus:border-white/20 data-[state=open]:border-white/20", !recurrenceType && VALOR_VAZIO)}>
                         <SelectValue />
                       </SelectTrigger>
                       <SelectContent>
@@ -1682,49 +1682,49 @@ export default function Calendar() {
             </DialogTitle>
           }
         >
-          <DialogDescription className="px-5 pt-1 text-white/60">
+          <DialogDescription className="px-5 pt-1 text-white/70">
             Preencha os detalhes da nova atividade
           </DialogDescription>
           <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Título</label>
+              <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Título</label>
               <input 
                 type="text"
                 placeholder="Ex: Reunião com Cliente"
                 value={newEventTitle}
                 onChange={(e) => setNewEventTitle(e.target.value)}
-                className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/20 h-10 rounded-xl px-4 transition-all outline-none"
+                className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-10 rounded-xl px-4 transition-all outline-none"
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Cliente</label>
+              <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Cliente</label>
               <input 
                 type="text"
                 placeholder="Nome do cliente"
                 value={newEventClient}
                 onChange={(e) => setNewEventClient(e.target.value)}
-                className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/20 h-10 rounded-xl px-4 transition-all outline-none"
+                className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-10 rounded-xl px-4 transition-all outline-none"
               />
             </div>
 
             {!createMeetLink && (
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Checklist (opcional)</label>
+                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Checklist (opcional)</label>
                 <EditorChecklist itens={newEventChecklist} onChange={setNewEventChecklist} />
               </div>
             )}
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Data</label>
+                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Data</label>
                 <DatePicker className="h-10" 
                   date={newEventDate ? new Date(newEventDate + 'T12:00:00') : undefined}
                   setDate={(date) => setNewEventDate(date ? format(date, "yyyy-MM-dd") : "")}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Horário</label>
+                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Horário</label>
                 <TimePicker 
                   value={newEventTime}
                   onChange={setNewEventTime}
@@ -1733,7 +1733,7 @@ export default function Calendar() {
             </div>
 
             <div className="space-y-1 p-3 bg-white/[0.03] rounded-xl mt-1">
-               <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Recorrencia</label>
+               <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Recorrencia</label>
                <Select
                  value={recurrenceType || "none"}
                  onValueChange={(val) => {
@@ -1741,7 +1741,7 @@ export default function Calendar() {
                    setRecurrenceType(type as any);
                  }}
                >
-                 <SelectTrigger className={cn("w-full bg-white/[0.03] border-white/[0.08] text-white/70 h-9", !recurrenceType && VALOR_VAZIO)}>
+                 <SelectTrigger className={cn("w-full bg-white/[0.03] border-white/[0.06] text-white/70 h-9", !recurrenceType && VALOR_VAZIO)}>
                    <SelectValue placeholder="Selecione a recorrência" />
                  </SelectTrigger>
                  <SelectContent>
@@ -1754,10 +1754,10 @@ export default function Calendar() {
                </Select>
             </div>
 
-            <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.05] rounded-xl mt-1">
+            <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.06] rounded-xl mt-1">
               <div className="space-y-0.5">
-                <Label className="text-xs font-bold text-white/40 uppercase tracking-wider cursor-pointer" onClick={() => setCreateMeetLink(!createMeetLink)}>Google Meet / Call</Label>
-                <p className="text-white/40 text-[11px] text-balance mt-0.5">
+                <Label className="text-xs font-bold text-white/50 uppercase tracking-wider cursor-pointer" onClick={() => setCreateMeetLink(!createMeetLink)}>Google Meet / Call</Label>
+                <p className="text-white/50 text-[11px] text-balance mt-0.5">
                   {createMeetLink ? "Será criado um evento com Call no Meet." : "Será criada uma linha no Notion."}
                 </p>
               </div>
@@ -1768,7 +1768,7 @@ export default function Calendar() {
             </div>
 
           </div>
-          <div className="flex items-center justify-end gap-6 px-5 py-4 border-t border-white/[0.05] shrink-0">
+          <div className="flex items-center justify-end gap-6 px-5 py-4 border-t border-white/[0.06] shrink-0">
               <motion.div 
               >
                 <button type="button" onClick={() => setIsCreateModalOpen(false)} className="acao-texto">Cancelar</button>
@@ -1805,31 +1805,31 @@ export default function Calendar() {
             </DialogTitle>
           }
         >
-          <DialogDescription className="px-5 pt-1 text-white/60">
+          <DialogDescription className="px-5 pt-1 text-white/70">
             Altere os detalhes desta atividade
           </DialogDescription>
           
           <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Título</label>
+              <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Título</label>
               <input 
                 type="text"
                 value={editTitle}
                 onChange={(e) => setEditTitle(e.target.value)}
-                className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/20 h-10 rounded-xl px-4 transition-all outline-none"
+                className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-10 rounded-xl px-4 transition-all outline-none"
               />
             </div>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Data</label>
+                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Data</label>
                 <DatePicker className="h-10" 
                   date={editDate}
                   setDate={setEditDate}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Horário</label>
+                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Horário</label>
                 <TimePicker
                   value={editTime}
                   onChange={setEditTime}
@@ -1840,19 +1840,19 @@ export default function Calendar() {
             {editingItem?.type === 'notion' && (
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Cliente</label>
+                  <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Cliente</label>
                   <input
                     type="text"
                     value={editClient}
                     onChange={(e) => setEditClient(e.target.value)}
                     placeholder="Nome do cliente"
-                    className="w-full bg-white/[0.03] border border-white/[0.08] focus:border-white/40 text-white placeholder:text-white/20 h-10 rounded-xl px-4 transition-all outline-none"
+                    className="w-full bg-white/[0.03] border border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-10 rounded-xl px-4 transition-all outline-none"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Recorrência</label>
+                  <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Recorrência</label>
                   <Select value={editRecurrence || "none"} onValueChange={(val) => setEditRecurrence(val === "none" ? "" : val as any)}>
-                    <SelectTrigger className={cn("w-full bg-white/[0.03] border-white/[0.08] text-white/70 h-10 text-sm", !editRecurrence && VALOR_VAZIO)}>
+                    <SelectTrigger className={cn("w-full bg-white/[0.03] border-white/[0.06] text-white/70 h-10 text-sm", !editRecurrence && VALOR_VAZIO)}>
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent>
@@ -1871,7 +1871,7 @@ export default function Calendar() {
 
             {(editingItem?.type === 'notion' || editingItem?.type === 'crm') && (
                <div className="space-y-2 pt-1">
-                 <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Status da Atividade</label>
+                 <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Status da Atividade</label>
                  <div className="grid grid-cols-2 gap-3 w-full">
                    <motion.div
                      className="w-full"
@@ -1911,7 +1911,7 @@ export default function Calendar() {
             )}
 
           </div>
-          <div className="flex items-center justify-between gap-6 px-5 py-4 border-t border-white/[0.05] shrink-0">
+          <div className="flex items-center justify-between gap-6 px-5 py-4 border-t border-white/[0.06] shrink-0">
               <button
                 type="button"
                 onClick={handleDeleteActivity}

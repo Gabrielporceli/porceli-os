@@ -58,17 +58,17 @@ export function DeleteLeadDialog({
 
           {lead && (
             <div className="space-y-3">
-              <h4 className="text-[10px] font-black uppercase tracking-widest text-white/40 ml-1">
+              <h4 className="text-[10px] font-black uppercase tracking-widest text-white/50 ml-1">
                 Dados do Lead
               </h4>
-              <div className="bg-white/[0.02] border border-white/5 rounded-xl p-4 space-y-3">
+              <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 space-y-3">
                 <div className="flex items-start gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-Porceli-purple/10 flex items-center justify-center border border-Porceli-purple/20">
-                    <Profile2User className="w-5 h-5 text-Porceli-purple" />
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
+                    <Profile2User className="w-5 h-5 text-primary" />
                   </div>
                   <div className="min-w-0">
                     <p className="text-white font-bold text-base truncate">{lead.name}</p>
-                    <p className="text-white/40 text-sm truncate">{lead.company}</p>
+                    <p className="text-white/50 text-sm truncate">{lead.company}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 pt-1">
@@ -90,7 +90,7 @@ export function DeleteLeadDialog({
           )}
         </div>
 
-        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
           <motion.div
           >
             <button type="button" onClick={onClose} disabled={isDeleting} className="acao-texto">Cancelar</button>

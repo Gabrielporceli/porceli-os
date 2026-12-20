@@ -102,9 +102,9 @@ function Linha({
         onClick={onClick}
         className="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5 text-left text-[13px]"
       >
-        <Icon as={Folder2} size={recuo ? 12 : 13} className="shrink-0 text-white/35" />
+        <Icon as={Folder2} size={recuo ? 12 : 13} className="shrink-0 text-white/50" />
         <span className={cn("flex-1 truncate", selecionada ? "text-white" : "text-white/70")}>{nome}</span>
-        <span className={cn("shrink-0 text-[10px] text-white/30", onExcluir && "group-hover:hidden")}>{total}</span>
+        <span className={cn("shrink-0 text-[10px] text-white/50", onExcluir && "group-hover:hidden")}>{total}</span>
       </button>
       {onExcluir && (
         <button
@@ -112,7 +112,7 @@ function Linha({
           onClick={onExcluir}
           title={`Excluir pasta ${nome}`}
           aria-label={`Excluir pasta ${nome}`}
-          className="mr-1 hidden shrink-0 rounded-lg p-1 text-white/30 transition-colors hover:bg-red-500/15 hover:text-red-400 group-hover:block"
+          className="mr-1 hidden shrink-0 rounded-lg p-1 text-white/50 transition-colors hover:bg-red-500/15 hover:text-red-400 group-hover:block"
         >
           <Icon as={Trash} size={13} />
         </button>
@@ -180,7 +180,7 @@ export function FolderTree({ pastas, contagem, totalGeral, ativa, onSelecionar, 
         <li className="pt-1">
           {criando ? (
             <div className="flex items-center gap-1 rounded-xl bg-white/10 px-2 py-1">
-              <Icon as={Folder2} size={13} className="shrink-0 text-white/40" />
+              <Icon as={Folder2} size={13} className="shrink-0 text-white/50" />
               <input
                 autoFocus
                 value={nome}
@@ -191,12 +191,12 @@ export function FolderTree({ pastas, contagem, totalGeral, ativa, onSelecionar, 
                 }}
                 onBlur={confirmar}
                 placeholder="nome da pasta"
-                className="min-w-0 flex-1 bg-transparent py-0.5 text-[13px] text-white placeholder:text-white/25 outline-none"
+                className="min-w-0 flex-1 bg-transparent py-0.5 text-[13px] text-white placeholder:text-white/50 outline-none"
               />
               <button
                 type="button"
                 onMouseDown={(e) => { e.preventDefault(); setCriando(false); setNome(""); }}
-                className="shrink-0 rounded p-0.5 text-white/30 hover:text-white/70"
+                className="shrink-0 rounded p-0.5 text-white/50 hover:text-white/70"
                 aria-label="Cancelar"
               >
                 <Icon as={CloseCircle} size={13} />
@@ -206,7 +206,7 @@ export function FolderTree({ pastas, contagem, totalGeral, ativa, onSelecionar, 
             <button
               type="button"
               onClick={() => setCriando(true)}
-              className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-[13px] text-white/40 transition-colors hover:bg-white/[0.06] hover:text-white/80"
+              className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-[13px] text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white"
             >
               <Icon as={Add} size={13} className="shrink-0" />
               <span className="flex-1 truncate">

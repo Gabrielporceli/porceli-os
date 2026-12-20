@@ -490,13 +490,13 @@ export function RenegotiationModal({
                 </p>
                 <button
                   onClick={toggleAll}
-                  className="text-white/40 hover:text-white text-xs transition-colors"
+                  className="text-white/50 hover:text-white text-xs transition-colors"
                 >
                   {selectedIds.size === overdueEntries.length ? "Desmarcar todas" : "Selecionar todas"}
                 </button>
               </div>
 
-              <div className="bg-white/[0.02] border border-white/5 rounded-xl overflow-hidden divide-y divide-white/5">
+              <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl overflow-hidden divide-y divide-white/[0.06]">
                 {overdueEntries.map((entry) => {
                   const selected = selectedIds.has(entry.id);
                   return (
@@ -511,11 +511,11 @@ export function RenegotiationModal({
                       <MarcaVidro marcada={selected} tamanho={20} />
                       <div className="flex-1 min-w-0">
                         <p className="text-white/70 text-sm truncate">{entry.reference}</p>
-                        <p className="text-white/40 text-xs">Venc. {formatDateBR(entry.due_date)}</p>
+                        <p className="text-white/50 text-xs">Venc. {formatDateBR(entry.due_date)}</p>
                       </div>
                       <span className={cn(
                         "text-sm font-bold flex-shrink-0",
-                        selected ? "text-red-500" : "text-white/40"
+                        selected ? "text-red-500" : "text-white/50"
                       )}>
                         {formatCurrency(Number(entry.amount))}
                       </span>
@@ -525,7 +525,7 @@ export function RenegotiationModal({
               </div>
 
               {selectedIds.size > 0 && (
-                <p className="text-white/40 text-xs text-right">
+                <p className="text-white/50 text-xs text-right">
                   {selectedIds.size} selecionada{selectedIds.size !== 1 ? "s" : ""} · Total original: <span className="text-white/70 font-bold">{formatCurrency(selectedTotal)}</span>
                 </p>
               )}
@@ -550,7 +550,7 @@ export function RenegotiationModal({
                   {customPayments.map((p, i) => (
                     <div key={p.id} className="liquid-glass !rounded-xl overflow-hidden">
                       {/* Header do card */}
-                      <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/5">
+                      <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06]">
                         <span className="text-white/50 text-[10px] font-black uppercase tracking-widest">
                           Pagamento {i + 1}
                         </span>
@@ -568,18 +568,18 @@ export function RenegotiationModal({
                       <div className="p-4 space-y-3">
                         <div className="grid grid-cols-2 gap-3">
                           <div className="space-y-1">
-                            <label className="text-white/40 text-[10px] font-black uppercase tracking-widest">Valor</label>
+                            <label className="text-white/50 text-[10px] font-black uppercase tracking-widest">Valor</label>
                             <input
                               type="text"
                               inputMode="numeric"
                               value={formatCustomAmount(p.amountStr)}
                               onChange={(e) => updateCustomPayment(p.id, "amountStr", e.target.value.replace(/\D/g, ""))}
                               placeholder="R$ 0,00"
-                              className="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white font-semibold text-sm focus:outline-none focus:border-white/40 transition-colors"
+                              className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-white font-semibold text-sm focus:outline-none focus:border-white/40 transition-colors"
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-white/40 text-[10px] font-black uppercase tracking-widest">Vencimento</label>
+                            <label className="text-white/50 text-[10px] font-black uppercase tracking-widest">Vencimento</label>
                             <DatePicker
                               date={p.dueDate ? parseISO(p.dueDate) : undefined}
                               setDate={(d) => updateCustomPayment(p.id, "dueDate", d ? format(d, "yyyy-MM-dd") : "")}
@@ -639,18 +639,18 @@ export function RenegotiationModal({
                   value={formattedAmount}
                   onChange={handleAmountChange}
                   placeholder="R$ 0,00"
-                  className="w-full px-3 py-2.5 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-white/40 transition-colors"
+                  className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-white text-sm focus:outline-none focus:border-white/40 transition-colors"
                 />
               </div>
 
               {/* Entrada */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.05] rounded-xl">
+                <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.06] rounded-xl">
                   <div className="space-y-0.5">
                     <Label className="text-white font-medium cursor-pointer" onClick={() => setHasEntrada(v => !v)}>
                       Cobrar entrada
                     </Label>
-                    <p className="text-white/40 text-xs">
+                    <p className="text-white/50 text-xs">
                       {hasEntrada ? "Pagamento inicial + restante parcelado." : "Sem entrada, apenas parcelamento."}
                     </p>
                   </div>
@@ -671,7 +671,7 @@ export function RenegotiationModal({
                         value={formattedEntrada}
                         onChange={(e) => setEntradaStr(e.target.value.replace(/\D/g, ""))}
                         placeholder="R$ 0,00"
-                        className="w-full h-11 px-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-sm focus:outline-none focus:border-white/40 transition-colors"
+                        className="w-full h-11 px-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-white text-sm focus:outline-none focus:border-white/40 transition-colors"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -686,7 +686,7 @@ export function RenegotiationModal({
                 )}
 
                 {hasEntrada && parsedEntrada > 0 && baseForInstallments > 0 && (
-                  <p className="text-white/40 text-xs text-right">
+                  <p className="text-white/50 text-xs text-right">
                     Restante a parcelar: <span className="text-white/70 font-bold">{formatCurrency(baseForInstallments)}</span>
                   </p>
                 )}
@@ -700,7 +700,7 @@ export function RenegotiationModal({
                     value={String(installments)}
                     onValueChange={(v) => setInstallments(Number(v))}
                   >
-                    <SelectTrigger className="bg-white/[0.04] border-white/[0.08] text-white rounded-xl h-11 focus:border-white/40">
+                    <SelectTrigger className="bg-white/[0.03] border-white/[0.06] text-white rounded-xl h-11 focus:border-white/40">
                       <SelectValue />
                     </SelectTrigger>
                     <SelectContent className="z-[99999]">
@@ -745,7 +745,7 @@ export function RenegotiationModal({
                   ))}
                 </div>
                 {billingType === "CREDIT_CARD" && (
-                  <p className="text-white/40 text-xs mt-1">
+                  <p className="text-white/50 text-xs mt-1">
                     O cliente receberá um link seguro para inserir os dados do cartão.
                   </p>
                 )}
@@ -754,12 +754,12 @@ export function RenegotiationModal({
               </> )} {/* fim modo parcelamento */}
 
               {/* Toggle: Repassar taxas ao cliente */}
-              <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.05] rounded-xl">
+              <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.06] rounded-xl">
                 <div className="space-y-0.5">
                   <Label className="text-white font-medium cursor-pointer" onClick={() => setPassFees(v => !v)}>
                     Repassar taxas ao cliente
                   </Label>
-                  <p className="text-white/40 text-xs">
+                  <p className="text-white/50 text-xs">
                     {passFeesToClient ? "O valor será ajustado para cobrir as taxas do Asaas." : "Você absorve as taxas do Asaas."}
                   </p>
                 </div>
@@ -772,8 +772,8 @@ export function RenegotiationModal({
 
               {/* Resumo */}
               {(mode === "parcelamento" ? parsedAmount > 0 : customTotal > 0) && (
-                <div className="bg-white/[0.02] border border-white/5 rounded-xl p-4 space-y-1.5">
-                  <p className="text-white/40 text-xs font-black uppercase tracking-widest mb-2">Resumo</p>
+                <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 space-y-1.5">
+                  <p className="text-white/50 text-xs font-black uppercase tracking-widest mb-2">Resumo</p>
 
                   {mode === "personalizado" ? (
                     <>
@@ -795,7 +795,7 @@ export function RenegotiationModal({
                           <span className="text-yellow-400 font-bold">+ {formatCurrency(customTotalFee)}</span>
                         </div>
                       )}
-                      <div className="flex justify-between text-sm border-t border-white/5 pt-1.5 mt-1.5">
+                      <div className="flex justify-between text-sm border-t border-white/[0.06] pt-1.5 mt-1.5">
                         <span className="text-white/70 font-semibold">Total cobrado do cliente</span>
                         <span className="text-white font-black">{formatCurrency(customTotal + customTotalFee)}</span>
                       </div>
@@ -823,7 +823,7 @@ export function RenegotiationModal({
                           <span className="text-yellow-400 font-bold">+ {formatCurrency(feeAmount + (hasEntrada && grossEntrada > parsedEntrada ? grossEntrada - parsedEntrada : 0))}</span>
                         </div>
                       )}
-                      <div className="flex justify-between text-sm border-t border-white/5 pt-1.5 mt-1.5">
+                      <div className="flex justify-between text-sm border-t border-white/[0.06] pt-1.5 mt-1.5">
                         <span className="text-white/70 font-semibold">Total cobrado do cliente</span>
                         <span className="text-white font-black">{formatCurrency(totalClientPays)}</span>
                       </div>
@@ -839,38 +839,38 @@ export function RenegotiationModal({
 
               {/* Revisão: o que acontece com os boletos antigos no Asaas */}
               {revisao !== null && (
-                <div className="space-y-2 rounded-xl border border-white/[0.08] bg-white/[0.03] p-3">
+                <div className="space-y-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
                   <p className="text-[10px] font-black uppercase tracking-widest text-white/50">Boletos antigos no Asaas</p>
                   {revisao.length === 0 && <p className="text-xs text-white/50">Nenhum boleto antigo para conferir.</p>}
                   {revisao.map((c) => (
                     <div key={c.entry_id} className="flex items-start justify-between gap-3 text-xs">
                       <div className="min-w-0">
-                        <p className={c.ok ? "text-white/80" : "text-white/50"}>
+                        <p className={c.ok ? "text-white/70" : "text-white/50"}>
                           {c.value != null ? formatCurrency(Number(c.value)) : "—"}
                           {c.dueDate ? ` · venc. ${formatDateBR(c.dueDate)}` : ""}
                         </p>
-                        {c.description && <p className="truncate text-white/35">{c.description}</p>}
-                        {c.origem && <p className="text-white/35">{ORIGEM_LABEL[c.origem]}</p>}
+                        {c.description && <p className="truncate text-white/50">{c.description}</p>}
+                        {c.origem && <p className="text-white/50">{ORIGEM_LABEL[c.origem]}</p>}
                         {!c.ok && c.motivo && <p className="text-amber-300/80">{c.motivo}</p>}
                       </div>
-                      <span className={c.ok ? "shrink-0 font-bold text-red-400" : "shrink-0 font-bold text-white/40"}>
+                      <span className={c.ok ? "shrink-0 font-bold text-red-400" : "shrink-0 font-bold text-white/50"}>
                         {c.ok ? "Será removido" : "Fica no Asaas"}
                       </span>
                     </div>
                   ))}
-                  <p className="pt-1 text-[11px] text-white/40">
+                  <p className="pt-1 text-[11px] text-white/50">
                     Só é removido o boleto vencido do mesmo cliente, com o mesmo valor e vencimento. Confira e clique em Confirmar.
                   </p>
                 </div>
               )}
 
               {/* Aviso ao cliente */}
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.05] bg-white/[0.03] p-3">
+              <div className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
                 <div className="space-y-0.5">
                   <Label className="cursor-pointer font-medium text-white" onClick={() => setNotifyClient((v) => !v)}>
                     Avisar o cliente por WhatsApp
                   </Label>
-                  <p className="text-xs text-white/40">
+                  <p className="text-xs text-white/50">
                     {notifyClient
                       ? "Ao concluir, ele recebe as novas parcelas com valor, vencimento e link de pagamento."
                       : "Nenhuma mensagem será enviada ao cliente."}
@@ -882,7 +882,7 @@ export function RenegotiationModal({
         </div>
 
         {/* Footer fixo */}
-        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
           <motion.div>
             <button type="button" onClick={onClose} disabled={isLoading} className="acao-texto">Cancelar</button>
           </motion.div>

@@ -15,10 +15,10 @@ export function ClientsSearch({ searchTerm, onSearchChange, onFiltersOpen, onNew
   return (
     <div className="flex flex-col md:flex-row gap-4">
       <div className="relative flex-1">
-        <SearchNormal1 className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-white/40" />
+        <SearchNormal1 className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-white/50" />
         <Input
           placeholder="Buscar clientes..."
-          className="pl-10 bg-white/[0.03] border-white/5 text-white placeholder:text-white/40 h-11 rounded-xl transition-all"
+          className="pl-10 bg-white/[0.03] border-white/[0.06] text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
         />

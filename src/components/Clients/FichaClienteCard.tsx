@@ -7,7 +7,7 @@ import { useDefinirNicho, useFichaCliente, useNichoDoCliente, useNichos } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FichaClienteModal } from "./FichaClienteModal";
 
-const card = "rounded-2xl border border-white/[0.06] bg-white/[0.04] px-5 py-4";
+const card = "rounded-2xl border border-white/[0.06] bg-white/[0.03] px-5 py-4";
 const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 /**
@@ -56,11 +56,11 @@ export function FichaClienteCard({ clientId, empresa, responsavel }: { clientId:
   return (
     <div className={`${card} flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between`}>
       <div className="flex min-w-0 items-center gap-4">
-        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5">
+        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06]">
           <DocumentText className="h-4 w-4 text-primary" />
         </div>
         <div className="min-w-0">
-          <span className="mb-1 block text-[10px] font-black uppercase tracking-widest text-white/40">Ficha do cliente</span>
+          <span className="mb-1 block text-[10px] font-black uppercase tracking-widest text-white/50">Ficha do cliente</span>
           <span className="block truncate text-sm font-medium text-white">
             {situacao}
             {rotuloDoModelo(ficha?.modelo_negocio) ? ` · ${rotuloDoModelo(ficha?.modelo_negocio)}` : ""}
@@ -68,7 +68,7 @@ export function FichaClienteCard({ clientId, empresa, responsavel }: { clientId:
             {ficha?.cpl_maximo != null ? ` · CPL máximo ${reais(Number(ficha.cpl_maximo))}` : ""}
           </span>
           {ficha?.preenchido_por === "cliente" && ficha.respondido_cliente_em && (
-            <span className="block text-xs text-white/40">
+            <span className="block text-xs text-white/50">
               Respondida pelo cliente em {new Date(ficha.respondido_cliente_em).toLocaleDateString("pt-BR")}
             </span>
           )}
@@ -79,7 +79,7 @@ export function FichaClienteCard({ clientId, empresa, responsavel }: { clientId:
       <div className="flex w-full flex-col gap-2 sm:flex-row sm:items-center lg:w-auto lg:shrink-0">
         <div className="min-w-0 sm:flex-1 lg:w-52 lg:flex-none">
           <Select value={slugNicho ?? "_nenhum"} onValueChange={trocarNicho} disabled={definirNicho.isPending}>
-            <SelectTrigger className="h-9 rounded-xl border-white/[0.06] bg-white/[0.03] text-xs text-white/80" title="Nicho do cliente: define as perguntas próprias do mercado dele na ficha">
+            <SelectTrigger className="h-9 rounded-xl border-white/[0.06] bg-white/[0.03] text-xs text-white/70" title="Nicho do cliente: define as perguntas próprias do mercado dele na ficha">
               <SelectValue placeholder="Nicho" />
             </SelectTrigger>
             <SelectContent>

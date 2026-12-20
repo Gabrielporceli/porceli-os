@@ -54,10 +54,10 @@ const formatDate = (iso?: string) => {
 
 const getTagColor = (tag: string) => {
   switch (tag.toLowerCase()) {
-    case 'ativo': return 'bg-green-500/20 text-white/90 hover:bg-green-500/20';
-    case 'a vencer': return 'bg-yellow-500/20 text-white/90 hover:bg-yellow-500/20';
-    case 'vencido': return 'bg-red-500/20 text-white/90 hover:bg-red-500/20';
-    default: return 'bg-Porceli-gray-600 text-white hover:bg-Porceli-gray-700';
+    case 'ativo': return 'bg-green-500/20 text-white hover:bg-green-500/20';
+    case 'a vencer': return 'bg-yellow-500/20 text-white hover:bg-yellow-500/20';
+    case 'vencido': return 'bg-red-500/20 text-white hover:bg-red-500/20';
+    default: return 'bg-white/10 text-white hover:bg-white/20';
   }
 };
 
@@ -66,11 +66,11 @@ type Icon = ComponentType<{ className?: string }>;
 function Field({ icon: Ic, label, children }: { icon: Icon; label: string; children: React.ReactNode }) {
   return (
     <div className="flex items-center gap-3 md:gap-4">
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/5">
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/[0.06]">
         <Ic className="h-4 w-4 text-primary" />
       </div>
       <div className="min-w-0 flex-1">
-        <span className="mb-1 block text-[10px] font-black uppercase tracking-widest text-white/40">{label}</span>
+        <span className="mb-1 block text-[10px] font-black uppercase tracking-widest text-white/50">{label}</span>
         <span className="block truncate text-sm font-medium text-white">{children}</span>
       </div>
     </div>
@@ -84,7 +84,7 @@ interface ClientDetailPanelProps {
   onDelete: () => void;
 }
 
-const card = 'rounded-2xl border border-white/[0.06] bg-white/[0.04] px-5 py-4';
+const card = 'rounded-2xl border border-white/[0.06] bg-white/[0.03] px-5 py-4';
 
 const spring = { type: 'spring', stiffness: 400, damping: 17 } as const;
 
@@ -98,7 +98,7 @@ export function ClientDetailPanel({ client, planColors = {}, onEdit, onDelete }:
     const fromContext = getPlanByName(plan);
     if (fromContext?.color) return fromContext.color;
     if (planColors[plan]) return planColors[plan];
-    return 'bg-Porceli-gray-600 text-white hover:bg-Porceli-gray-700';
+    return 'bg-white/10 text-white hover:bg-white/20';
   };
 
   return (

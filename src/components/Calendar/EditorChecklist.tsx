@@ -24,7 +24,7 @@ export function EditorChecklist({
     <div className="space-y-1.5">
       {itens.map((item, i) => (
         <div key={i} className="group flex h-10 items-center gap-3 rounded-xl campo-vidro bg-white/[0.06] pl-3.5 pr-2">
-          <span className="h-4 w-4 shrink-0 rounded-[30%] border border-white/30" aria-hidden />
+          <span className="h-4 w-4 shrink-0 rounded-[30%] border border-white/20" aria-hidden />
           <input
             value={item}
             onChange={(e) => onChange(itens.map((x, j) => (j === i ? e.target.value : x)))}
@@ -38,7 +38,7 @@ export function EditorChecklist({
           <button
             type="button"
             onClick={() => onChange(itens.filter((_, j) => j !== i))}
-            className="shrink-0 text-white/40 opacity-0 transition-all hover:text-white/70 group-hover:opacity-100 focus:opacity-100"
+            className="shrink-0 text-white/50 opacity-0 transition-all hover:text-white/70 group-hover:opacity-100 focus:opacity-100"
             title="Remover item"
           >
             <CloseCircle size={16} />
@@ -55,10 +55,10 @@ export function EditorChecklist({
           }}
           onBlur={adicionar}
           placeholder={itens.length ? "Adicionar outro item" : "Adicionar item"}
-          className="min-w-0 flex-1 !bg-transparent !border-0 !shadow-none !p-0 !h-auto text-sm text-white placeholder:text-white/40 outline-none"
+          className="min-w-0 flex-1 !bg-transparent !border-0 !shadow-none !p-0 !h-auto text-sm text-white placeholder:text-white/50 outline-none"
         />
       </div>
-      {itens.length === 0 && <p className="px-1 text-xs text-white/40">Enter adiciona e já abre o próximo.</p>}
+      {itens.length === 0 && <p className="px-1 text-xs text-white/50">Enter adiciona e já abre o próximo.</p>}
     </div>
   );
 }

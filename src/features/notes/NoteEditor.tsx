@@ -59,7 +59,7 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
           value={rascunho.title}
           onChange={(e) => onEditar({ title: e.target.value })}
           placeholder="Título"
-          className="min-w-0 flex-1 bg-transparent text-lg font-black tracking-tight text-white placeholder:text-white/20 outline-none"
+          className="min-w-0 flex-1 bg-transparent text-lg font-black tracking-tight text-white placeholder:text-white/50 outline-none"
         />
         <button
           type="button"
@@ -67,7 +67,7 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
           title="Pasta e ligações"
           className={cn(
             "mt-1 shrink-0 rounded-lg p-1.5 transition-colors",
-            mostrarFicha ? "bg-white/15 text-white" : "text-white/35 hover:bg-white/10 hover:text-white/75"
+            mostrarFicha ? "bg-white/20 text-white" : "text-white/50 hover:bg-white/10 hover:text-white"
           )}
         >
           <Icon as={InfoCircle} size={14} />
@@ -79,11 +79,11 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
           value={rascunho.body}
           onChange={(e) => onEditar({ body: e.target.value })}
           autoFocus
-          className="min-h-[240px] w-full resize-y rounded-2xl bg-white/[0.03] p-3 font-mono text-[13px] leading-relaxed text-white/85 outline-none focus:bg-white/[0.05]"
+          className="min-h-[240px] w-full resize-y rounded-2xl bg-white/[0.03] p-3 font-mono text-[13px] leading-relaxed text-white outline-none focus:bg-white/[0.06]"
         />
       ) : (
-        <Suspense fallback={<p className="py-6 text-xs text-white/30">abrindo o editor…</p>}>
-          <div className="min-h-[140px] rounded-2xl bg-white/[0.02] p-3">
+        <Suspense fallback={<p className="py-6 text-xs text-white/50">abrindo o editor…</p>}>
+          <div className="min-h-[140px] rounded-2xl bg-white/[0.03] p-3">
             <NoteWysiwyg
               body={rascunho.body}
               chaveDaNota={nota.id}
@@ -97,16 +97,16 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
       )}
 
       {mostrarFicha && (
-        <div className="space-y-2.5 border-t border-white/[0.07] pt-3">
+        <div className="space-y-2.5 border-t border-white/[0.06] pt-3">
           <div className="grid gap-2">
-            <label className="flex items-center gap-2 rounded-xl bg-white/[0.04] px-2.5 py-2">
-              <Icon as={Folder2} size={14} className="shrink-0 text-white/30" />
+            <label className="flex items-center gap-2 rounded-xl bg-white/[0.03] px-2.5 py-2">
+              <Icon as={Folder2} size={14} className="shrink-0 text-white/50" />
               <input
                 value={rascunho.folder}
                 onChange={(e) => onEditar({ folder: e.target.value })}
                 list="pastas-existentes"
                 placeholder="Pasta/Subpasta"
-                className="min-w-0 flex-1 bg-transparent text-xs text-white placeholder:text-white/25 outline-none"
+                className="min-w-0 flex-1 bg-transparent text-xs text-white placeholder:text-white/50 outline-none"
               />
               <datalist id="pastas-existentes">
                 {pastasExistentes.map((f) => <option key={f} value={f} />)}
@@ -116,13 +116,13 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
 
           {entram.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] font-black uppercase tracking-widest text-white/40">Apontam pra cá</span>
+              <span className="text-[10px] font-black uppercase tracking-widest text-white/50">Apontam pra cá</span>
               {entram.map((n) => (
                 <button
                   key={n.id}
                   type="button"
                   onClick={() => onAbrirId(n.id)}
-                  className="rounded-full bg-white/[0.07] px-2 py-0.5 text-[11px] text-white/70 transition-colors hover:bg-white/15"
+                  className="rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] text-white/70 transition-colors hover:bg-white/20"
                 >
                   {n.title}
                 </button>
@@ -131,7 +131,7 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
           )}
 
           <div className="flex items-center justify-between gap-2">
-            <p className="min-w-0 truncate text-[10px] text-white/25">
+            <p className="min-w-0 truncate text-[10px] text-white/20">
               <code>{caminhoNoCofre({ title: rascunho.title, folder: rascunho.folder })}</code>
             </p>
             {/* Saída de emergência: editar o Markdown na mão quando o editor
@@ -142,7 +142,7 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
               title="Editar o Markdown direto"
               className={cn(
                 "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] transition-colors",
-                mostrarCodigo ? "bg-white/90 font-bold text-black" : "bg-white/[0.06] text-white/40 hover:text-white/75"
+                mostrarCodigo ? "bg-white/90 font-bold text-black" : "bg-white/[0.06] text-white/50 hover:text-white"
               )}
             >
               <Icon as={Code1} size={11} />

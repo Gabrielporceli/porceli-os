@@ -161,7 +161,7 @@ export function AtividadeHermes({ open, onClose }: { open: boolean; onClose: () 
               onChange={setFiltro}
             />
             {filtro !== "conexao" && (
-              <span className="text-[11px] text-white/35">
+              <span className="text-[11px] text-white/50">
                 {chamadas === null ? "" : `últimas ${Math.min(chamadas.length, LIMITE)} chamadas`}
               </span>
             )}
@@ -170,13 +170,13 @@ export function AtividadeHermes({ open, onClose }: { open: boolean; onClose: () 
           {filtro === "conexao" ? (
             <ConexaoMcp />
           ) : chamadas === null ? (
-            <p className="py-10 text-center text-sm text-white/35">Carregando…</p>
+            <p className="py-10 text-center text-sm text-white/50">Carregando…</p>
           ) : visiveis.length === 0 ? (
-            <p className="py-10 text-center text-sm text-white/35">
+            <p className="py-10 text-center text-sm text-white/50">
               {filtro === "erros" ? "Nenhum erro." : "O Hermes ainda não fez nada pelo MCP."}
             </p>
           ) : (
-            <div className="max-h-[calc(85vh-15rem)] divide-y divide-white/[0.05] overflow-y-auto rounded-2xl bg-white/[0.03] scrollbar-hide">
+            <div className="max-h-[calc(85vh-15rem)] divide-y divide-white/[0.06] overflow-y-auto rounded-2xl bg-white/[0.03] scrollbar-hide">
               {visiveis.map((c) => {
                 const expandida = aberta === c.id;
                 const detalhe = resumo(c);
@@ -194,22 +194,22 @@ export function AtividadeHermes({ open, onClose }: { open: boolean; onClose: () 
                       <div className="min-w-0 flex-1">
                         <p className="truncate text-sm text-white">
                           {ROTULOS[c.ferramenta] ?? c.ferramenta}
-                          {detalhe && <span className="text-white/45"> · {detalhe}</span>}
+                          {detalhe && <span className="text-white/50"> · {detalhe}</span>}
                         </p>
                         {!c.ok && c.erro && <p className="truncate text-[11px] text-rose-300/70">{c.erro}</p>}
                       </div>
-                      <span className="shrink-0 text-[11px] tabular-nums text-white/35">
+                      <span className="shrink-0 text-[11px] tabular-nums text-white/50">
                         {formatDistanceToNow(new Date(c.created_at), { addSuffix: true, locale: ptBR })}
                       </span>
                       <ArrowDown2
                         size={14}
                         color="currentColor"
-                        className={cn("shrink-0 text-white/30 transition-transform", expandida ? "" : "-rotate-90")}
+                        className={cn("shrink-0 text-white/50 transition-transform", expandida ? "" : "-rotate-90")}
                       />
                     </button>
                     {expandida && (
                       <div className="space-y-2 px-4 pb-4">
-                        <p className="text-[11px] text-white/35">
+                        <p className="text-[11px] text-white/50">
                           {new Date(c.created_at).toLocaleString("pt-BR")}
                           {c.duracao_ms !== null && ` · ${c.duracao_ms} ms`}
                           {` · ferramenta ${c.ferramenta}`}

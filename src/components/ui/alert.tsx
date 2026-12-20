@@ -9,9 +9,9 @@ const alertVariants = cva(
   {
     variants: {
       variant: {
-        default: "bg-Porceli-gray-800 text-white border-white/10",
+        default: "bg-[#2F2D2E] text-white border-white/10",
         destructive:
-          "border-red-500 text-white bg-Porceli-gray-800 [&>svg]:text-red-400",
+          "border-red-500 text-white bg-[#2F2D2E] [&>svg]:text-red-400",
       },
     },
     defaultVariants: {

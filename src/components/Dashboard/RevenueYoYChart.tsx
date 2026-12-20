@@ -285,7 +285,7 @@ export function RevenueYoYChart({
                           <div key={p.dataKey} className="flex items-center justify-between gap-1.5">
                             <div className="flex items-center gap-2">
                               <div className="size-2.5 rounded-sm" style={{ backgroundColor: p.color }} />
-                              <span className="text-xs font-medium text-white/40">Ano {p.dataKey}</span>
+                              <span className="text-xs font-medium text-white/50">Ano {p.dataKey}</span>
                             </div>
                             <span className="text-sm font-semibold text-white">{formatCurrency(p.value as number)}</span>
                           </div>

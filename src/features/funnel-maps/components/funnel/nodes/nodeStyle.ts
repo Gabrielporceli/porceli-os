@@ -40,13 +40,13 @@ const LIGHT: Tone = {
 };
 
 const ACCENT: Tone = {
-  card: 'border-white/15 bg-[#6829C0]',
+  card: 'border-white/10 bg-[#6829C0]',
   text: 'text-white',
-  muted: 'text-white/60',
+  muted: 'text-white/70',
   caption: 'text-white/50',
-  strip: 'border-white/10 bg-white/[0.12]',
+  strip: 'border-white/10 bg-white/10',
   pill: 'bg-white/20 text-white ring-1 ring-white/20',
-  chrome: 'border-white/10 bg-white/[0.12]',
+  chrome: 'border-white/10 bg-white/10',
   sketch: 'bg-white/20',
   up: 'text-green-300',
   down: 'text-red-300',

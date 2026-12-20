@@ -50,11 +50,11 @@ export default function Dashboard() {
     claro?: boolean;
   }) => (
     <Card className={`${claro ? "surface-light" : "surface-flat"} flex h-full flex-col p-5 ${className ?? ""}`}>
-      <p className={`mb-3 text-[10px] font-black uppercase tracking-widest ${claro ? "text-[#2F2D2E]/50" : "text-white/40"}`}>{titulo}</p>
+      <p className={`mb-3 text-[10px] font-black uppercase tracking-widest ${claro ? "text-[#2F2D2E]/50" : "text-white/50"}`}>{titulo}</p>
       <div className={`flex flex-1 flex-col justify-between divide-y ${claro ? "divide-black/[0.08]" : "divide-white/[0.06]"}`}>
         {linhas.map((l) => (
           <div key={l.label} className="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0">
-            <span className={`text-xs ${claro ? "text-[#2F2D2E]/60" : "text-white/55"}`}>{l.label}</span>
+            <span className={`text-xs ${claro ? "text-[#2F2D2E]/60" : "text-white/50"}`}>{l.label}</span>
             <span className={`text-sm font-semibold tabular-nums tracking-tight ${corTom(l.tone, claro)}`}>
               <AnimatedValue value={l.value} />
             </span>
@@ -101,7 +101,7 @@ export default function Dashboard() {
         <p className="text-3xl font-semibold tracking-tighter text-white">
           <AnimatedValue value={d.formatCurrency(d.faturamentoGeralMesAtual)} />
         </p>
-        <div className="flex gap-5 text-xs text-white/60">
+        <div className="flex gap-5 text-xs text-white/70">
           <span>Lucro <b className="text-white">{d.formatCurrency(d.lucroLiquido)}</b></span>
           <span>Margem <b className="text-white">{d.margemLucro.toFixed(1)}%</b></span>
         </div>

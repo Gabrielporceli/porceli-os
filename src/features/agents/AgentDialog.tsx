@@ -11,7 +11,7 @@ import { createAgent, deleteAgent, setPrincipal, updateAgent, type StoredAgent }
 import { COR_TERMINAL, comAlfa } from "./terminal/cores";
 import { apelido } from "./terminal/session";
 
-const field = "bg-white/[0.03] border-white/[0.05] text-white placeholder:text-white/20 rounded-xl";
+const field = "bg-white/[0.03] border-white/[0.06] text-white placeholder:text-white/50 rounded-xl";
 const label = "text-white/70 text-xs font-bold uppercase tracking-widest";
 
 interface Props {
@@ -81,7 +81,7 @@ export function AgentDialog({ open, onClose, agent, isFirst, onCreated }: Props)
             </div>
 
             {agent?.hermes ? (
-              <p className="rounded-2xl bg-white/[0.04] p-4 text-xs leading-relaxed text-white/45">
+              <p className="rounded-2xl bg-white/[0.03] p-4 text-xs leading-relaxed text-white/50">
                 Agente do Hermes (<span className="font-mono text-white/70">{agent.hermes}</span>). As instruções, o
                 modelo e as ferramentas dele ficam no repositório <span className="font-mono">porceli-agentes</span>;
                 aqui muda só o nome, o papel e a cor na tela.
@@ -110,7 +110,7 @@ export function AgentDialog({ open, onClose, agent, isFirst, onCreated }: Props)
                     aria-label={c}
                     className={cn(
                       "h-8 w-8 rounded-full transition hover:scale-110",
-                      cor === c ? "ring-2 ring-white ring-offset-2 ring-offset-[#1a1a1d]" : "opacity-75 hover:opacity-100",
+                      cor === c ? "ring-2 ring-white ring-offset-2 ring-offset-[#2F2D2E]" : "opacity-75 hover:opacity-100",
                     )}
                     style={{ background: COR_TERMINAL[c] }}
                   />
@@ -118,10 +118,10 @@ export function AgentDialog({ open, onClose, agent, isFirst, onCreated }: Props)
               </div>
             </div>
 
-            <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/[0.04] p-4">
+            <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/[0.03] p-4">
               <div className="text-sm">
                 <p className="font-bold">Agente principal</p>
-                <p className="text-xs text-white/45">
+                <p className="text-xs text-white/50">
                   Coordena os outros e recebe o que não tem dono. Só um por vez
                   {agent?.principal ? " — para trocar, marque outro agente como principal." : "."}
                 </p>
@@ -130,7 +130,7 @@ export function AgentDialog({ open, onClose, agent, isFirst, onCreated }: Props)
             </div>
           </div>
 
-          <div className="flex items-center justify-end shrink-0 items-center gap-6 border-t border-white/[0.05] p-6">
+          <div className="flex items-center justify-end shrink-0 items-center gap-6 border-t border-white/[0.06] p-6">
             {agent && !agent.hermes && (
               <LiquidGlassButton type="button" tint="danger" onClick={remove} className="h-10 px-5 text-xs font-bold uppercase tracking-widest">
                 Excluir
@@ -153,16 +153,16 @@ function PreviaTerminal({ nome, papel, cor, principal }: { nome: string; papel: 
   const n = nome.trim() || "Novo agente";
   return (
     <div
-      className="overflow-hidden rounded-2xl border bg-[#0b0b0f]"
+      className="overflow-hidden rounded-2xl border bg-[#121212]"
       style={{ borderColor: comAlfa(cor, 0.45), boxShadow: `0 0 26px -8px ${comAlfa(cor, 0.5)}` }}
     >
       <div
         className="flex h-10 items-center gap-2.5 border-b px-3"
         style={{ borderColor: comAlfa(cor, 0.18), background: `linear-gradient(90deg, ${comAlfa(cor, 0.16)}, ${comAlfa(cor, 0.04)})` }}
       >
-        <span className="h-2 w-2 shrink-0 rounded-full bg-white/30" />
+        <span className="h-2 w-2 shrink-0 rounded-full bg-white/20" />
         <span className="truncate text-sm font-bold text-white">{n}</span>
-        {papel.trim() && <span className="truncate text-[11px] text-white/35">{papel.trim()}</span>}
+        {papel.trim() && <span className="truncate text-[11px] text-white/50">{papel.trim()}</span>}
         {principal && (
           <span className="shrink-0 rounded-full bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-black uppercase text-amber-300">Principal</span>
         )}
@@ -171,13 +171,13 @@ function PreviaTerminal({ nome, papel, cor, principal }: { nome: string; papel: 
       <div className="space-y-0.5 px-3 py-2.5 font-mono text-xs leading-relaxed">
         <p>
           <span className="font-bold" style={{ color: cor }}>Hermes</span>
-          <span className="text-white/40"> · </span>
+          <span className="text-white/50"> · </span>
           <span className="font-bold text-white">{n}</span>
         </p>
-        {papel.trim() && <p className="text-white/45">{papel.trim()}</p>}
+        {papel.trim() && <p className="text-white/50">{papel.trim()}</p>}
         <p className="pt-1">
           <span className="font-bold" style={{ color: cor }}>{apelido({ nome: n })}</span>
-          <span className="text-white/40"> ❯ </span>
+          <span className="text-white/50"> ❯ </span>
           <span className="inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse" style={{ background: cor }} />
         </p>
       </div>

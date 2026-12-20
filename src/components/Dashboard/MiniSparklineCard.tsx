@@ -69,13 +69,13 @@ export function MiniSparklineCard({
   const dominio: [number, number] = [min - folga, max + folga];
 
   return (
-    <Card className={cn(flat ? "surface-flat" : "liquid-glass border-white/[0.05]", "overflow-hidden flex flex-col p-0", className)}>
+    <Card className={cn(flat ? "surface-flat" : "liquid-glass border-white/[0.06]", "overflow-hidden flex flex-col p-0", className)}>
       <div className="p-5 pb-1">
         <p className="mb-2 text-[11px] font-bold uppercase tracking-widest text-white/50">{title}</p>
         <p className="text-xl font-semibold text-white tracking-tight leading-none 2xl:text-2xl">
           <AnimatedValue value={value} />
         </p>
-        {description && <p className="mt-1.5 text-xs text-white/40">{description}</p>}
+        {description && <p className="mt-1.5 text-xs text-white/50">{description}</p>}
       </div>
 
       <div className="mt-auto h-16 w-full min-h-[3.5rem] flex-1 max-h-24">

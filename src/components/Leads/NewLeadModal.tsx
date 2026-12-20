@@ -144,7 +144,7 @@ export function NewLeadModal({
               value={formData.name}
               onChange={(e) => handleInputChange("name", e.target.value)}
               placeholder="Nome do lead"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
@@ -154,7 +154,7 @@ export function NewLeadModal({
               value={formData.company}
               onChange={(e) => handleInputChange("company", e.target.value)}
               placeholder="Nome da empresa"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
@@ -164,14 +164,14 @@ export function NewLeadModal({
               value={formData.phone}
               onChange={(e) => handleInputChange("phone", e.target.value)}
               placeholder="(11) 99999-9999"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
           <div className="space-y-2">
             <Label className="text-white/70 text-sm font-medium">Etapa *</Label>
             <Select value={formData.stage} onValueChange={(value) => handleInputChange("stage", value)}>
-              <SelectTrigger className="bg-white/[0.03] border-white/[0.05] h-11 rounded-xl text-white/70">
+              <SelectTrigger className="bg-white/[0.03] border-white/[0.06] h-11 rounded-xl text-white/70">
                 <SelectValue>{getStageSelected()}</SelectValue>
               </SelectTrigger>
               <SelectContent>
@@ -193,7 +193,7 @@ export function NewLeadModal({
               value={formData.email}
               onChange={(e) => handleInputChange("email", e.target.value)}
               placeholder="email@exemplo.com"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
             />
           </div>
 
@@ -203,7 +203,7 @@ export function NewLeadModal({
               value={formData.value}
               onChange={(e) => handleValueChange(e.target.value)}
               placeholder="R$ 0,00"
-              className="bg-white/[0.03] border-white/[0.05] focus:border-white/40 text-white placeholder:text-white/20 h-11 rounded-xl transition-all"
+              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
               inputMode="decimal"
             />
           </div>
@@ -228,10 +228,10 @@ export function NewLeadModal({
             </div>
           </div>
 
-          <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/[0.05] rounded-xl">
+          <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/[0.06] rounded-xl">
             <div className="space-y-0.5">
               <Label className="text-white font-medium">Reunião Realizada?</Label>
-              <p className="text-white/40 text-xs text-balance">
+              <p className="text-white/50 text-xs text-balance">
                 Marque se esta reunião já aconteceu.
               </p>
             </div>
@@ -263,7 +263,7 @@ export function NewLeadModal({
           </div>
         </div>
 
-        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.05] shrink-0">
+        <div className="flex items-center justify-end gap-6 p-6 border-t border-white/[0.06] shrink-0">
           <motion.div
           >
             <button type="button" onClick={() => onOpenChange(false)} className="acao-texto">Cancelar</button>

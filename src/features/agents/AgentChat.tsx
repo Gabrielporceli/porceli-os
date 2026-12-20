@@ -30,7 +30,7 @@ function Composer({ placeholder, onSend, leading }: { placeholder: string; onSen
         onChange={(e) => setTexto(e.target.value)}
         onKeyDown={(e) => e.key === "Enter" && !e.shiftKey && enviar()}
         placeholder={placeholder}
-        className="min-w-0 flex-1 rounded-full bg-white/[0.06] px-4 py-2.5 text-sm text-white outline-none placeholder:text-white/30"
+        className="min-w-0 flex-1 rounded-full bg-white/[0.06] px-4 py-2.5 text-sm text-white outline-none placeholder:text-white/50"
       />
       <button
         type="button"
@@ -48,16 +48,16 @@ function Composer({ placeholder, onSend, leading }: { placeholder: string; onSen
 function Bubble({ m, minha, autor }: { m: AgentMessage; minha: boolean; autor?: string }) {
   return (
     <div className={cn("flex flex-col", minha ? "items-end" : "items-start")}>
-      {autor && <span className="mb-0.5 px-2 text-[10px] font-bold uppercase tracking-widest text-white/35">{autor}</span>}
+      {autor && <span className="mb-0.5 px-2 text-[10px] font-bold uppercase tracking-widest text-white/50">{autor}</span>}
       <div
         className={cn(
           "max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm",
-          minha ? "bg-primary/80 text-white" : "bg-white/[0.07] text-white/90",
+          minha ? "bg-primary/80 text-white" : "bg-white/[0.06] text-white",
         )}
       >
         {m.texto}
       </div>
-      <span className="mt-0.5 px-2 text-[10px] text-white/25">{hora(m.em)}</span>
+      <span className="mt-0.5 px-2 text-[10px] text-white/20">{hora(m.em)}</span>
     </div>
   );
 }
@@ -110,12 +110,12 @@ export function AgentChat({ agent, agents, messages, onEdit, onClose }: Props) {
             {agent.nome}
             {agent.principal && <span className="ml-2 rounded-full bg-amber-300/15 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-300">Principal</span>}
           </p>
-          <p className="truncate text-xs text-white/40">{agent.papel || "Sem papel definido"}</p>
+          <p className="truncate text-xs text-white/50">{agent.papel || "Sem papel definido"}</p>
         </div>
-        <button type="button" onClick={onClose} aria-label="Fechar" className="rounded-full p-2 text-white/40 transition-colors hover:bg-white/10 hover:text-white">
+        <button type="button" onClick={onClose} aria-label="Fechar" className="rounded-full p-2 text-white/50 transition-colors hover:bg-white/10 hover:text-white">
           <span className="block text-lg leading-none">×</span>
         </button>
-        <button type="button" onClick={onEdit} aria-label="Editar agente" className="rounded-full p-2 text-white/40 transition-colors hover:bg-white/10 hover:text-white">
+        <button type="button" onClick={onEdit} aria-label="Editar agente" className="rounded-full p-2 text-white/50 transition-colors hover:bg-white/10 hover:text-white">
           <Icon as={Setting2} size={18} />
         </button>
       </header>
@@ -138,7 +138,7 @@ export function AgentChat({ agent, agents, messages, onEdit, onClose }: Props) {
           Nenhum motor está ligado: as mensagens ficam salvas no histórico, mas {agent.nome} ainda não responde sozinho.
         </p>
         {lista.length === 0 ? (
-          <p className="py-10 text-center text-sm text-white/35">
+          <p className="py-10 text-center text-sm text-white/50">
             {aba === "conversa" ? "Nenhuma mensagem ainda. Comece a conversa abaixo." : "Este agente ainda não trocou mensagens com outros."}
           </p>
         ) : (
@@ -157,7 +157,7 @@ export function AgentChat({ agent, agents, messages, onEdit, onClose }: Props) {
         {aba === "conversa" ? (
           <Composer placeholder={`Escreva para ${agent.nome}…`} onSend={(t) => sendMessage(VOCE, agent.id, t)} />
         ) : outros.length === 0 ? (
-          <p className="text-center text-xs text-white/35">Crie outro agente para eles poderem conversar.</p>
+          <p className="text-center text-xs text-white/50">Crie outro agente para eles poderem conversar.</p>
         ) : (
           <Composer
             placeholder={`${agent.nome} diz…`}

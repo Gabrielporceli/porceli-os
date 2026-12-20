@@ -33,7 +33,7 @@ interface Chave {
 /** Chave para os agentes de tráfego: o MCP recusa qualquer outra ferramenta. */
 const SO_FICHA = ["ficha_do_cliente"];
 
-const rotulo = "text-[10px] font-black uppercase tracking-widest text-white/40";
+const rotulo = "text-[10px] font-black uppercase tracking-widest text-white/50";
 
 function configHermes(chave: string) {
   return `mcp_servers:
@@ -108,12 +108,12 @@ export function ConexaoMcp() {
       <div className="space-y-2">
         <p className={rotulo}>Endereço do MCP</p>
         <div className="flex items-center gap-2">
-          <code className="min-w-0 flex-1 truncate rounded-xl bg-white/[0.04] px-3 py-2.5 font-mono text-xs text-white/80">
+          <code className="min-w-0 flex-1 truncate rounded-xl bg-white/[0.03] px-3 py-2.5 font-mono text-xs text-white/70">
             {URL_MCP}
           </code>
           <BotaoCopiar texto={URL_MCP} />
         </div>
-        <p className="text-[11px] text-white/35">Streamable HTTP. A chave vai no cabeçalho <code>Authorization: Bearer …</code>.</p>
+        <p className="text-[11px] text-white/50">Streamable HTTP. A chave vai no cabeçalho <code>Authorization: Bearer …</code>.</p>
       </div>
 
       <div className="space-y-3">
@@ -127,7 +127,7 @@ export function ConexaoMcp() {
             placeholder="Nome, ex.: Hermes na VPS"
             value={nome}
             onChange={(e) => setNome(e.target.value)}
-            className="h-11 flex-1 rounded-xl border-white/[0.08] bg-white/[0.04] text-white"
+            className="h-11 flex-1 rounded-xl border-white/[0.06] bg-white/[0.03] text-white"
           />
           <LiquidGlassButton
             type="submit"
@@ -138,10 +138,10 @@ export function ConexaoMcp() {
             Gerar chave
           </LiquidGlassButton>
         </form>
-        <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/[0.04] p-4">
+        <div className="flex items-center justify-between gap-4 rounded-2xl bg-white/[0.03] p-4">
           <div className="text-sm">
             <p className="font-bold">Só a ficha do cliente</p>
-            <p className="text-xs text-white/45">
+            <p className="text-xs text-white/50">
               Para os agentes de tráfego: com esta chave o MCP recusa qualquer outra ferramenta.
             </p>
           </div>
@@ -152,7 +152,7 @@ export function ConexaoMcp() {
         {/* A chave só existe aqui e agora: o banco guarda o hash. */}
         {nova && (
           <div className="space-y-3 rounded-2xl bg-amber-400/10 p-4">
-            <p className="text-sm text-white/85">
+            <p className="text-sm text-white">
               <strong>Copie agora.</strong> A chave “{nova.nome}” não aparece de novo. Se perder, revogue e gere outra.
             </p>
             <div className="flex items-center gap-2">
@@ -166,7 +166,7 @@ export function ConexaoMcp() {
                 <p className="text-[11px] text-white/50">Config do Hermes (~/.hermes/config.yaml)</p>
                 <BotaoCopiar texto={configHermes(nova.chave)} titulo="Copiar config" />
               </div>
-              <pre className="overflow-x-auto rounded-xl bg-black/30 px-3 py-2.5 font-mono text-[11px] text-white/75 scrollbar-hide">
+              <pre className="overflow-x-auto rounded-xl bg-black/30 px-3 py-2.5 font-mono text-[11px] text-white/70 scrollbar-hide">
                 {configHermes(nova.chave)}
               </pre>
             </div>
@@ -178,11 +178,11 @@ export function ConexaoMcp() {
       <div className="space-y-2">
         <p className={rotulo}>Chaves</p>
         {chaves === null ? (
-          <p className="py-6 text-center text-sm text-white/35">Carregando…</p>
+          <p className="py-6 text-center text-sm text-white/50">Carregando…</p>
         ) : chaves.length === 0 ? (
-          <p className="py-6 text-center text-sm text-white/35">Nenhuma chave. Sem chave, ninguém entra pelo MCP.</p>
+          <p className="py-6 text-center text-sm text-white/50">Nenhuma chave. Sem chave, ninguém entra pelo MCP.</p>
         ) : (
-          <div className="max-h-[36vh] divide-y divide-white/[0.05] overflow-y-auto rounded-2xl bg-white/[0.03] scrollbar-hide">
+          <div className="max-h-[36vh] divide-y divide-white/[0.06] overflow-y-auto rounded-2xl bg-white/[0.03] scrollbar-hide">
             {chaves.map((c) => {
               const revogada = Boolean(c.revogada_em);
               return (
@@ -190,14 +190,14 @@ export function ConexaoMcp() {
                   <div className="min-w-0 flex-1">
                     <p className="truncate text-sm text-white">
                       {c.nome}
-                      <span className="ml-2 font-mono text-[11px] text-white/35">{c.prefixo}…</span>
+                      <span className="ml-2 font-mono text-[11px] text-white/50">{c.prefixo}…</span>
                       {c.ferramentas?.length ? (
                         <span className="ml-2 rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] text-white/50">
                           só {c.ferramentas.join(", ")}
                         </span>
                       ) : null}
                     </p>
-                    <p className="text-[11px] text-white/35">
+                    <p className="text-[11px] text-white/50">
                       criada em {new Date(c.created_at).toLocaleDateString("pt-BR")}
                       {" · "}
                       {c.ultimo_uso

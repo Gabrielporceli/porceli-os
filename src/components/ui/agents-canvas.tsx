@@ -72,7 +72,7 @@ function AgentNode({ data }: NodeProps<Node<AgentNodeData>>) {
         <Handle type="target" position={Position.Top} className="!pointer-events-none !h-0 !w-0 !border-0 !bg-transparent !top-1/2 !left-1/2" />
         <Handle type="source" position={Position.Top} className="!pointer-events-none !h-0 !w-0 !border-0 !bg-transparent !top-1/2 !left-1/2" />
         {a.principal && (
-          <span className="absolute -right-2 -top-1 z-10 rounded-full bg-[#4a4849] px-1.5 py-0.5 text-[9px] font-black uppercase text-white/85">
+          <span className="absolute -right-2 -top-1 z-10 rounded-full bg-[#4a4849] px-1.5 py-0.5 text-[9px] font-black uppercase text-white">
             Principal
           </span>
         )}
@@ -89,7 +89,7 @@ function AgentNode({ data }: NodeProps<Node<AgentNodeData>>) {
       </div>
       <div className="text-center">
         <p className="text-sm font-bold text-white">{a.nome}</p>
-        <p className="line-clamp-1 text-[11px] text-white/40">{a.papel}</p>
+        <p className="line-clamp-1 text-[11px] text-white/50">{a.papel}</p>
       </div>
       <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-bold uppercase", STATUS_STYLE[a.status])}>
         {a.status}
@@ -156,7 +156,7 @@ function SeletorCor({ atual, valor, onEscolher }: { atual: string; valor?: Avata
         <span className="h-3 w-3 rounded-full ring-1 ring-white/30" style={{ background: atual }} />
       </button>
       {aberto && (
-        <div className="absolute right-0 top-8 z-50 grid w-[132px] grid-cols-4 gap-1.5 rounded-xl border border-white/10 bg-[#141418] p-2 shadow-2xl">
+        <div className="absolute right-0 top-8 z-50 grid w-[132px] grid-cols-4 gap-1.5 rounded-xl border border-white/10 bg-[#2F2D2E] p-2 shadow-2xl">
           {CORES.map((c) => (
             <button
               key={c}
@@ -168,7 +168,7 @@ function SeletorCor({ atual, valor, onEscolher }: { atual: string; valor?: Avata
               }}
               className={cn(
                 "h-6 w-6 rounded-full transition hover:scale-110",
-                valor === c ? "ring-2 ring-white ring-offset-2 ring-offset-[#141418]" : "",
+                valor === c ? "ring-2 ring-white ring-offset-2 ring-offset-[#2F2D2E]" : "",
               )}
               style={{ background: COR_TERMINAL[c] }}
             />
@@ -224,7 +224,7 @@ function NomeEditavel({ nome, onSalvar }: { nome: string; onSalvar?: (nome: stri
 
 const STATUS_DOT: Record<AgentStatus, string> = {
   ativo: "bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,.7)]",
-  parado: "bg-white/30",
+  parado: "bg-white/20",
   erro: "bg-red-400 shadow-[0_0_8px_rgba(248,113,113,.7)]",
 };
 
@@ -261,7 +261,7 @@ function TerminalNode({ id, data }: NodeProps<Node<TerminalNodeData>>) {
       <Handle type="target" position={Position.Top} className="!pointer-events-none !h-0 !w-0 !border-0 !bg-transparent !top-1/2 !left-1/2" />
       <Handle type="source" position={Position.Top} className="!pointer-events-none !h-0 !w-0 !border-0 !bg-transparent !top-1/2 !left-1/2" />
       <div
-        className="flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-[#0b0b0f] transition-[border-color,box-shadow]"
+        className="flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-[#121212] transition-[border-color,box-shadow]"
         style={{
           borderColor: comAlfa(cor, selected ? 0.6 : 0.22),
           boxShadow: selected
@@ -282,7 +282,7 @@ function TerminalNode({ id, data }: NodeProps<Node<TerminalNodeData>>) {
         >
           <span className={cn("h-2 w-2 shrink-0 rounded-full", STATUS_DOT[a.status])} />
           <NomeEditavel nome={a.nome} onSalvar={onRename ? (n) => onRename(id, n) : undefined} />
-          <span className="hidden truncate text-[11px] text-white/35 sm:inline">{a.papel}</span>
+          <span className="hidden truncate text-[11px] text-white/50 sm:inline">{a.papel}</span>
           {a.principal && (
             <span className="shrink-0 rounded-full bg-amber-400/15 px-1.5 py-0.5 text-[9px] font-black uppercase text-amber-300">
               Principal
@@ -293,7 +293,7 @@ function TerminalNode({ id, data }: NodeProps<Node<TerminalNodeData>>) {
             <button
               type="button"
               onClick={focar}
-              className="rounded-md px-1.5 py-0.5 text-[11px] text-white/40 hover:bg-white/10 hover:text-white"
+              className="rounded-md px-1.5 py-0.5 text-[11px] text-white/50 hover:bg-white/10 hover:text-white"
               title="Ampliar este terminal (Ver todos volta à visão geral)"
             >
               Ampliar
@@ -302,7 +302,7 @@ function TerminalNode({ id, data }: NodeProps<Node<TerminalNodeData>>) {
               <button
                 type="button"
                 onClick={() => onEdit(id)}
-                className="rounded-md px-1.5 py-0.5 text-[11px] text-white/40 hover:bg-white/10 hover:text-white"
+                className="rounded-md px-1.5 py-0.5 text-[11px] text-white/50 hover:bg-white/10 hover:text-white"
                 title="Editar agente"
               >
                 Editar

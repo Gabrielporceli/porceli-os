@@ -235,7 +235,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
           <button
             type="button"
             onClick={onBack}
-            className="flex items-center gap-1 text-xs text-white/50 transition-colors hover:text-white/90"
+            className="flex items-center gap-1 text-xs text-white/50 transition-colors hover:text-white"
           >
             <Icon as={ArrowLeft2} size={14} />
             Voltar
@@ -244,7 +244,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
             value={title}
             onChange={(e) => onTitle(e.target.value)}
             placeholder="Nome do quadro"
-            className="w-48 rounded-full bg-white/[0.04] px-3.5 py-1.5 text-sm font-medium text-white outline-none transition-colors placeholder:text-white/40 hover:bg-white/[0.06] focus:bg-white/[0.08] sm:w-56"
+            className="w-48 rounded-full bg-white/[0.03] px-3.5 py-1.5 text-sm font-medium text-white outline-none transition-colors placeholder:text-white/50 hover:bg-white/[0.06] focus:bg-white/[0.06] sm:w-56"
           />
           <span className="rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-white/50">
             {kind === "mapa" ? "mapa mental" : "fluxograma"}
@@ -280,7 +280,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
           {arestaSelecionada && (
             <>
               <span className="mx-1 h-5 w-px bg-white/10" />
-              <span className="pl-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white/40">seta</span>
+              <span className="pl-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white/50">seta</span>
               <PillTabs
                 items={[{ value: "sim", label: "sim" }, { value: "não", label: "não" }]}
                 value={typeof arestaSelecionada.label === "string" ? arestaSelecionada.label : ""}
@@ -301,7 +301,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
           {nosSelecionados.length > 0 && (
             <>
               <span className="mx-1 h-5 w-px bg-white/10" />
-              <span className="pl-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white/40">forma</span>
+              <span className="pl-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white/50">forma</span>
               <PillTabs
                 items={FORMAS.map((f) => ({
                   value: f.id,
@@ -319,7 +319,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
           )}
         </div>
 
-        <p className="text-[11px] text-white/35">
+        <p className="text-[11px] text-white/50">
           duplo clique no card pra escrever · puxe a bolinha e solte no vazio pra criar ligado
         </p>
       </div>
@@ -342,7 +342,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
           deleteKeyCode={["Delete", "Backspace"]}
         >
           <Controls showInteractive={false} />
-          <Background variant={BackgroundVariant.Dots} gap={18} size={1.4} color="#2a2a30" />
+          <Background variant={BackgroundVariant.Dots} gap={18} size={1.4} color="#2F2D2E" />
         </ReactFlow>
       </div>
     </div>

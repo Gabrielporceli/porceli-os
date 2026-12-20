@@ -79,7 +79,7 @@ export default function Contracts() {
       case 'inactive':
         return <Badge variant="outline" className="bg-red-500/10 text-red-500 border-red-500/20 hover:bg-red-500/20 transition-all font-bold px-3 py-1 rounded-full">Inativo</Badge>;
       default:
-        return <Badge variant="outline" className="bg-white/5 text-white/50 border-white/10 font-bold px-3 py-1 rounded-full">Desconhecido</Badge>;
+        return <Badge variant="outline" className="bg-white/[0.06] text-white/50 border-white/10 font-bold px-3 py-1 rounded-full">Desconhecido</Badge>;
     }
   };
 
@@ -346,13 +346,13 @@ export default function Contracts() {
   if (isLoading) {
     return (
       <div className="space-y-6 md:space-y-8 animate-fade-in">
-        <div className="h-8 bg-Porceli-gray-700 rounded animate-pulse" />
+        <div className="h-8 bg-white/[0.06] rounded animate-pulse" />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {[...Array(3)].map((_, i) => (
-            <div key={i} className="h-24 bg-Porceli-gray-700 rounded animate-pulse" />
+            <div key={i} className="h-24 bg-white/[0.06] rounded animate-pulse" />
           ))}
         </div>
-        <div className="h-40 bg-Porceli-gray-700 rounded animate-pulse" />
+        <div className="h-40 bg-white/[0.06] rounded animate-pulse" />
       </div>
     );
   }
@@ -374,17 +374,17 @@ export default function Contracts() {
       {/* Expiring Contracts Alert */}
       {expiringContracts.length > 0 && (
         <div className="surface-flat no-elevation rounded-3xl overflow-hidden">
-          <div className="p-6 border-b border-white/5 flex items-center gap-3">
+          <div className="p-6 border-b border-white/[0.06] flex items-center gap-3">
             <Danger className="w-4 h-4 text-yellow-500" />
             <h3 className="text-lg font-semibold text-white tracking-tight">Atenção Prioritária</h3>
           </div>
-          <div className="divide-y divide-white/5">
+          <div className="divide-y divide-white/[0.06]">
             {expiringContracts.map((contract) => (
               <motion.div
                 key={contract.id}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 py-4 hover:bg-white/[0.04] transition-all duration-300"
+                className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8 px-4 sm:px-6 py-4 hover:bg-white/[0.03] transition-all duration-300"
               >
                 <div className="flex items-center gap-4 flex-1 min-w-0">
                   <div className="w-10 h-10 rounded-xl bg-yellow-500/10 flex items-center justify-center border border-yellow-500/10 shrink-0">
@@ -392,7 +392,7 @@ export default function Contracts() {
                   </div>
                   <div className="min-w-0">
                     <h4 className="text-white font-semibold truncate">{contract.client}</h4>
-                    <p className="text-white/40 text-xs">{contract.type} • Vence em {formatDate(contract.endDate)}</p>
+                    <p className="text-white/50 text-xs">{contract.type} • Vence em {formatDate(contract.endDate)}</p>
                   </div>
                 </div>
                 <div className="flex items-center justify-between sm:justify-end gap-6 shrink-0">
@@ -419,11 +419,11 @@ export default function Contracts() {
       {/* Master-Detail */}
       {contracts.length === 0 ? (
         <div className="surface-flat no-elevation rounded-3xl p-20 text-center">
-          <div className="w-20 h-20 bg-white/5 rounded-[2.5rem] flex items-center justify-center mx-auto mb-6 border border-white/5">
+          <div className="w-20 h-20 bg-white/[0.06] rounded-[2.5rem] flex items-center justify-center mx-auto mb-6 border border-white/[0.06]">
             <DocumentText className="w-10 h-10 text-white/20" />
           </div>
           <h3 className="text-lg font-semibold text-white mb-2 tracking-tight">Vazio por aqui</h3>
-          <p className="text-white/40 text-sm max-w-xs mx-auto">Novos contratos aparecerão automaticamente ao fechar negócios com valores mensais.</p>
+          <p className="text-white/50 text-sm max-w-xs mx-auto">Novos contratos aparecerão automaticamente ao fechar negócios com valores mensais.</p>
         </div>
       ) : (
         <MasterDetail
@@ -442,7 +442,7 @@ export default function Contracts() {
                     <motion.p
                       animate={{ scale: isSelected ? 1.15 : 1 }}
                       transition={{ duration: 0.25 }}
-                      className={cn("font-semibold whitespace-nowrap leading-snug text-sm origin-left", isSelected ? "text-white" : "text-white/40")}
+                      className={cn("font-semibold whitespace-nowrap leading-snug text-sm origin-left", isSelected ? "text-white" : "text-white/50")}
                     >{name}</motion.p>
                   </div>
                   <div className="relative h-[14px] mt-0.5">
@@ -465,7 +465,7 @@ export default function Contracts() {
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute inset-0 text-[10px] text-white/30"
+                          className="absolute inset-0 text-[10px] text-white/50"
                         >
                           {cc.length} {cc.length === 1 ? 'contrato' : 'contratos'}
                         </motion.p>
@@ -480,7 +480,7 @@ export default function Contracts() {
               {selectedContracts.map((contract) => (
                 <div
                   key={contract.id}
-                  className="bg-white/[0.04] hover:bg-white/[0.07] border border-white/[0.06] rounded-2xl px-4 py-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors"
+                  className="bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-2xl px-4 py-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors"
                 >
                   {/* Info */}
                   <div className="flex items-center gap-4 flex-1 min-w-0">
@@ -489,7 +489,7 @@ export default function Contracts() {
                       contract.status === 'active' && "bg-green-500/10",
                       contract.status === 'expiring' && "bg-yellow-500/10",
                       contract.status === 'concluded' && "bg-blue-500/10",
-                      contract.status === 'inactive' && "bg-white/5",
+                      contract.status === 'inactive' && "bg-white/[0.06]",
                     )}>
                       <DollarCircle className={cn(
                         "w-4 h-4",
@@ -521,14 +521,14 @@ export default function Contracts() {
                         {getStatusBadge(contract.status)}
                       </div>
                       <div>
-                        <p className="text-white/30 text-[10px] font-black uppercase tracking-widest mb-1">Valor</p>
+                        <p className="text-white/50 text-[10px] font-black uppercase tracking-widest mb-1">Valor</p>
                         <div className="flex items-baseline gap-1">
                           <span className="text-sm font-semibold text-white">{formatCurrency(contract.monthlyValue)}</span>
                           <span className="text-white/20 text-xs">/mês</span>
                         </div>
                       </div>
                       <div>
-                        <p className="text-white/30 text-[10px] font-black uppercase tracking-widest mb-1">Vigência</p>
+                        <p className="text-white/50 text-[10px] font-black uppercase tracking-widest mb-1">Vigência</p>
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-white/50 text-xs">
                           <Calendar className="w-3 h-3 opacity-40 shrink-0" />
                           <span>{formatDate(contract.startDate)}</span>

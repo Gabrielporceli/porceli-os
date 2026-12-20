@@ -65,17 +65,17 @@ const PostIt = memo(function PostIt({
       </div>
 
       {texto ? (
-        <p className="mt-1.5 line-clamp-[7] whitespace-pre-line text-xs leading-relaxed text-white/55">
+        <p className="mt-1.5 line-clamp-[7] whitespace-pre-line text-xs leading-relaxed text-white/50">
           {texto}
         </p>
       ) : (
-        <p className="mt-1.5 text-xs italic text-white/25">vazia</p>
+        <p className="mt-1.5 text-xs italic text-white/20">vazia</p>
       )}
 
       {nota.folder && (
-        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-white/[0.07] pt-2.5">
+        <div className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 border-t border-white/[0.06] pt-2.5">
           {nota.folder && (
-            <span className="flex min-w-0 items-center gap-1 text-[10px] font-black uppercase tracking-widest text-white/35">
+            <span className="flex min-w-0 items-center gap-1 text-[10px] font-black uppercase tracking-widest text-white/50">
               <Icon as={Folder2} size={11} />
               {/* Só a última pasta: o caminho inteiro não cabe e o que
                   interessa no card é onde ela está, não como se chega lá. */}

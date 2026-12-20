@@ -101,7 +101,7 @@ function Btn({
       disabled={disabled}
       onClick={onClick}
       className={`flex h-8 w-8 items-center justify-center rounded-full transition-[background-color,color,transform] duration-150 active:scale-[.97] disabled:cursor-not-allowed disabled:opacity-30 disabled:active:scale-100 ${
-        active ? 'bg-white/[0.13] text-white' : 'text-white/65 hover:bg-white/[0.11] hover:text-white'
+        active ? 'bg-white/10 text-white' : 'text-white/70 hover:bg-white/10 hover:text-white'
       }`}
     >
       {children}

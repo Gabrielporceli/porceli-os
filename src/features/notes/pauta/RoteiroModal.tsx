@@ -7,7 +7,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { cn } from "@/lib/utils";
 import type { Ideia } from "./usePauta";
 
-const field = "bg-white/[0.03] border-white/[0.05] text-white placeholder:text-white/20 rounded-xl";
+const field = "bg-white/[0.03] border-white/[0.06] text-white placeholder:text-white/50 rounded-xl";
 const label = "text-white/70 text-xs font-bold uppercase tracking-widest";
 const VAZIO = "__vazio__";
 

@@ -16,7 +16,7 @@ export function ContractsSearch({ searchTerm, onSearchChange, onFiltersOpen }: C
         <SearchNormal1 className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-white/50" />
         <Input
           placeholder="Buscar contratos..."
-          className="pl-10 bg-Porceli-gray-800 border-Porceli-gray-600 text-white placeholder:text-white/50"
+          className="pl-10 bg-white/[0.06] border-white/[0.06] text-white placeholder:text-white/50"
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
         />
