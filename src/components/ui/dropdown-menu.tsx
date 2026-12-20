@@ -5,6 +5,7 @@ import * as DropdownMenuPrimitive from "@radix-ui/react-dropdown-menu";
 import * as React from "react";
 
 import { cn } from "@/lib/utils";
+import { MenuFluido } from "./menu-fluido";
 import { CheckIcon, ChevronRightIcon, DotFilledIcon } from "@radix-ui/react-icons";
 
 type PointerDownEvent = Parameters<
@@ -67,7 +68,7 @@ const DropdownMenuContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
 >(
   (
-    { className, sideOffset = 4, onPointerDown, onPointerDownOutside, onCloseAutoFocus, ...props },
+    { className, sideOffset = 10, children, onPointerDown, onPointerDownOutside, onCloseAutoFocus, ...props },
     ref,
   ) => {
     const isCloseFromMouse = React.useRef<boolean>(false);
@@ -110,14 +111,17 @@ const DropdownMenuContent = React.forwardRef<
           ref={ref}
           sideOffset={sideOffset}
           className={cn(
-            "z-[5000000] w-[var(--radix-dropdown-menu-trigger-width)] overflow-hidden rounded-lg border border-Porceli-gray-600 bg-Porceli-gray-700 p-1 text-white shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+            "z-[5000000] w-[var(--radix-dropdown-menu-trigger-width)] overflow-hidden rounded-lg border border-Porceli-gray-600 bg-Porceli-gray-700 p-1 text-white shadow-lg",
             className,
           )}
           onPointerDown={handlePointerDown}
           onPointerDownOutside={handlePointerDownOutside}
           onCloseAutoFocus={handleCloseAutoFocus}
           {...props}
-        />
+        >
+          <MenuFluido />
+          {children}
+        </DropdownMenuPrimitive.Content>
       </DropdownMenuPrimitive.Portal>
     );
   },

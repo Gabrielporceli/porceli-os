@@ -278,3 +278,12 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
       · área das linhas medida até o fim da tela: a página não rola, só a
         tabela;
       · no celular, onde a tabela vira cards, volta a rolar com a página.
+
+
+18. ABERTURA DOS MENUS (select, menu de ações, calendário e horário)
+------------------------------------------------------------
+  O menu escorre para fora do botão, preso por um pescoço que afina e rompe, e
+  os itens entram um atrás do outro. Fechar é o caminho de volta, mais rápido.
+  Cor, borda e cantos são os do próprio menu. Já vem pronto em Select,
+  DropdownMenu e Popover (ui/menu-fluido.tsx): não colocar outra animação de
+  abrir ou fechar por cima.
