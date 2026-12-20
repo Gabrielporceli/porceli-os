@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { StatsCard } from "@/components/Dashboard/StatsCard";
 import { FunnelCard } from "@/components/Dashboard/FunnelCard";
-import { MetaMesCard } from "@/components/Dashboard/MetaMesCard";
+import { MetaAnoCard } from "@/components/Dashboard/MetaAnoCard";
 import { MiniSparklineCard } from "@/components/Dashboard/MiniSparklineCard";
 import {
   Calendar,
@@ -86,8 +86,8 @@ export default function Dashboard() {
 
       Mapa no xl (colunas 1-6):
         linha 1   [ Faturamento ][MRR][ARR][   Funil    ]
-        linha 2   [ Meta do mês ][Cli][Vcr][   Funil    ]
-        linha 3   [ Meta do mês ][Recebíveis][   Funil    ]
+        linha 2   [ Meta do ano ][Cli][Vcr][   Funil    ]
+        linha 3   [ Meta do ano ][Recebíveis][   Funil    ]
         linha 4-5 [      Gráfico 4×3       ][  O ano 2×2 ]
         linha 6   [      Gráfico 4×3       ][  Saúde 2×2 ]
         linha 7   [ Comparativo ][Churn][Conc][  Saúde 2×2 ]
@@ -107,8 +107,8 @@ export default function Dashboard() {
         </div>
       </Card>
 
-      {/* Meta do mês — 2×2, logo abaixo do faturamento que enche o anel. */}
-      <MetaMesCard previsto={d.faturamentoGeralMesAtual} className="h-full col-span-2 max-md:order-1 md:row-span-2 xl:col-start-1 xl:row-start-2" />
+      {/* Meta do ano — 2×2. */}
+      <MetaAnoCard faturado={d.revenueKPIs.totalCurrent} className="h-full col-span-2 max-md:order-1 md:row-span-2 xl:col-start-1 xl:row-start-2" />
 
       {/* Números principais — 1×1, borda curvada + círculo de vidro. */}
       <StatsCard title={curto ? "MRR" : "MRR (Mensal)"} value={d.formatCurrency(d.monthlyRevenue)} icon={DollarCircle} description="Mensalidades valendo hoje" valueClassName={stat} className="h-full max-md:order-2 xl:col-start-3 xl:row-start-1" />

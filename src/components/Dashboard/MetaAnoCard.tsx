@@ -3,12 +3,12 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Edit2 } from "iconsax-react";
 import { Card } from "@/components/ui/card";
 import { AnimatedValue } from "@/components/ui/AnimatedValue";
-import { useMetaMensal } from "@/hooks/useMetaMensal";
+import { useMetaAnual } from "@/hooks/useMetaAnual";
 import { cn } from "@/lib/utils";
 
 interface Props {
-  /** Faturamento previsto do mês: pago + pendente, o mesmo número do card roxo. */
-  previsto: number;
+  /** Faturado no ano: pago + pendente, o mesmo "Total faturado" do card O ano. */
+  faturado: number;
   className?: string;
 }
 
@@ -17,11 +17,11 @@ const VOLTA = 2 * Math.PI * RAIO;
 const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL", maximumFractionDigits: 0 });
 
 /**
- * Meta do mês: quanto do faturamento previsto já cobre a meta, num anel.
- * O lápis troca a meta ali mesmo. Passou de 100%, o anel fica verde.
+ * Meta do ano: quanto do faturado no ano já cobre a meta, num anel no roxo da
+ * marca. O lápis troca a meta ali mesmo.
  */
-export function MetaMesCard({ previsto, className }: Props) {
-  const { meta, salvar } = useMetaMensal();
+export function MetaAnoCard({ faturado, className }: Props) {
+  const { meta, salvar } = useMetaAnual();
   const [editando, setEditando] = useState(false);
   const [texto, setTexto] = useState("");
   // Começa vazio e enche ao entrar na tela.
@@ -31,8 +31,8 @@ export function MetaMesCard({ previsto, className }: Props) {
     return () => clearTimeout(t);
   }, []);
 
-  const pct = previsto / meta;
-  const falta = meta - previsto;
+  const pct = faturado / meta;
+  const falta = meta - faturado;
   const batida = falta <= 0;
   const arco = cheio ? Math.max(0, Math.min(1, pct)) : 0;
 
@@ -49,7 +49,7 @@ export function MetaMesCard({ previsto, className }: Props) {
   return (
     <Card className={cn("surface-flat flex flex-col p-5", className)}>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[10px] font-black uppercase tracking-widest text-white/50">Meta do mês</p>
+        <p className="text-[10px] font-black uppercase tracking-widest text-white/50">Meta do ano</p>
         <button type="button" onClick={abrir} title="Trocar a meta" aria-label="Trocar a meta" className="acao-vidro so-icone">
           <Edit2 size={14} color="currentColor" />
         </button>
@@ -60,11 +60,11 @@ export function MetaMesCard({ previsto, className }: Props) {
           <circle cx="50" cy="50" r={RAIO} fill="none" stroke="#fff" strokeOpacity=".12" strokeWidth="8" />
           <circle
             cx="50" cy="50" r={RAIO} fill="none"
-            stroke={batida ? "#34d399" : "#9b6bef"}
+            stroke="#6829c0"
             strokeWidth="8" strokeLinecap="round"
             strokeDasharray={`${VOLTA * arco} ${VOLTA}`}
             strokeOpacity={arco > 0 ? 1 : 0}
-            style={{ transition: "stroke-dasharray 1s cubic-bezier(.22,1,.36,1), stroke .4s" }}
+            style={{ transition: "stroke-dasharray 1s cubic-bezier(.22,1,.36,1)" }}
           />
         </svg>
         <div className="relative text-center">
@@ -88,7 +88,7 @@ export function MetaMesCard({ previsto, className }: Props) {
                 R$
                 <input
                   autoFocus
-                  aria-label="Meta de faturamento do mês, em reais"
+                  aria-label="Meta de faturamento do ano, em reais"
                   inputMode="numeric"
                   value={texto ? Number(texto).toLocaleString("pt-BR") : ""}
                   onFocus={(e) => e.target.select()}

@@ -2,7 +2,7 @@
  * Etapas do funil: o valor em aberto no topo, uma barra dividida pelo valor de
  * cada etapa e a lista na ordem do Kanban (cor, nome, leads e valor).
  *
- * A cor é a mesma da coluna no Kanban, em tom mais claro para o card escuro.
+ * As cores são as da marca, não as das colunas do Kanban.
  * Etapa sem lead continua na lista: zerada também é informação.
  */
 import { Card } from "@/components/ui/card";
@@ -13,7 +13,6 @@ interface Etapa {
   name: string;
   count: number;
   value: number;
-  color: string;
 }
 
 interface Props {
@@ -21,15 +20,9 @@ interface Props {
   className?: string;
 }
 
-/** Cor da coluna do Kanban ("bg-green-500") → tom usado aqui. */
-const TONS: Record<string, string> = {
-  gray: "#b9b6b8", slate: "#b9b6b8", zinc: "#b9b6b8",
-  green: "#6fd39a", emerald: "#6fd39a", teal: "#5fd0c5", cyan: "#6fd0ea",
-  blue: "#8cc4ff", indigo: "#9aa5ff", purple: "#b48cf5", violet: "#b48cf5",
-  pink: "#f59ac8", red: "#ff9a7c", rose: "#ff9a7c", orange: "#ffb070",
-  yellow: "#f4d774", amber: "#f4d774", lime: "#cdf06a",
-};
-const tomDe = (cor: string) => TONS[cor.match(/bg-([a-z]+)/)?.[1] ?? ""] ?? TONS.gray;
+/** Cores da marca na ordem das etapas: cinza, branco e o roxo #6829c0 com seus tons. */
+const CORES = ["#858184", "#f4f4f4", "#c3a9e6", "#6829c0", "#9468d3"];
+const corDe = (etapa: Etapa, etapas: Etapa[]) => CORES[etapas.indexOf(etapa) % CORES.length];
 const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 export function FunnelCard({ etapas, className }: Props) {
@@ -59,7 +52,7 @@ export function FunnelCard({ etapas, className }: Props) {
                 key={e.name}
                 title={`${e.name}: ${reais(e.value)}`}
                 className="min-w-2 rounded-lg transition-[flex-grow] duration-500 ease-out"
-                style={{ background: tomDe(e.color), flexGrow: e.value, flexBasis: 0 }}
+                style={{ background: corDe(e, etapas), flexGrow: e.value, flexBasis: 0 }}
               />
             ))}
           </div>
@@ -67,7 +60,7 @@ export function FunnelCard({ etapas, className }: Props) {
           <ul className="flex flex-1 flex-col">
             {etapas.map((e) => (
               <li key={e.name} className="flex min-h-11 flex-1 items-center gap-3 border-t border-white/10 py-2 text-sm">
-                <i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: tomDe(e.color) }} />
+                <i className="h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: corDe(e, etapas) }} />
                 <span className="min-w-0 flex-1 truncate text-white/85">
                   {e.name} <span className="ml-1 tabular-nums text-white/50">{e.count}</span>
                 </span>

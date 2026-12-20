@@ -299,7 +299,7 @@ export function useDashboardData() {
   // Etapas do funil na ordem do Kanban, com leads e valor em aberto, inclusive
   // as vazias. Os "Follow up 1D, 2D, 5D…" são a mesma etapa em dias diferentes
   // e viram uma linha só.
-  const funnelStages: { name: string; count: number; value: number; color: string }[] = [];
+  const funnelStages: { name: string; count: number; value: number }[] = [];
   for (const s of funnelStagesFiltered as any[]) {
     const nome = String(s?.name || "");
     const name = norm(nome).startsWith("follow up") ? "Follow up" : nome;
@@ -309,7 +309,7 @@ export function useDashboardData() {
     if (igual) {
       igual.count += daEtapa.length;
       igual.value += value;
-    } else funnelStages.push({ name, count: daEtapa.length, value, color: String(s?.color || "") });
+    } else funnelStages.push({ name, count: daEtapa.length, value });
   }
 
   // ===== Séries reais mês a mês (últimos 6 meses, o atual por último) =====
