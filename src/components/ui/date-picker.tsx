@@ -20,12 +20,14 @@ interface DatePickerProps {
     setDate: (date?: Date) => void;
     className?: string;
     placeholder?: string;
+    /** Data como 22/12/2026, para campo estreito. No celular já é sempre assim. */
+    curto?: boolean;
 }
 
-export function DatePicker({ date, setDate, className, placeholder = "Selecione uma data" }: DatePickerProps) {
+export function DatePicker({ date, setDate, className, placeholder = "Selecione uma data", curto: forcarCurto = false }: DatePickerProps) {
     // Celular: "20/11/2026" no lugar de "20 de novembro de 2026", que passava
     // por cima do campo ao lado (ex.: o ícone do horário).
-    const curto = useIsMobile();
+    const curto = useIsMobile() || forcarCurto;
     // Fecha ao escolher o dia: aberto, o calendário ficava por cima do campo seguinte e parecia ser dele
     // (renegociação da Luz Solar, 05/11/2026).
     const [aberto, setAberto] = React.useState(false);

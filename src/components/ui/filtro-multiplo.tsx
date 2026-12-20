@@ -13,13 +13,14 @@ interface Props {
   selecionados: string[];
   onChange: (valores: string[]) => void;
   opcoes: string[];
+  className?: string;
 }
 
 /**
  * Filtro com a cara do Select que aceita várias opções (o mesmo do Tracking).
  * Nada marcado = todas. O menu fica aberto entre os cliques.
  */
-export function FiltroMultiplo({ rotuloTodos, rotuloPlural, selecionados, onChange, opcoes }: Props) {
+export function FiltroMultiplo({ rotuloTodos, rotuloPlural, selecionados, onChange, opcoes, className }: Props) {
   const texto =
     selecionados.length === 0 ? rotuloTodos : selecionados.length === 1 ? selecionados[0] : `${selecionados.length} ${rotuloPlural}`;
   const alternar = (v: string) =>
@@ -48,6 +49,7 @@ export function FiltroMultiplo({ rotuloTodos, rotuloPlural, selecionados, onChan
           PILULA_FILTRO,
           "flex w-full items-center justify-between gap-2 px-4 text-sm outline-none hover:bg-white/10 focus-visible:ring-2 focus-visible:ring-white/40",
           selecionados.length > 0 ? "text-white" : "text-white/70",
+          className,
         )}
       >
         <span className="truncate">{texto}</span>
