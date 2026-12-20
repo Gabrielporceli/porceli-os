@@ -1574,7 +1574,7 @@ export default function Calendar() {
             </div>
 
             {/* Direita: formulário (rótulo em cima de cada campo, sem caixas dentro de caixas) */}
-            <div className="w-full md:w-[330px] shrink-0 md:overflow-y-auto custom-scrollbar p-4 md:p-5 flex flex-col gap-5">
+            <div className="w-full md:w-[330px] shrink-0 md:overflow-y-auto overflow-x-hidden scrollbar-hide p-4 md:p-5 flex flex-col gap-5">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-semibold text-white">
                   <TrocaTexto>{createMeetLink ? "Novo evento no Google" : "Nova atividade"}</TrocaTexto>
@@ -1686,7 +1686,7 @@ export default function Calendar() {
           <DialogDescription className="px-5 pt-1 text-white/70">
             Preencha os detalhes da nova atividade
           </DialogDescription>
-          <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
+          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden scrollbar-hide p-5 space-y-3">
             <div className="space-y-1">
               <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Título</label>
               <input 
@@ -1810,7 +1810,7 @@ export default function Calendar() {
             Altere os detalhes desta atividade
           </DialogDescription>
           
-          <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
+          <div className="flex-1 min-h-0 overflow-y-auto overflow-x-hidden scrollbar-hide p-5 space-y-3">
             <div className="space-y-1">
               <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Título</label>
               <input 
