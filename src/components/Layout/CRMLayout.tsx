@@ -5,7 +5,8 @@ import { SystemAlerts } from "./SystemAlerts";
 import { PageTransitionProvider } from "@/components/ui/PageTransition";
 import { QuandoPronto } from "@/components/ui/QuandoPronto";
 import { supabase } from "@/integrations/supabase/client";
-import { appBackgroundStyle } from "@/lib/appBackground";
+import { appBackgroundStyle, FUNDO } from "@/lib/appBackground";
+import { FundoQuadrados } from "./FundoQuadrados";
 
 interface CRMLayoutProps {
   children: React.ReactNode;
@@ -19,15 +20,16 @@ export function CRMLayout({ children }: CRMLayoutProps) {
     supabase.from("clients").select("id").limit(1);
   }, []);
   return (
-    <div className="min-h-screen bg-porceli-dark">
+    <div className="min-h-screen bg-porceli-dark" data-fundo={FUNDO}>
       {/* Background fixo — não estica com o conteúdo.
           Wallpaper + escurecimento + grão numa camada só, com
           background-blend-mode. O grão NÃO pode voltar a ser uma div com
           mix-blend-mode por cima: ver appBackground.ts. */}
-      <div
-        className="fixed inset-0"
-        style={appBackgroundStyle}
-      />
+      {FUNDO === "quadrados" ? (
+        <FundoQuadrados />
+      ) : (
+        <div className="fixed inset-0" style={appBackgroundStyle} />
+      )}
 
       {/* Troca de página sem véu: a página aparece inteira e suave quando
           terminou de carregar (QuandoPronto, logo abaixo). O provider fica só

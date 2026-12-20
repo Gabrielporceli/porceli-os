@@ -55,7 +55,12 @@ function build(image: string, dim: number): CSSProperties {
   };
 }
 
-/** Fundo das telas internas (CRMLayout). */
+/** Qual fundo as telas internas usam: "quadrados" (o do site, ver
+ *  Layout/FundoQuadrados.tsx) ou "imagem" (o wallpaper). Trocar aqui muda
+ *  também a barra lateral e a faixa do Kanban, que repintam o fundo. */
+export const FUNDO: "quadrados" | "imagem" = "quadrados" as "quadrados" | "imagem";
+
+/** Wallpaper das telas internas (CRMLayout). */
 export const appBackgroundStyle = build("/app-bg.webp", 0.25);
 
 /* ── Login ──
