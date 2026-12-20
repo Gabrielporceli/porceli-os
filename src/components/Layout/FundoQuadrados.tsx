@@ -1,7 +1,7 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Fundo do site porcelicompany.com.br: preto com quadrados de 64px que
+ * Fundo do site porcelicompany.com.br, em cinza: quadrados de 64px que
  * acendem em roxo em volta do que está sob o mouse (no site é a
  * `.cta-grade-branca`).
  *

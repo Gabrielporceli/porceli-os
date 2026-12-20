@@ -376,7 +376,7 @@ button:focus-visible,
   /* Fundo de quadrados: o desfoque de 20px apaga linhas de 1px, então o
      vidro da barra vira um escuro liso. */
   [data-fundo="quadrados"] .side-nav::before {
-    background: #171717;
+    background: #1a1919;
     filter: none;
   }
   .side-nav::after {
@@ -1868,7 +1868,7 @@ html.teclado-aberto .agente-foco {
   inset: 0;
   overflow: hidden;
   pointer-events: none;
-  background-color: #000;
+  background-color: #2F2D2E;
   background-image:
     linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
     linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
@@ -1899,8 +1899,9 @@ html.teclado-aberto .agente-foco {
   .fundo-luz { transition: opacity 0.2s linear; }
   .fundo-luz-grade { transition: none; }
 }
-/* Sobre o preto, o vidro quase transparente sumiria: todo card usa o mesmo
-   cinza do .surface-flat. Vale também no Kanban, onde a faixa que rola corta
-   o desfoque e as linhas passariam nítidas por trás dos cards. */
+/* O fundo é o cinza que os cards usavam: para não sumirem, aqui eles ficam no
+   cinza escuro da escala (#121212). Vale também no Kanban, onde a faixa que
+   rola corta o desfoque e as linhas passariam nítidas por trás dos cards. */
 [data-fundo="quadrados"] .liquid-glass:not(.liquid-glass .liquid-glass),
-[data-fundo="quadrados"] .dc-single:not(.dc-kanban-card .dc-single) { background: rgba(47, 45, 46, 0.72) !important; }
+[data-fundo="quadrados"] .surface-flat,
+[data-fundo="quadrados"] .dc-single:not(.dc-kanban-card .dc-single) { background: rgba(18, 18, 18, 0.72) !important; }
