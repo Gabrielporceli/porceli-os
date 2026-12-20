@@ -843,6 +843,13 @@ button:focus-visible,
     backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
     -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
   }
+  /* Dentro de card ou janela, que já são desse cinza: só clareia (quem está por cima é
+     mais claro). O desfoque fica para os que flutuam sobre conteúdo (Central de Agentes). */
+  :is(.dc-single, .surface-flat, .surface-modal, .liquid-glass, .side-nav, [role="dialog"], [role="alertdialog"]) .lqg-lens--cinza {
+    background-color: rgba(255, 255, 255, 0.06);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
   .lqg-lens--success { background-color: rgba(22, 163, 74, 0.55); }
   .lqg-btn:hover .lqg-lens--success { background-color: rgba(22, 163, 74, 0.72); }
   .lqg-lens--danger { background-color: rgba(220, 38, 38, 0.55); }
@@ -1739,6 +1746,9 @@ button.vidro-vermelho:hover:not(:disabled) {
 }
 .lqg-btn:hover:not(:disabled) .lqg-lens--cinza {
   background-color: rgba(70, 67, 69, 0.8);
+}
+:is(.dc-single, .surface-flat, .surface-modal, .liquid-glass, .side-nav, [role="dialog"], [role="alertdialog"]) .lqg-btn:hover:not(:disabled) .lqg-lens--cinza {
+  background-color: rgba(255, 255, 255, 0.1);
 }
 
 /* ── Logo de carregamento "respirando" ── */

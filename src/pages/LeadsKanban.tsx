@@ -592,7 +592,6 @@ export default function LeadsKanban() {
         <motion.div
         >
           <LiquidGlassButton
-            tint="cinza"
             onClick={() => setIsAddStageModalOpen(true)}
             className="h-11 px-6 text-xs font-bold uppercase tracking-widest"
           >
