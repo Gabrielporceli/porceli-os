@@ -236,6 +236,10 @@ export default function Clients() {
       <ClientsSearch
         searchTerm={searchTerm}
         onSearchChange={setSearchTerm}
+        status={activeFilters.status}
+        onStatusChange={(status) => setActiveFilters((f) => ({ ...f, status }))}
+        plan={activeFilters.plan}
+        onPlanChange={(plan) => setActiveFilters((f) => ({ ...f, plan }))}
         onFiltersOpen={() => setIsFiltersOpen(true)}
         onNewClient={() => setIsNewClientModalOpen(true)}
       />
