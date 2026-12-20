@@ -72,7 +72,7 @@ const DropdownMenuContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
 >(
   (
-    { className, sideOffset = 14, children, onPointerDown, onPointerDownOutside, onCloseAutoFocus, ...props },
+    { className, sideOffset = 4, children, onPointerDown, onPointerDownOutside, onCloseAutoFocus, ...props },
     ref,
   ) => {
     const isCloseFromMouse = React.useRef<boolean>(false);

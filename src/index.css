@@ -1839,3 +1839,9 @@ html.teclado-aberto .agente-foco {
   }
   .lista-4::-webkit-scrollbar { display: none; }
 }
+
+/* Menu ainda saindo do botão: não recebe clique (ui/menu-fluido.tsx). */
+[data-abrindo],
+[data-abrindo] * {
+  pointer-events: none !important;
+}

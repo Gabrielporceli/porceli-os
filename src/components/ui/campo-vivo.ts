@@ -1,31 +1,26 @@
 import { saturate, stepSpring, type Spring } from "./vidro/physics";
 
 /*
-  O botão de um menu (Select, data, horário…) com corpo elástico: incha no toque e
-  acende onde o dedo encosta, estica na direção do menu enquanto o pescoço segura,
-  leva o tranco quando ele rompe e outro quando o menu volta para dentro.
+  O botão que vira menu (Select, data, horário…), antes e depois de virar: incha e
+  acende no toque, é jogado para baixo quando o menu vai abrir, some enquanto o menu
+  está no lugar dele e, na volta, o texto reaparece da esquerda para a direita.
 
-  Quem se mexe é uma "pele" com o fundo e a borda do botão, mais os filhos dele. A
-  caixa do botão fica parada: a posição e a largura do menu são medidas nela.
+  Quem se mexe é uma "pele" com o fundo do botão, mais os filhos dele. A caixa do
+  botão fica parada: a posição e a largura do menu são medidas nela.
 */
 const PRESS = { omega: 24, zeta: 0.5 };
-const PUXAO = { omega: 30, zeta: 0.62 };
-const TRANCO = { omega: 20, zeta: 0.27 };
-/** Pixels: quanto incha, quanto a borda vai atrás do menu, quanto a outra acompanha e quanto estreita. */
-const INCHA = 3, ESTICA = 5.5, ACOMPANHA = 1.5, ESTREITA = 2.5;
+/** Tranco do clique (MORPH da Liquid Glass: kick, throw, swing). */
+const QUEDA = { omega: 6.19, zeta: 0.6, impulso: 80 };
+const INCHA = 3;
 
-const APAGA = ["background", "border-color", "box-shadow", "transition"] as const;
 const vivos = new WeakMap<HTMLElement, CampoVivo>();
 const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export class CampoVivo {
   private press: Spring = { x: 0, v: 0 };
-  private puxao: Spring = { x: 0, v: 0 };
-  private solavanco: Spring = { x: 0, v: 0 };
+  private queda: Spring = { x: 0, v: 0 };
   private luz: Spring = { x: 0, v: 0 };
   private apertado = false;
-  private alvoPuxao = 0;
-  private d = 1;
   private pele: HTMLSpanElement | null = null;
   private brilho: HTMLSpanElement | null = null;
   private quadro = 0;
@@ -39,52 +34,67 @@ export class CampoVivo {
     return v;
   }
 
-  apertar(x?: number, y?: number) {
+  apertar(x: number, y: number) {
     this.apertado = true;
     this.acordar();
     const r = this.botao.getBoundingClientRect();
-    this.brilho?.style.setProperty("background", `radial-gradient(circle ${Math.max(r.height * 1.6, 60)}px at ${(x ?? r.left + r.width / 2) - r.left}px ${(y ?? r.top + r.height / 2) - r.top}px, rgba(255,255,255,.2), transparent)`);
+    this.brilho?.style.setProperty("background", `radial-gradient(circle ${Math.max(r.height * 1.6, 60)}px at ${x - r.left}px ${y - r.top}px, rgba(255,255,255,.2), transparent)`);
   }
   soltar() { this.apertado = false; }
-  /** Pelo teclado não há toque: um empurrãozinho no lugar dele. */
-  cutucar() { if (this.press.x < 0.1) this.press.v += 9; this.acordar(); }
-  /** `quanto` 0–1: o pescoço segurando. `d` 1 = menu embaixo, -1 = em cima. */
-  puxar(quanto: number, d: number) { this.alvoPuxao = quanto; this.d = d; if (quanto > 0.01) this.acordar(); }
-  /** Pescoço rompeu: o botão pula para longe do menu e volta balançando. */
-  romper() { this.alvoPuxao = 0; this.solavanco.v -= this.d * 85; this.acordar(); }
-  /** O menu voltou para dentro. */
-  receber() { this.alvoPuxao = 0; this.solavanco.v -= this.d * 60; this.press.v += 11; this.acordar(); }
-  get tranco() { return this.solavanco.x; }
-
-  private folgas() {
-    const g = this.press.x * INCHA, p = this.puxao.x, s = this.solavanco.x;
-    const perto = g + p * ESTICA, longe = g - p * ACOMPANHA;
-    const [cima, baixo] = this.d > 0 ? [longe, perto] : [perto, longe];
-    return { lado: g - p * ESTREITA, cima: cima - s, baixo: baixo + s };
+  /** O menu vai abrir: o botão é jogado para baixo e volta balançando. */
+  atirar() { this.queda.v += QUEDA.impulso; this.acordar(); }
+  /** Com o menu no lugar dele o botão some; ele continua lá para o foco e o teclado. */
+  cobrir(sim: boolean) {
+    if (sim) {
+      this.botao.style.setProperty("transition", "none", "important");
+      this.botao.style.setProperty("opacity", "0", "important");
+    } else {
+      this.botao.style.removeProperty("opacity");
+      if (!this.pele) this.botao.style.removeProperty("transition");
+    }
+  }
+  /** O menu voltou a ser botão: um leve inchaço, e o texto entra saindo do desfoque. */
+  receber() {
+    this.cobrir(false);
+    this.press.v += 8;
+    this.acordar();
+    for (const f of this.filhos())
+      f.animate(
+        f instanceof SVGElement
+          ? [{ opacity: 0 }, {}]
+          : [
+              { maskImage: "linear-gradient(90deg,#000 40%,transparent 60%)", maskSize: "260% 100%", maskPosition: "100% 0", filter: "blur(7px)" },
+              { maskImage: "linear-gradient(90deg,#000 40%,transparent 60%)", maskSize: "260% 100%", maskPosition: "0% 0", filter: "blur(0px)" },
+            ],
+        { duration: 380, easing: "cubic-bezier(.22,1,.36,1)" },
+      );
   }
 
   /** Onde o botão está desenhado agora. */
   rect() {
     const r = this.botao.getBoundingClientRect();
-    if (!this.pele) return r;
-    const f = this.folgas();
-    return new DOMRect(r.left - f.lado, r.top - f.cima, r.width + 2 * f.lado, r.height + f.cima + f.baixo);
+    const g = this.press.x * INCHA;
+    return new DOMRect(r.left - g, r.top - g + this.queda.x, r.width + 2 * g, r.height + 2 * g);
+  }
+
+  private filhos() {
+    return ([...this.botao.children] as (HTMLElement | SVGElement)[]).filter((f) => f !== this.pele && "style" in f);
   }
 
   private acordar() {
-    if (this.quadro) return;
+    if (this.quadro || calmo()) return;
     this.vestir();
     this.antes = performance.now() - 16;
     this.quadro = requestAnimationFrame(this.passo);
   }
 
   private vestir() {
-    if (this.pele || calmo()) return;
+    if (this.pele) return;
     const b = this.botao, e = getComputedStyle(b);
     const pele = document.createElement("span");
     pele.setAttribute("aria-hidden", "true");
     pele.setAttribute("data-pele", "");
-    // `--campo-borda` vem do próprio botão: a borda da pele acende e apaga junto com a dele.
+    // `--campo-borda` vem do próprio botão: a pele clareia e apaga junto com ele.
     pele.style.cssText = `position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:${e.borderTopLeftRadius};background:${e.backgroundColor};box-shadow:var(--campo-borda, ${e.boxShadow === "none" ? "0 0 #0000" : e.boxShadow});transition:box-shadow .25s`;
     this.brilho = document.createElement("span");
     this.brilho.style.cssText = "position:absolute;inset:0;border-radius:inherit;opacity:0";
@@ -103,38 +113,35 @@ export class CampoVivo {
     const b = this.botao;
     this.pele?.remove();
     this.pele = this.brilho = null;
-    for (const p of APAGA) if (p !== "transition") b.style.removeProperty(p);
+    for (const p of ["background", "border-color", "box-shadow"]) b.style.removeProperty(p);
     void b.offsetWidth; // aplica sem transição antes de devolvê-la
-    b.style.removeProperty("transition");
+    if (!b.style.opacity) b.style.removeProperty("transition");
     b.style.removeProperty("position");
     b.style.removeProperty("isolation");
-    for (const f of b.children) if (f instanceof HTMLElement || f instanceof SVGElement) { f.style.removeProperty("translate"); f.style.removeProperty("scale"); }
+    for (const f of this.filhos()) { f.style.removeProperty("translate"); f.style.removeProperty("scale"); }
   }
 
   private passo = (agora: number) => {
     const dt = Math.min(Math.max((agora - this.antes) / 1000, 0), 1 / 30);
     this.antes = agora;
     const a = stepSpring(this.press, this.apertado ? 1 : 0, PRESS.omega, PRESS.zeta, dt);
-    const b = stepSpring(this.puxao, this.alvoPuxao, PUXAO.omega, PUXAO.zeta, dt);
-    stepSpring(this.solavanco, 0, TRANCO.omega, TRANCO.zeta, dt);
-    const c = Math.abs(this.solavanco.x) > 0.05 || Math.abs(this.solavanco.v) > 1;
-    const l = stepSpring(this.luz, this.apertado ? 1 : 0, this.apertado ? 30 : 7, 1, dt);
-    if (!this.botao.isConnected || !(a || b || c || l || this.apertado || this.alvoPuxao > 0.01)) {
+    stepSpring(this.queda, 0, QUEDA.omega, QUEDA.zeta, dt);
+    const b = Math.abs(this.queda.x) > 0.05 || Math.abs(this.queda.v) > 1;
+    const c = stepSpring(this.luz, this.apertado ? 1 : 0, this.apertado ? 30 : 7, 1, dt);
+    if (!this.botao.isConnected || !(a || b || c || this.apertado)) {
       this.quadro = 0;
-      this.solavanco.x = this.solavanco.v = 0;
+      this.queda.x = this.queda.v = 0;
       this.despir();
       return;
     }
     if (this.pele) {
-      const f = this.folgas();
-      this.pele.style.inset = `${-f.cima}px ${-f.lado}px ${-f.baixo}px`;
+      const g = this.press.x * INCHA, y = this.queda.x;
+      this.pele.style.inset = `${y - g}px ${-g}px ${-y - g}px`;
       if (this.brilho) this.brilho.style.opacity = saturate(this.luz.x).toFixed(3);
-      const y = (f.baixo - f.cima) / 2, k = 1 + this.press.x * 0.025;
-      for (const filho of this.botao.children)
-        if (filho !== this.pele && (filho instanceof HTMLElement || filho instanceof SVGElement)) {
-          filho.style.translate = `0 ${y.toFixed(2)}px`;
-          filho.style.scale = k.toFixed(4);
-        }
+      for (const f of this.filhos()) {
+        f.style.translate = `0 ${y.toFixed(2)}px`;
+        f.style.scale = (1 + this.press.x * 0.025).toFixed(4);
+      }
     }
     this.quadro = requestAnimationFrame(this.passo);
   };

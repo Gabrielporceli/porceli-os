@@ -3,169 +3,158 @@ import { CampoVivo } from "./campo-vivo";
 import { lerp, saturate, stepSpring, type Spring } from "./vidro/physics";
 
 /*
-  Abertura fluida dos menus (Select, DropdownMenu e Popover), com o movimento da
-  Liquid Glass e o visual do OS: o menu escorre para fora do botão, fica preso por
-  um pescoço que afina e rompe, e os itens entram um atrás do outro. Fechar é o
-  mesmo caminho de volta, mais rápido.
+  Abertura dos menus (Select, DropdownMenu e Popover) com o movimento do Dropdown da
+  Liquid Glass (github.com/bilalgursen/liquid-glass, MIT): O PRÓPRIO BOTÃO VIRA O MENU.
+  O clique joga o botão para baixo; em seguida ele cresce em volta do próprio lugar,
+  passa um pouco acima e desce macio até assentar, com o conteúdo entrando em foco.
+  Fechar é o menu voltando a ser botão, sem quique. Os números são os da lib (MORPH).
 
-  <MenuFluido /> vai como primeiro filho do Content do Radix. Enquanto anima, um
-  SVG desenha o corpo do menu na cor e na borda que o próprio menu já tem; parado,
-  o SVG sai e fica o menu de sempre. O Radix desmonta o menu na hora ao fechar
-  (foco e cliques não esperam): quem faz a volta é uma cópia sem interação.
+  <MenuFluido /> vai como primeiro filho do Content do Radix. Enquanto anima, um corpo
+  desenha o fundo com a cor e os cantos que o menu já tem; parado, fica o menu de sempre.
+  O Radix desmonta o menu na hora ao fechar (foco e cliques não esperam): quem faz a
+  volta é uma cópia sem interação.
 */
+const MORPH = {
+  abre: { omega: 30, zeta: 1 },
+  cruza: { omega: 16, zeta: 0.58 },
+  calma: { omega: 12, zeta: 1 },
+  desce: { omega: 9, zeta: 1 },
+  fecha: { omega: 14, zeta: 1 },
+  /** Segundos depois do clique: o menu sai do botão; o menu começa a descer. */
+  esperaAbrir: 0.1,
+  esperaDescer: 0.2,
+  /** Quanto o menu passa acima do lugar dele (px). */
+  sobe: 60,
+  desfoque: 5.5,
+  someAoFechar: 0.12,
+};
+/** Texto esticado até este tanto (×) não parece esticado. */
+const ESTICA = 1.06;
+const MARGEM_TELA = 12;
 
-const ABRE = { omega: 16, zeta: 0.74 };
-const FECHA = { omega: 25, zeta: 1 };
-/** Pescoço: solta quando o menu já saiu este tanto (0–1) e rompe abaixo deste resto. */
-const SOLTA = 0.12;
-const ROMPE = 0.3;
-const PRENDE = { omega: 28, zeta: 1 };
-const AFINA = { omega: 8.5, zeta: 1 };
-/** Fila dos itens (ms). Do oitavo em diante entram juntos. */
-const ITEM = { espera: 120, passo: 34, dura: 240, fila: 7 };
+type Estado = { abre: Spring; cruza: Spring; calma: Spring; desce: Spring };
+const repouso = (x: number): Estado => ({ abre: { x, v: 0 }, cruza: { x, v: 0 }, calma: { x, v: 0 }, desce: { x, v: 0 } });
 
-const SVG = "http://www.w3.org/2000/svg";
 const suave = (a: number, b: number, v: number) => {
   const t = saturate((v - a) / (b - a));
   return t * t * (3 - 2 * t);
 };
+const entre = (a: number, b: number, v: number) => Math.min(b, Math.max(a, v));
 
-/** Cópias ainda voltando para o botão: reabrir no meio continua de onde está. */
-const voltando = new WeakMap<Element, { onde: () => number; parar: () => void }>();
+/** Cópias ainda voltando a ser botão: reabrir no meio continua de onde está. */
+const voltando = new WeakMap<Element, { estado: Estado; parar: () => void }>();
 
-/** O que entra em fila: opções, itens e separadores; num popover, os blocos dele. */
-function pecasDe(menu: HTMLElement): HTMLElement[] {
-  const lista = menu.querySelector<HTMLElement>("[data-radix-select-viewport]") ?? menu;
-  return ([...lista.children] as HTMLElement[])
-    .flatMap((f) => (f.getAttribute("role") === "group" ? ([...f.children] as HTMLElement[]) : [f]))
-    .filter((f) => !f.hasAttribute("data-menu-fluido") && f.tagName !== "STYLE");
+/** Quanto uma caixa centrada precisa encolher para caber no corpo arredondado. */
+function caber(w: number, h: number, hx: number, hy: number, r: number) {
+  const dentro = (k: number) => w * k <= hx && h * k <= hy && Math.hypot(Math.max(w * k - (hx - r), 0), Math.max(h * k - (hy - r), 0)) <= r;
+  if (dentro(1)) return 1;
+  let [a, b] = [0, 1];
+  for (let i = 0; i < 9; i++) {
+    const k = (a + b) / 2;
+    if (dentro(k)) a = k;
+    else b = k;
+  }
+  return Math.max(a, 0.05);
 }
 
-/** Desenha o corpo do menu saindo da borda do botão. */
-function criarCorpo(menu: HTMLElement, caixa: HTMLElement) {
-  const estilo = getComputedStyle(menu);
-  const cor = estilo.backgroundColor;
-  const borda = parseFloat(estilo.borderTopWidth) > 0 ? estilo.borderTopColor : "transparent";
-  const raio = parseFloat(estilo.borderTopLeftRadius) || 16;
+/** O menu fica em volta do botão, centrado nele, sem sair da tela. O Radix o põe ao lado: esta é a diferença. */
+function desvio(caixa: DOMRect, botao: DOMRect) {
+  const topo = botao.top + botao.height / 2 - caixa.height / 2;
+  return entre(MARGEM_TELA, Math.max(innerHeight - MARGEM_TELA - caixa.height, MARGEM_TELA), topo) - caixa.top;
+}
 
-  const svg = document.createElementNS(SVG, "svg");
-  svg.setAttribute("aria-hidden", "true");
-  svg.style.cssText = "position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none;z-index:-1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.32))";
-  const recorte = document.createElementNS(SVG, "clipPath");
-  const id = `fluido-${Math.random().toString(36).slice(2)}`;
-  recorte.id = id;
-  const janela = document.createElementNS(SVG, "rect");
-  recorte.append(janela);
-  const grupo = document.createElementNS(SVG, "g");
-  grupo.setAttribute("clip-path", `url(#${id})`);
-  // Contorno embaixo, cor por cima: onde pescoço e menu se juntam não sobra linha.
-  const formas = [0, 1].map((camada) => {
-    const p = document.createElementNS(SVG, "path");
-    if (camada === 0) {
-      p.setAttribute("stroke", borda);
-      p.setAttribute("stroke-width", "2");
-    }
-    p.setAttribute("fill", cor);
-    grupo.append(p);
-    return p;
-  });
-  svg.append(recorte, grupo);
-  caixa.prepend(svg);
-  for (const [k, v] of [["background", "transparent"], ["border-color", "transparent"], ["box-shadow", "none"], ["backdrop-filter", "none"]])
-    menu.style.setProperty(k, v, "important");
+const DO_MENU = ["background", "border-color", "box-shadow", "backdrop-filter"];
+const DO_QUADRO = ["clip-path", "opacity", "scale", "filter", "transform-origin", "will-change"];
+
+function criarCorpo(menu: HTMLElement, caixa: HTMLElement) {
+  const e = getComputedStyle(menu);
+  const raio = parseFloat(e.borderTopLeftRadius) || 16;
+  const corpo = document.createElement("div");
+  corpo.setAttribute("aria-hidden", "true");
+  corpo.setAttribute("data-corpo", "");
+  corpo.style.cssText = `position:absolute;left:0;top:0;box-sizing:border-box;pointer-events:none;z-index:-1;background:${e.backgroundColor};border:${e.borderTopWidth} solid ${e.borderTopColor}`;
+  // A cor e a luz do botão, que dão lugar às do menu.
+  const luz = document.createElement("div");
+  luz.style.cssText = "position:absolute;inset:-1px;border-radius:inherit;background:rgba(255,255,255,.11)";
+  corpo.append(luz);
+  caixa.prepend(corpo);
+  for (const p of DO_MENU) menu.style.setProperty(p, p === "background" || p === "border-color" ? "transparent" : "none", "important");
+  menu.style.transformOrigin = "50% 50%";
+  menu.style.willChange = "scale, translate, filter";
 
   return {
-    raio,
     tirar() {
-      svg.remove();
-      for (const k of ["background", "border-color", "box-shadow", "backdrop-filter", "clip-path", "opacity"]) menu.style.removeProperty(k);
+      corpo.remove();
+      for (const p of [...DO_MENU, ...DO_QUADRO]) menu.style.removeProperty(p);
     },
-    /** `aberto` 0–1 (pode passar um pouco) e `ponte` 0–1. */
-    desenhar(botao: DOMRect, aberto: number, ponte: number) {
-      const m = menu.getBoundingClientRect();
+    desenhar(b: DOMRect, s: Estado, conteudo: number) {
       const o = caixa.getBoundingClientRect();
-      const paraCima = menu.dataset.side === "top";
-      const d = paraCima ? -1 : 1;
-      // Eixo vertical medido a partir da borda do botão, crescendo na direção do menu.
-      const borda0 = paraCima ? botao.top : botao.bottom;
-      const pertoFim = d * ((paraCima ? m.bottom : m.top) - borda0);
-      const longeFim = d * ((paraCima ? m.top : m.bottom) - borda0);
-      const t = saturate(aberto);
-      const perto = lerp(-8, pertoFim - Math.min(pertoFim * 0.6, 8) * ponte, suave(0, 0.35, t));
-      const longe = lerp(-2, longeFim, aberto);
-      const meio = lerp(botao.left + botao.width / 2, m.left + m.width / 2, t);
-      const meia = lerp(botao.width * 0.3, m.width / 2, Math.min(aberto, 1 + (aberto - 1) * 0.4));
-      const alto = Math.max(longe - perto, 1);
-      const r = Math.min(lerp(raio, raio * 1.6, ponte), meia, alto / 2);
+      const dy = desvio(o, b);
+      const [cw, ch] = [o.width / 2, o.height / 2];
+      const [bx, by] = [b.left + b.width / 2, b.top + b.height / 2];
+      // O lado que cresce mais vai na frente; o outro segue numa mola com mais quique.
+      const alto = Math.abs(ch * 2 - b.height) >= Math.abs(cw * 2 - b.width);
+      const [vx, vy] = alto ? [s.cruza.x, s.abre.x] : [s.abre.x, s.cruza.x];
+      const hx = Math.max(lerp(b.width / 2, cw, vx), 1);
+      const hy = Math.max(lerp(b.height / 2, ch, vy), 1);
+      const cx = lerp(bx, o.left + cw, vx);
+      const t = saturate(s.abre.x);
+      const sobe = Math.min(MORPH.sobe, Math.max(o.top + dy - 4, 0));
+      const cy = lerp(by, o.top + dy + ch, vy) - sobe * (t - Math.min(s.desce.x, t));
+      const calma = saturate(s.calma.x);
+      // Sai com os cantos do botão, fica redondo no caminho e assenta nos cantos do menu.
+      const redondo = lerp(raio, Math.min(hx, hy), suave(0, 0.12, calma) * 0.55);
+      const r = Math.min(lerp(redondo, raio, suave(0.3, 1, calma)), hx, hy);
 
-      const X = (x: number) => (x - o.left).toFixed(2);
-      const Y = (y: number) => (borda0 + d * y - o.top).toFixed(2);
-      const P = (x: number, y: number) => `${X(x)} ${Y(y)}`;
-      const [e, f] = [meio - meia, meio + meia];
-      let forma =
-        `M${P(e + r, perto)}L${P(f - r, perto)}Q${P(f, perto)} ${P(f, perto + r)}L${P(f, longe - r)}Q${P(f, longe)} ${P(f - r, longe)}` +
-        `L${P(e + r, longe)}Q${P(e, longe)} ${P(e, longe - r)}L${P(e, perto + r)}Q${P(e, perto)} ${P(e + r, perto)}Z`;
+      const c = corpo.style;
+      c.width = `${hx * 2}px`;
+      c.height = `${hy * 2}px`;
+      c.transform = `translate(${cx - hx - o.left}px, ${cy - hy - o.top}px)`;
+      c.borderRadius = `${r}px`;
+      const fora = suave(0, 48, 2 * Math.max(hx - b.width / 2, hy - b.height / 2));
+      c.boxShadow = `0 14px 36px rgba(0,0,0,${(0.35 * fora).toFixed(3)})`;
+      c.borderColor = fora < 0.02 ? "transparent" : e.borderTopColor;
+      luz.style.opacity = (1 - suave(0, 0.5, calma)).toFixed(3);
 
-      // Pescoço: preso ao botão em cima e ao menu embaixo, com cintura; rompido, vira duas gotas que recuam.
-      const c = botao.left + botao.width / 2;
-      if (perto > 0.5 && ponte > 0.01) {
-        const pe = Math.min(botao.width * lerp(0.14, 0.34, ponte), 90);
-        const base = Math.min(pe * 1.15, Math.max(meia - r, 4));
-        const fundo = perto + 2;
-        if (ponte > ROMPE) {
-          const cintura = pe * 0.7 * saturate((ponte - ROMPE) / (1 - ROMPE)) + 0.8;
-          const my = perto / 2;
-          forma +=
-            `M${P(c - pe, -1)}C${P(c - cintura, my * 0.35)} ${P(c - cintura, my * 0.6)} ${P(c - cintura, my)}` +
-            `C${P(c - cintura, my * 1.4)} ${P(c - cintura, my * 1.65)} ${P(c - base, fundo)}L${P(c + base, fundo)}` +
-            `C${P(c + cintura, my * 1.65)} ${P(c + cintura, my * 1.4)} ${P(c + cintura, my)}` +
-            `C${P(c + cintura, my * 0.6)} ${P(c + cintura, my * 0.35)} ${P(c + pe, -1)}Z`;
-        } else {
-          const resto = ponte / ROMPE;
-          const gota = (perto / 2) * resto;
-          forma +=
-            `M${P(c - pe * resto, -1)}Q${P(c - 1, 0)} ${P(c, gota)}Q${P(c + 1, 0)} ${P(c + pe * resto, -1)}Z` +
-            `M${P(c - base * resto, fundo)}Q${P(c - 1, perto)} ${P(c, perto - gota)}Q${P(c + 1, perto)} ${P(c + base * resto, fundo)}Z`;
-        }
-      }
-      for (const p of formas) p.setAttribute("d", forma);
-      // Nada aparece por cima do botão: o menu nasce de trás dele.
-      janela.setAttribute("x", "-2000");
-      janela.setAttribute("width", "6000");
-      janela.setAttribute("height", "4000");
-      janela.setAttribute("y", String(borda0 - o.top - (paraCima ? 4000 : 0)));
-      svg.style.opacity = String(suave(0, 0.08, t));
-
-      // O conteúdo só aparece dentro do corpo.
-      const topo = borda0 + d * (paraCima ? longe : perto) - m.top;
-      const pe2 = m.bottom - (borda0 + d * (paraCima ? perto : longe));
-      const lado = [e - m.left, m.right - f];
-      menu.style.clipPath = `inset(${Math.max(topo, -2)}px ${Math.max(lado[1], -2)}px ${Math.max(pe2, -2)}px ${Math.max(lado[0], -2)}px round ${r}px)`;
+      // O conteúdo acompanha o tamanho do corpo, recortado por ele, e entra em foco.
+      const [fx, fy] = [hx / cw, hy / ch];
+      const igual = Math.sqrt(fx * fy);
+      const cabe = caber((cw - 3) * igual, (ch - 3) * igual, hx, hy, r);
+      const kx = entre(0.1, 1.5, igual * entre(1 / ESTICA, ESTICA, fx / igual)) * cabe;
+      const ky = entre(0.1, 1.5, igual * entre(1 / ESTICA, ESTICA, fy / igual)) * cabe;
+      const m = menu.style;
+      m.translate = `${(cx - o.left - cw).toFixed(2)}px ${(cy - o.top - ch).toFixed(2)}px`;
+      m.scale = `${kx.toFixed(4)} ${ky.toFixed(4)}`;
+      m.clipPath = `inset(${Math.max(ch - hy / ky, 0).toFixed(1)}px ${Math.max(cw - hx / kx, 0).toFixed(1)}px round ${(r / Math.min(kx, ky)).toFixed(1)}px)`;
+      m.opacity = (suave(0, 0.75, calma) * conteudo).toFixed(3);
+      const desfoque = MORPH.desfoque * (1 - suave(0, 1, calma));
+      m.filter = desfoque > 0.6 ? `blur(${desfoque.toFixed(1)}px)` : "none";
     },
   };
-}
-
-/** A escolha nova chega ao botão vinda do menu. */
-function trazerValor(botao: Element, d: number) {
-  [...botao.children].find((f) => !f.hasAttribute("data-pele") && f.tagName !== "svg")?.animate(
-    [{ opacity: 0, transform: `translateY(${9 * d}px)`, filter: "blur(5px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }],
-    { duration: 320, easing: "cubic-bezier(.22,1,.36,1)" },
-  );
 }
 
 function abrir(menu: HTMLElement, caixa: HTMLElement) {
   const botao = menu.id ? document.querySelector<HTMLElement>(`[aria-controls="${CSS.escape(menu.id)}"]`) : null;
   const calmo = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const pos: Spring = { x: 0, v: 0 };
-  const ponte: Spring = { x: 1, v: 0 };
+  const vivo = botao && !calmo ? CampoVivo.de(botao) : null;
+  let s = repouso(0);
   let corpo: ReturnType<typeof criarCorpo> | null = null;
   let quadro = 0;
   let antes = 0;
+  let espera = 0;
   let pronto = false;
-  let rompeu = false;
-  const vivo = botao && !calmo ? CampoVivo.de(botao) : null;
-  const textoAntes = botao?.textContent;
   menu.style.opacity = "0";
+  // Só clicável quando já dá para ler: senão, soltar o mouse escolheria o que abriu embaixo dele.
+  // (Por atributo, com a regra no index.css: o estilo pointer-events do menu é do Radix.)
+  menu.setAttribute("data-abrindo", "");
+  const liberar = () => menu.removeAttribute("data-abrindo");
+
+  const assentar = () => {
+    if (botao && pronto && !corpo) menu.style.translate = `0 ${desvio(caixa.getBoundingClientRect(), botao.getBoundingClientRect()).toFixed(2)}px`;
+  };
+  // Rolou ou mudou de tamanho: o Radix move a caixa e o menu continua em volta do botão.
+  const olho = new MutationObserver(assentar);
+  olho.observe(caixa, { attributes: true, attributeFilter: ["style"] });
 
   const passo = (agora: number) => {
     // O Radix deixa o menu fora da tela até saber onde ele vai.
@@ -173,128 +162,111 @@ function abrir(menu: HTMLElement, caixa: HTMLElement) {
       quadro = requestAnimationFrame(passo);
       return;
     }
-    const lado = menu.dataset.side;
     if (!pronto) {
       pronto = true;
-      menu.style.removeProperty("opacity");
-      if (calmo || !botao || lado === "left" || lado === "right") {
+      if (!vivo || !botao) {
+        menu.style.removeProperty("opacity");
+        liberar();
+        assentar();
         menu.animate([{ opacity: 0 }, {}], { duration: 160, easing: "ease-out" });
         return;
       }
       const volta = voltando.get(botao);
       if (volta) {
-        pos.x = volta.onde();
+        s = volta.estado;
         volta.parar();
-      }
-      corpo = criarCorpo(menu, caixa);
-      const d = lado === "top" ? -1 : 1;
-      vivo?.cutucar();
-      pecasDe(menu).forEach((p, i) =>
-        p.animate([{ opacity: 0, translate: `0 ${-8 * d}px`, filter: "blur(5px)" }, { filter: "blur(0px)" }], {
-          duration: ITEM.dura,
-          delay: ITEM.espera + Math.min(i, ITEM.fila) * ITEM.passo,
-          easing: "cubic-bezier(.22,1,.36,1)",
-          fill: "backwards",
-        }),
-      );
+        espera = MORPH.esperaDescer;
+      } else vivo.atirar();
       antes = agora - 16;
     }
-    if (!corpo || !botao) return;
-    const dt = Math.min((agora - antes) / 1000, 1 / 30);
+    if (!vivo) return;
+    const dt = Math.min(Math.max((agora - antes) / 1000, 0), 1 / 30);
     antes = agora;
-    const a = stepSpring(pos, 1, ABRE.omega, ABRE.zeta, dt);
-    const preso = pos.x < SOLTA;
-    const b = stepSpring(ponte, preso ? 1 : 0, preso ? PRENDE.omega : AFINA.omega, 1, dt);
-    const d = lado === "top" ? -1 : 1;
-    if (!rompeu) {
-      vivo?.puxar(ponte.x * suave(0, 0.12, pos.x), d);
-      if (!preso && ponte.x < ROMPE) {
-        rompeu = true;
-        vivo?.romper();
-      }
-    }
-    // O tranco joga o menu para o outro lado, com metade da força.
-    const tranco = vivo?.tranco ?? 0;
-    menu.style.translate = `0 ${(-tranco * 0.5).toFixed(2)}px`;
-    if (a || (b && ponte.x > 0.01) || Math.abs(tranco) > 0.15) {
-      corpo.desenhar(vivo?.rect() ?? botao.getBoundingClientRect(), pos.x, ponte.x);
+    espera += dt;
+    if (espera < MORPH.esperaAbrir) {
       quadro = requestAnimationFrame(passo);
-    } else {
-      menu.style.removeProperty("translate");
+      return;
+    }
+    if (!corpo) {
+      corpo = criarCorpo(menu, caixa);
+      vivo.cobrir(true);
+    }
+    const mexe = [
+      stepSpring(s.abre, 1, MORPH.abre.omega, MORPH.abre.zeta, dt),
+      stepSpring(s.cruza, 1, MORPH.cruza.omega, MORPH.cruza.zeta, dt),
+      stepSpring(s.calma, 1, MORPH.calma.omega, MORPH.calma.zeta, dt),
+      espera < MORPH.esperaDescer || stepSpring(s.desce, 1, MORPH.desce.omega, MORPH.desce.zeta, dt),
+    ].some(Boolean);
+    if (s.calma.x > 0.75) liberar();
+    corpo.desenhar(vivo.rect(), s, 1);
+    if (mexe) quadro = requestAnimationFrame(passo);
+    else {
       corpo.tirar();
       corpo = null;
+      assentar();
     }
   };
   quadro = requestAnimationFrame(passo);
 
   return () => {
     cancelAnimationFrame(quadro);
-    const lado = menu.dataset.side;
-    if (!pronto || calmo) return;
-    vivo?.puxar(0, lado === "top" ? -1 : 1);
-    if (botao && botao.textContent !== textoAntes) trazerValor(botao, lado === "top" ? -1 : 1);
-    fechar(menu, caixa, botao, lado === "left" || lado === "right" ? null : pos.x, corpo);
+    olho.disconnect();
+    // Fechou antes de sair do botão: não há o que desfazer.
+    if (pronto && vivo && botao && s.abre.x > 0.02) fechar(menu, caixa, botao, vivo, s, corpo);
+    else vivo?.cobrir(false);
   };
 }
 
-function fechar(menu: HTMLElement, caixa: HTMLElement, botao: HTMLElement | null, deOnde: number | null, corpoAberto: { tirar: () => void } | null) {
+function fechar(menu: HTMLElement, caixa: HTMLElement, botao: HTMLElement, vivo: CampoVivo, s: Estado, corpoAberto: { tirar: () => void } | null) {
   const pai = caixa.parentElement;
-  if (!pai) return;
+  if (!pai) return vivo.cobrir(false);
   corpoAberto?.tirar();
-  const rolagem = menu.querySelector("[data-radix-select-viewport]")?.scrollTop ?? 0;
+  const rolagens = [...menu.querySelectorAll("*")].map((e, i) => [i, e.scrollTop] as const).filter(([, y]) => y > 0);
   const copia = caixa.cloneNode(true) as HTMLElement;
   copia.setAttribute("aria-hidden", "true");
   copia.setAttribute("inert", "");
   copia.style.pointerEvents = "none";
   copia.querySelectorAll("[id]").forEach((e) => e.removeAttribute("id"));
-  const menuCopia = copia.firstElementChild as HTMLElement;
-  menuCopia.style.setProperty("pointer-events", "none", "important");
+  const menuCopia = copia.querySelector<HTMLElement>(":scope > :not([data-corpo])")!;
   pai.append(copia);
-  const lista = copia.querySelector("[data-radix-select-viewport]");
-  if (lista) lista.scrollTop = rolagem;
+  const dentro = menuCopia.querySelectorAll("*");
+  for (const [i, y] of rolagens) if (dentro[i]) dentro[i].scrollTop = y;
 
-  let vivo = true;
+  let vivoAinda = true;
   const parar = () => {
-    if (!vivo) return;
-    vivo = false;
+    if (!vivoAinda) return;
+    vivoAinda = false;
     copia.remove();
-    if (botao) voltando.delete(botao);
+    voltando.delete(botao);
   };
   // Se o menu continua na página, foi o React remontando, não um fechamento.
   queueMicrotask(() => { if (menu.isConnected) parar(); });
 
-  if (!botao || deOnde === null) {
-    copia.animate([{}, { opacity: 0 }], { duration: 120, fill: "forwards" }).onfinish = parar;
-    return;
-  }
-  const pos: Spring = { x: deOnde, v: 0 };
-  const ponte: Spring = { x: 0, v: 0 };
   voltando.get(botao)?.parar();
-  voltando.set(botao, { onde: () => pos.x, parar });
-  const campo = CampoVivo.de(botao);
-  const d = menuCopia.dataset.side === "top" ? -1 : 1;
-  menuCopia.style.removeProperty("translate");
+  voltando.set(botao, { estado: s, parar });
   const corpo = criarCorpo(menuCopia, copia);
-  for (const p of pecasDe(menuCopia)) p.animate([{}, { opacity: 0, filter: "blur(3px)" }], { duration: 110, easing: "ease-out", fill: "forwards" });
+  for (const m of Object.values(s)) m.v = 0;
+  let passou = 0;
   let antes = performance.now();
   const passo = (agora: number) => {
-    if (!vivo) return;
-    const b = campo.rect();
+    if (!vivoAinda) return;
     // O botão sumiu junto (fechou o modal, trocou de tela): a cópia não fica para trás.
-    if (!botao.isConnected || !b.width) return parar();
-    const dt = Math.min(Math.max((agora - antes) / 1000, 0), 1 / 30);
-    antes = agora;
-    stepSpring(pos, 0, FECHA.omega, FECHA.zeta, dt);
-    stepSpring(ponte, pos.x < 0.55 ? 1 : 0, PRENDE.omega, 1, dt);
-    if (pos.x < 0.01) {
-      campo.receber();
+    if (!botao.isConnected || !botao.getBoundingClientRect().width) {
+      vivo.cobrir(false);
       return parar();
     }
-    campo.puxar(ponte.x * suave(0, 0.12, pos.x), d);
-    corpo.desenhar(b, pos.x, ponte.x);
+    const dt = Math.min(Math.max((agora - antes) / 1000, 0), 1 / 30);
+    antes = agora;
+    passou += dt;
+    for (const m of Object.values(s)) stepSpring(m, 0, MORPH.fecha.omega, MORPH.fecha.zeta, dt);
+    if (Math.max(s.abre.x, s.cruza.x) < 0.008) {
+      parar();
+      return vivo.receber();
+    }
+    corpo.desenhar(vivo.rect(), s, 1 - saturate(passou / MORPH.someAoFechar));
     requestAnimationFrame(passo);
   };
-  corpo.desenhar(botao.getBoundingClientRect(), pos.x, 0);
+  corpo.desenhar(vivo.rect(), s, 1);
   requestAnimationFrame(passo);
 }
 

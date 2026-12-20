@@ -282,14 +282,12 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
 
 18. ABERTURA DOS MENUS (select, menu de ações, calendário e horário)
 ------------------------------------------------------------
-  O menu escorre para fora do botão, preso por um pescoço que afina e rompe, e
-  os itens entram um atrás do outro. Fechar é o caminho de volta, mais rápido.
-  Cor, borda e cantos são os do próprio menu. Já vem pronto em Select,
-  DropdownMenu e Popover (ui/menu-fluido.tsx): não colocar outra animação de
-  abrir ou fechar por cima.
-  O botão participa: incha e acende no toque, estica atrás do menu, balança
-  quando o pescoço rompe e quando o menu volta (ui/campo-vivo.ts). Texto dentro
-  do botão sempre num elemento (<span>), nunca solto, senão ele não acompanha.
+  O próprio botão vira o menu: leva um tranco para baixo, cresce em volta do
+  lugar dele, passa um pouco acima e assenta. Fechar é o menu voltando a ser
+  botão, e o texto reaparece saindo do desfoque. Cor e cantos são os do menu.
+  Já vem pronto em Select, DropdownMenu e Popover (ui/menu-fluido.tsx e
+  ui/campo-vivo.ts): não colocar outra animação de abrir ou fechar por cima.
+  Texto dentro do botão sempre num elemento (<span>), nunca solto.
 
 
 19. CAMPOS SEM BORDA (texto, lista de escolha, data, horário)
