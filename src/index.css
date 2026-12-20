@@ -672,18 +672,21 @@ button:focus-visible,
     }
   }
 
-  /* Card de lead dentro do kanban: o mesmo clareado dos cards do painel de
-     atividades (.status-card), sem desfoque — a coluna já desfoca o fundo. */
-  .dc-kanban-card .dc-single {
+  /* CARD SOBRE CARD É MAIS CLARO: o recortado que fica dentro de outra superfície
+     (coluna do Funil, janela do dia, painel) leva o clareado do .status-card, sem
+     desfoque — a superfície de baixo já desfoca o fundo. */
+  .dc-kanban-card .dc-single,
+  .dc-single .dc-single,
+  .surface-flat .dc-single {
     background: rgba(255, 255, 255, 0.06);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     filter: none;
   }
 
-  /* Voando por cima das outras colunas: cheio, senão os textos se misturam. */
-  .dc-kanban-voando .dc-single {
-    background: #343133;
+  /* Voando por cima dos outros: o mesmo tom, mas cheio, senão os textos se misturam. */
+  .dc-voando.dc-voando .dc-single {
+    background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), #343133;
   }
 
   /* A bolinha do recorte é um pedaço do card: MESMA cor dele, e só a borda clara.
@@ -700,13 +703,15 @@ button:focus-visible,
   .dc-modal > .dc-circulo.dc-circulo.dc-circulo > * {
     background: rgba(52, 49, 51, 0.9) !important;
   }
-  .dc-kanban-card > .dc-circulo.dc-circulo.dc-circulo > * {
+  .dc-kanban-card > .dc-circulo.dc-circulo.dc-circulo > *,
+  .dc-single .dc-circulo.dc-circulo.dc-circulo > *,
+  .surface-flat .dc-circulo.dc-circulo.dc-circulo > * {
     background: rgba(255, 255, 255, 0.06) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
   }
-  .dc-kanban-voando > .dc-circulo.dc-circulo.dc-circulo > * {
-    background: #343133 !important;
+  .dc-voando.dc-voando > .dc-circulo.dc-circulo.dc-circulo > * {
+    background: linear-gradient(rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.06)), #343133 !important;
   }
 
   .dc-chip-row {

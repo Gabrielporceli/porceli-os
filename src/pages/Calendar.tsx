@@ -1447,6 +1447,7 @@ export default function Calendar() {
                   )}
                 >
                   <DeconstructedCard
+                    className={snapshot.isDragging ? "dc-voando" : undefined}
                     circle={
                       <button
                         type="button"
@@ -1462,7 +1463,7 @@ export default function Calendar() {
                         <div
                           {...prov.dragHandleProps}
                           onClick={(e) => e.stopPropagation()}
-                          className="-ml-1 flex shrink-0 items-center text-white/50 hover:text-white/70 cursor-grab active:cursor-grabbing transition-colors"
+                          className="-ml-1 flex shrink-0 items-center text-white/50 outline-none hover:text-white/70 focus-visible:text-white focus-visible:ring-0 cursor-grab active:cursor-grabbing transition-colors"
                           title="Arraste para reordenar"
                         >
                           <GripVertical className="w-4 h-4" />

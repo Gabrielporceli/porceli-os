@@ -718,7 +718,7 @@ export default function LeadsKanban() {
                                       )}
                                     >
                                       <DeconstructedCard
-                                        className={cn("dc-kanban-card", snapshot.isDragging && "dc-kanban-voando")}
+                                        className={cn("dc-kanban-card", snapshot.isDragging && "dc-voando")}
                                         chip={
                                           <div className="flex items-center gap-1.5 min-w-0">
                                             <div
