@@ -367,12 +367,11 @@ button:focus-visible,
     z-index: -2;
     pointer-events: none;
     background-image:
-      linear-gradient(rgba(42, 40, 41, 0.72), rgba(42, 40, 41, 0.72)),
       linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
       url("/app-bg.webp");
     background-repeat: no-repeat;
-    background-size: 100% 100%, 100% 100%, var(--sn-w, cover) var(--sn-h, auto);
-    background-position: 0 0, 0 0, var(--sn-x, 0px) var(--sn-y, 0px);
+    background-size: 100% 100%, var(--sn-w, cover) var(--sn-h, auto);
+    background-position: 0 0, var(--sn-x, 0px) var(--sn-y, 0px);
     filter: blur(20px) saturate(180%) brightness(1.12);
   }
   .side-nav::after {
@@ -382,6 +381,9 @@ button:focus-visible,
     z-index: -1;
     pointer-events: none;
     border-radius: inherit;
+    /* O cinza dos cards vem aqui, DEPOIS do filtro: dentro do ::before o
+       saturate(180%) puxava o próprio cinza para o marrom. */
+    background: rgba(47, 45, 46, 0.72);
     box-shadow:
       inset 0 0 0 1px rgba(255, 255, 255, 0.06),
       inset 1.8px 3px 2px -2px color-mix(in srgb, white 80%, transparent),
