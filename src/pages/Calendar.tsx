@@ -29,6 +29,7 @@ import { Input } from "@/components/ui/input";
 const ROTULO_FORM = "text-[11px] font-bold uppercase tracking-widest text-white/70";
 // "Nunca" é o campo sem escolha: mesma cor dos placeholders.
 const VALOR_VAZIO = "[&>span]:text-white/50";
+const BOTAO_CONECTAR = "flex-1 px-3 h-10 text-[11px] font-bold uppercase tracking-widest md:flex-none md:px-5 md:h-11 md:text-xs";
 const CAMPO_FORM = "h-10 rounded-xl bg-white/[0.06] border-white/10 text-sm text-white placeholder:text-white/50 transition-colors focus:border-white/20";
 import { Switch } from "@/components/ui/switch";
 import { ChecklistTarefa, ProximoItemChecklist } from "@/components/Calendar/ChecklistTarefa";
@@ -128,12 +129,11 @@ export default function Calendar() {
   const [googleEvents, setGoogleEvents] = useState<GoogleEvent[]>([]);
   const [notionTasks, setNotionTasks] = useState<NotionTask[]>([]);
   const [recurringTasks, setRecurringTasks] = useState<RecurringTask[]>([]);
-  const [googleConnected, setGoogleConnected] = useState(false);
-  const [notionConnected, setNotionConnected] = useState(false);
+  // null = ainda não sabe; false = a conexão caiu ou a busca falhou.
+  const [googleConnected, setGoogleConnected] = useState<boolean | null>(null);
+  const [notionConnected, setNotionConnected] = useState<boolean | null>(null);
   const [notionDatabaseId, setNotionDatabaseId] = useState("");
   const [showNotionInput, setShowNotionInput] = useState(false);
-  const [loadingGoogle, setLoadingGoogle] = useState(false);
-  const [loadingNotion, setLoadingNotion] = useState(false);
   const [connectingGoogle, setConnectingGoogle] = useState(false);
   const [connectingNotion, setConnectingNotion] = useState(false);
   const [selectedDay, setSelectedDay] = useState<number | null>(null);
@@ -343,7 +343,6 @@ export default function Calendar() {
   }, []);
 
   const fetchGoogleEvents = useCallback(async () => {
-    setLoadingGoogle(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
@@ -367,8 +366,7 @@ export default function Calendar() {
       }
     } catch (err: any) {
       console.error("Erro ao buscar eventos:", err);
-    } finally {
-      setLoadingGoogle(false);
+      setGoogleConnected(false);
     }
   }, [currentDate]);
 
@@ -646,7 +644,6 @@ export default function Calendar() {
   };
 
   const fetchNotionTasks = useCallback(async (databaseId?: string) => {
-    setLoadingNotion(true);
     try {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) return;
@@ -670,8 +667,7 @@ export default function Calendar() {
       }
     } catch (err: any) {
       console.error("Erro Notion:", err);
-    } finally {
-      setLoadingNotion(false);
+      setNotionConnected(false);
     }
   }, []);
 
@@ -754,13 +750,28 @@ export default function Calendar() {
   };
 
   useEffect(() => {
-    fetchGoogleEvents();
     fetchNotionTasks();
-  }, []);
+  }, [fetchNotionTasks]);
 
+  // Ao abrir e a cada troca de mês (fetchGoogleEvents muda com currentDate).
   useEffect(() => {
-    if (googleConnected) fetchGoogleEvents();
-  }, [currentDate, googleConnected]);
+    fetchGoogleEvents();
+  }, [fetchGoogleEvents]);
+
+  // Voltou para a aba depois de um tempo: relê os dois, para aparecer o que
+  // mudou direto no Google ou no Notion. Com uma janela aberta, espera.
+  const janelaAberta = isCreateModalOpen || !!editingItem;
+  const ultimaLeitura = useRef(Date.now());
+  useEffect(() => {
+    const voltou = () => {
+      if (document.hidden || janelaAberta || Date.now() - ultimaLeitura.current < 2 * 60_000) return;
+      ultimaLeitura.current = Date.now();
+      fetchGoogleEvents();
+      fetchNotionTasks();
+    };
+    document.addEventListener("visibilitychange", voltou);
+    return () => document.removeEventListener("visibilitychange", voltou);
+  }, [janelaAberta, fetchGoogleEvents, fetchNotionTasks]);
 
   // Checklists do mês buscados assim que as tarefas chegam, antes de alguém
   // abrir o dia: ler no Notion leva segundos, e esperar a abertura do modal
@@ -1092,32 +1103,21 @@ export default function Calendar() {
           onToggleLock={(date: Date) => toggleLockDay(date.getDate())}
           isDayLocked={(date: Date) => isDayLocked(date.getDate())}
           rightActions={
-            // `contents` no celular: os botões viram filhos diretos da grade de
-            // 3 colunas do cabeçalho do calendário (fullscreen-calendar.tsx).
-            <div className="contents md:flex md:items-center md:gap-2 md:flex-wrap">
-              {/* Botão Google Calendar — Apple Tahoe Liquid Glass */}
-              <LiquidGlassButton
-                onClick={googleConnected ? fetchGoogleEvents : handleConnectGoogle}
-                disabled={googleConnected ? loadingGoogle : connectingGoogle}
-                className="px-2 h-10 text-[11px] font-bold uppercase tracking-widest md:px-5 md:h-11 md:text-xs"
-              >
-                {(googleConnected ? loadingGoogle : connectingGoogle)
-                  ? <Loader2 className="w-4 h-4 animate-spin" />
-                  : <Refresh className="w-4 h-4" />}
-                Google
-              </LiquidGlassButton>
-
-              {/* Botão Notion — Apple Tahoe Liquid Glass */}
-              <LiquidGlassButton
-                onClick={notionConnected ? () => fetchNotionTasks() : handleConnectNotion}
-                disabled={notionConnected ? loadingNotion : connectingNotion}
-                className="px-2 h-10 text-[11px] font-bold uppercase tracking-widest md:px-5 md:h-11 md:text-xs"
-              >
-                {(notionConnected ? loadingNotion : connectingNotion)
-                  ? <Loader2 className="w-4 h-4 animate-spin" />
-                  : <Refresh className="w-4 h-4" />}
-                Notion
-              </LiquidGlassButton>
+            // A agenda se atualiza sozinha (ao abrir, ao trocar de mês e ao voltar
+            // para a aba). Botão só quando a conexão caiu e é preciso refazê-la.
+            <div className="contents">
+              {googleConnected === false && (
+                <LiquidGlassButton onClick={handleConnectGoogle} disabled={connectingGoogle} className={BOTAO_CONECTAR}>
+                  {connectingGoogle ? <Loader2 className="w-4 h-4 animate-spin" /> : <Refresh className="w-4 h-4" />}
+                  Conectar Google
+                </LiquidGlassButton>
+              )}
+              {notionConnected === false && (
+                <LiquidGlassButton onClick={handleConnectNotion} disabled={connectingNotion} className={BOTAO_CONECTAR}>
+                  {connectingNotion ? <Loader2 className="w-4 h-4 animate-spin" /> : <Refresh className="w-4 h-4" />}
+                  Conectar Notion
+                </LiquidGlassButton>
+              )}
             </div>
           }
           onAddEvent={(day) => {

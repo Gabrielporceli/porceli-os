@@ -144,7 +144,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
         <div className="flex items-center justify-between gap-3 md:justify-start md:gap-4">
           {leftActions}
           {/* Cápsula de navegação do mês — mesma lente de vidro líquido
-              (refração SVG + bevel) dos botões Google/Notion */}
+              (refração SVG + bevel) dos outros botões */}
           <div className="relative isolate inline-flex items-center rounded-full p-1">
             <span className="lqg-lens absolute inset-0 -z-10 rounded-[inherit] pointer-events-none" />
             <Button
@@ -179,17 +179,14 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
           </h2>
         </div>
 
-        {/* Celular: Google, Notion e Novo evento numa linha só, em 3 colunas
-            iguais (antes eram 3 linhas de botões largos). */}
-        <div className="grid grid-cols-3 gap-2 md:flex md:flex-wrap md:items-center md:gap-3">
+        <div className="flex flex-wrap items-center gap-2 md:gap-3">
           {rightActions}
           <LiquidGlassButton
             tint="primary"
             onClick={() => onAddEvent?.(selectedDay)}
-            className="h-10 px-2 text-[11px] font-bold uppercase tracking-widest md:h-11 md:px-6 md:text-xs"
+            className="h-10 w-full px-5 text-[11px] font-bold uppercase tracking-widest md:h-11 md:w-auto md:px-6 md:text-xs"
           >
-            <span className="md:hidden">Novo</span>
-            <span className="hidden md:inline">Novo Evento</span>
+            Novo Evento
           </LiquidGlassButton>
         </div>
       </div>

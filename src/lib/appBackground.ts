@@ -55,12 +55,7 @@ function build(image: string, dim: number): CSSProperties {
   };
 }
 
-/** Qual fundo as telas internas usam: "quadrados" (wallpaper com
- *  as linhas do site por cima, ver Layout/FundoQuadrados.tsx) ou "imagem"
- *  (só o wallpaper). */
-export const FUNDO: "quadrados" | "imagem" = "quadrados" as "quadrados" | "imagem";
-
-/** Wallpaper das telas internas (CRMLayout). */
+/** Fundo das telas internas (CRMLayout). */
 export const appBackgroundStyle = build("/app-bg.webp", 0.25);
 
 /* ── Login ──
