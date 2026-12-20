@@ -526,6 +526,7 @@ export type Database = {
           client_id: string | null
           company: string | null
           created_at: string | null
+          data_fechamento: string | null
           email: string | null
           icp_fit: boolean | null
           id: string
@@ -547,6 +548,7 @@ export type Database = {
           client_id?: string | null
           company?: string | null
           created_at?: string | null
+          data_fechamento?: string | null
           email?: string | null
           icp_fit?: boolean | null
           id?: string
@@ -568,6 +570,7 @@ export type Database = {
           client_id?: string | null
           company?: string | null
           created_at?: string | null
+          data_fechamento?: string | null
           email?: string | null
           icp_fit?: boolean | null
           id?: string

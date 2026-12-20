@@ -48,6 +48,7 @@ export function EditLeadModal({
     email: "",
     stage: "",
     value: "",
+    data_fechamento: "",
     notes: "",
     proposta_url: "",
     meeting_date: "",
@@ -64,6 +65,7 @@ export function EditLeadModal({
         email: lead.email || "",
         stage: lead.stage || "",
         value: lead.value ? `R$ ${lead.value.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}` : "",
+        data_fechamento: lead.data_fechamento || "",
         notes: lead.notes || "",
         proposta_url: lead.proposta_url || "",
         meeting_date: lead.meeting_date ? format(parseISO(lead.meeting_date), "yyyy-MM-dd") : "",
@@ -91,6 +93,7 @@ export function EditLeadModal({
       email: formData.email || null,
       stage: formData.stage,
       value: value,
+      data_fechamento: formData.data_fechamento || null,
       notes: formData.notes || null,
       proposta_url: normalizarUrl(formData.proposta_url),
       meeting_date: formData.meeting_date && formData.meeting_time 
@@ -278,15 +281,26 @@ export function EditLeadModal({
             />
           </div>
 
-          <div className="space-y-2">
-            <Label className="text-white/70 text-sm font-medium">Valor (Opcional)</Label>
-            <Input
-              value={formData.value || ""}
-              onChange={(e) => handleValueChange(e.target.value)}
-              placeholder="R$ 0,00"
-              className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
-              inputMode="decimal"
-            />
+          <div className="grid grid-cols-2 gap-4">
+            <div className="space-y-2">
+              <Label className="text-white/70 text-sm font-medium">Valor (Opcional)</Label>
+              <Input
+                value={formData.value || ""}
+                onChange={(e) => handleValueChange(e.target.value)}
+                placeholder="R$ 0,00"
+                className="bg-white/[0.03] border-white/[0.06] focus:border-white/40 text-white placeholder:text-white/50 h-11 rounded-xl transition-all"
+                inputMode="decimal"
+              />
+            </div>
+            <div className="space-y-2">
+              <Label className="text-white/70 text-sm font-medium">Data de Fechamento</Label>
+              <DatePicker
+                curto
+                placeholder="Previsão"
+                date={formData.data_fechamento ? parseISO(formData.data_fechamento) : undefined}
+                setDate={(d) => handleInputChange("data_fechamento", d ? format(d, "yyyy-MM-dd") : "")}
+              />
+            </div>
           </div>
 
           <div className="space-y-2">

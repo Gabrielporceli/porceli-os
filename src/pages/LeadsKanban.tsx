@@ -22,6 +22,8 @@ import { EditLeadModal } from "@/components/Leads/EditLeadModal";
 import { AddStageModal } from "@/components/Leads/AddStageModal";
 import { NewLeadModal } from "@/components/Leads/NewLeadModal";
 import { EditStageModal } from "@/components/Leads/EditStageModal";
+import { ListaDaEtapa } from "@/components/Leads/ListaDaEtapa";
+import { ResumoFunil } from "@/components/Leads/ResumoFunil";
 import { DeleteLeadDialog } from "@/components/Leads/DeleteLeadDialog";
 import { LiquidGlass } from "@/components/ui/liquid-glass";
 import { DeconstructedCard } from "@/components/ui/deconstructed-card";
@@ -409,6 +411,7 @@ export default function LeadsKanban() {
         meeting_date: updatedLead.meeting_date,
         reuniao_realizada: updatedLead.reuniao_realizada,
         proposta_url: updatedLead.proposta_url,
+        data_fechamento: updatedLead.data_fechamento,
       });
     } catch (error) {
       console.error("Erro ao atualizar lead:", error);
@@ -486,6 +489,7 @@ export default function LeadsKanban() {
     stage: string;
     tags?: string[];
     value?: number;
+    data_fechamento?: string;
   }) => {
     try {
       await createLead(newLeadData);
@@ -500,6 +504,15 @@ export default function LeadsKanban() {
   };
 
   // ===== DnD =====
+  // A lib só aceita UM contêiner de rolagem por coluna. O que ela precisa
+  // acompanhar no arraste é o quadro (rola sozinho para o lado); por isso as
+  // listas param de rolar antes de ela medir a tela e voltam ao soltar. A
+  // posição em que cada lista estava é mantida.
+  const travarListas = (travar: boolean) =>
+    kanbanRef.current?.querySelectorAll<HTMLElement>("[data-lista-etapa]").forEach((l) => {
+      l.style.overflowY = travar ? "hidden" : "";
+    });
+
   const onDragStart = (_: DragStart) => {
     cancelPan();
     isDraggingRef.current = true;
@@ -508,6 +521,7 @@ export default function LeadsKanban() {
   };
 
   const onDragEnd = async (result: DropResult) => {
+    travarListas(false);
     isDraggingRef.current = false;
     setIsDraggingCard(false);
     dragStartPointerRef.current = null;
@@ -559,13 +573,16 @@ export default function LeadsKanban() {
   if (!isReady) return <PageLoader />;
 
   return (
-    <main className="relative">
-      {/* Cabeçalho no mesmo padrão do Calendário: título forte à esquerda,
-          pills de vidro líquido à direita. */}
+    // Altura da tela menos os respiros do layout: quem rola são as colunas.
+    <main className="relative flex h-[calc(100dvh-8.5rem)] min-h-[480px] flex-col md:h-[calc(100dvh-3rem)]">
+      {/* Resumo do funil à esquerda, pills de vidro líquido à direita. */}
       <div
-        className="flex flex-row flex-wrap items-center justify-end gap-3 mb-8"
+        className="mb-6 flex shrink-0 flex-row flex-wrap items-center gap-3"
         style={{ pointerEvents: isDraggingCard ? "none" : "auto" }}
       >
+        <div className="mr-auto">
+          <ResumoFunil leads={optimisticLeads} stages={stages} />
+        </div>
         <motion.div
         >
           <LiquidGlassButton
@@ -588,8 +605,9 @@ export default function LeadsKanban() {
         </motion.div>
       </div>
 
-      <div className="pb-6 kanban-breakout-left">
+      <div className="min-h-0 flex-1 kanban-breakout-left">
         <DragDropContext
+          onBeforeCapture={() => travarListas(true)}
           onDragStart={onDragStart}
           onDragEnd={onDragEnd}
           autoScrollerOptions={{
@@ -600,7 +618,7 @@ export default function LeadsKanban() {
         >
           <div
             ref={kanbanRef}
-            className="flex gap-3 sm:gap-4 min-h-[520px] sm:min-h-[620px] overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing pl-3 sm:pl-4 pr-3 sm:pr-4 pb-2"
+            className="flex h-full gap-3 sm:gap-4 overflow-x-auto overflow-y-hidden select-none cursor-grab active:cursor-grabbing pl-3 sm:pl-4 pr-3 sm:pr-4"
             style={{
               scrollbarWidth: "none",
               msOverflowStyle: "none",
@@ -650,11 +668,13 @@ export default function LeadsKanban() {
                   {/* Lista de leads droppável */}
                   <Droppable droppableId={stage.id}>
                     {(provided, snapshot) => (
-                      <div
-                        ref={provided.innerRef}
+                      <ListaDaEtapa
+                        droppableRef={provided.innerRef}
+                        quantidade={count}
+                        arrastando={isDraggingCard}
                         {...provided.droppableProps}
                         className={cn(
-                          "flex-1 p-3 space-y-3 min-h-[300px] sm:min-h-[400px] transition-colors",
+                          "p-3 space-y-3",
                           snapshot.isDraggingOver && "bg-primary/[0.05]"
                         )}
                       >
@@ -803,7 +823,7 @@ export default function LeadsKanban() {
                             </p>
                           </div>
                         )}
-                      </div>
+                      </ListaDaEtapa>
                     )}
                   </Droppable>
                 </div>
