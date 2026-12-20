@@ -59,7 +59,7 @@ const PostIt = memo(function PostIt({
         {nota.pendente && (
           <span
             title="Editada aqui e ainda não enviada ao cofre"
-            className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-amber-300"
+            className="mt-0.5 h-1.5 w-1.5 shrink-0 rounded-full bg-white"
           />
         )}
       </div>

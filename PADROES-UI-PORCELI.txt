@@ -330,3 +330,11 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
   Inativo, Cancelada). Vermelho: só problema (Vencido, Falhou). Fica parada; gira uma vez
   quando o texto muda ou quando o mouse entra no card ou na linha, que precisa ter o
   atributo data-pill-area.
+
+
+21. GRÁFICOS, CAIXAS E TELAS DE FORA
+------------------------------------------------------------
+  Gráfico: a série principal é #6829C0 cheio; as de comparação são linhas #F4F4F4, mais
+  apagadas quanto mais distantes. Caixa dentro de card ou janela: branco a 6%, hover 10%,
+  sem borda. Login, 404 e ficha do cliente usam o mesmo fundo (appBackgroundStyle) e o
+  conteúdo em card cinza.

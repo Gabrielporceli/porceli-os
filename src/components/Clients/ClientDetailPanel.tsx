@@ -78,7 +78,7 @@ interface ClientDetailPanelProps {
   onDelete: () => void;
 }
 
-const card = 'rounded-2xl border border-white/[0.06] bg-white/[0.03] px-5 py-4';
+const card = 'rounded-2xl bg-white/[0.06] px-5 py-4';
 
 const spring = { type: 'spring', stiffness: 400, damping: 17 } as const;
 

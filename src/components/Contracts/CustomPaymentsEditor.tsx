@@ -72,7 +72,7 @@ export function CustomPaymentsEditor({ payments, onChange, defaultDate }: Props)
   return (
     <div className="space-y-3">
       {payments.map((p, i) => (
-        <div key={p.id} className="overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.03]">
+        <div key={p.id} className="overflow-hidden rounded-2xl bg-white/[0.06]">
           <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
             <span className="text-[11px] font-black uppercase tracking-widest text-white/50">Pagamento {i + 1}</span>
             {payments.length > 1 && (

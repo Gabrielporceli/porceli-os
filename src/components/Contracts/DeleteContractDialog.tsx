@@ -120,7 +120,7 @@ export function DeleteContractDialog({
                       : 'Confirmar cancelamento do contrato?'}
                   </p>
 
-                  <div className="text-left bg-white/[0.03] p-6 rounded-2xl border border-white/[0.06] space-y-4">
+                  <div className="text-left bg-white/[0.06] p-6 rounded-2xl space-y-4">
                     <div className="flex justify-between items-center">
                       <span className="text-white/50 text-[11px] font-black uppercase tracking-widest">Meses Restantes</span>
                       <span className="text-white font-bold">{monthsRemaining}</span>

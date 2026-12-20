@@ -114,7 +114,7 @@ export function ClientGlobe({ markers }: ClientGlobeProps) {
           {markers.slice(0, 6).map((m) => (
             <span
               key={m.id}
-              className="flex items-center gap-1 text-xs text-white/70 bg-white/[0.06] px-2 py-0.5 rounded-full border border-white/[0.06]"
+              className="flex items-center gap-1 text-xs text-white/70 bg-white/[0.06] px-2 py-0.5 rounded-full"
             >
               <span className="w-1.5 h-1.5 rounded-full bg-primary flex-shrink-0" />
               {m.company}

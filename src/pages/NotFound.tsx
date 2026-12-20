@@ -1,24 +1,29 @@
-import { useLocation } from "react-router-dom";
 import { useEffect } from "react";
+import { useLocation, useNavigate } from "react-router-dom";
+import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
+import { appBackgroundStyle } from "@/lib/appBackground";
 
 const NotFound = () => {
   const location = useLocation();
+  const navigate = useNavigate();
 
   useEffect(() => {
-    console.error(
-      "404 Error: User attempted to access non-existent route:",
-      location.pathname
-    );
+    console.error("404: rota que não existe:", location.pathname);
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="text-3xl font-bold mb-4">404</h1>
-        <p className="text-lg text-white/50 mb-4">Oops! Page not found</p>
-        <a href="/" className="text-blue-500 hover:text-blue-700 underline">
-          Return to Home
-        </a>
+    <div className="flex min-h-screen items-center justify-center px-4 text-white" style={appBackgroundStyle}>
+      <div className="surface-flat w-full max-w-sm rounded-3xl p-8 text-center">
+        <img src="/logo.png" alt="Porceli" className="mx-auto mb-5 h-12 w-12 object-contain" />
+        <h1 className="text-lg font-bold">Página não encontrada</h1>
+        <p className="mb-6 mt-1 text-sm text-white/50">O endereço está errado ou a página mudou de lugar.</p>
+        <LiquidGlassButton
+          tint="primary"
+          onClick={() => navigate("/")}
+          className="h-12 w-full text-xs font-bold uppercase tracking-widest"
+        >
+          Voltar ao início
+        </LiquidGlassButton>
       </div>
     </div>
   );

@@ -414,7 +414,7 @@ export default function Contracts() {
       {/* Master-Detail */}
       {contracts.length === 0 ? (
         <div className="surface-flat no-elevation rounded-3xl p-20 text-center">
-          <div className="w-20 h-20 bg-white/[0.06] rounded-[2.5rem] flex items-center justify-center mx-auto mb-6 border border-white/[0.06]">
+          <div className="w-20 h-20 bg-white/[0.06] rounded-[2.5rem] flex items-center justify-center mx-auto mb-6">
             <DocumentText className="w-10 h-10 text-white/20" />
           </div>
           <h3 className="text-lg font-semibold text-white mb-2 tracking-tight">Vazio por aqui</h3>
@@ -476,7 +476,7 @@ export default function Contracts() {
                 <div
                   key={contract.id}
                   data-pill-area
-                  className="bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-2xl px-4 py-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors"
+                  className="bg-white/[0.06] hover:bg-white/10 rounded-2xl px-4 py-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors"
                 >
                   {/* Info */}
                   <div className="flex items-center gap-4 flex-1 min-w-0">

@@ -302,7 +302,7 @@ export function SalesFunnelHorizontalChart({
                 className="absolute z-10 pointer-events-none"
               >
                 <div
-                  className="px-3 py-2 rounded-xl border border-white/10 bg-[#343133] shadow-xl"
+                  className="px-3 py-2 rounded-xl bg-[#343133] shadow-xl"
                 >
                   <div className="text-white/50 text-xs mb-1">{tip.name}</div>
                   <div className="text-white text-sm font-semibold">

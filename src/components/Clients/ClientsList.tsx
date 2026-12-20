@@ -38,7 +38,7 @@ export function ClientsList({ clients, onEditClient, onDeleteClient, planColors 
   if (clients.length === 0) {
     return (
       <div className="surface-flat no-elevation rounded-3xl p-20 text-center">
-        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-[2.5rem] border border-white/[0.06] bg-white/[0.06]">
+        <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-[2.5rem] bg-white/[0.06]">
           <Profile2User className="h-10 w-10 text-white/20" />
         </div>
         <h3 className="mb-2 text-lg font-semibold tracking-tight text-white">Nenhum cliente por aqui</h3>

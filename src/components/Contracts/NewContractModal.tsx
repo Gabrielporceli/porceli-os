@@ -257,7 +257,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
                 )}
 
 {!custom && (
-                <div className="flex items-center justify-between p-4 bg-white/[0.03] border border-white/[0.06] rounded-xl">
+                <div className="flex items-center justify-between p-4 bg-white/[0.06] rounded-xl">
                   <div className="space-y-0.5">
                     <Label className="text-white font-medium">Pagamento Único</Label>
                     <p className="text-white/50 text-xs text-balance">

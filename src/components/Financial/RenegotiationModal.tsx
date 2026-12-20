@@ -489,7 +489,7 @@ export function RenegotiationModal({
                 </button>
               </div>
 
-              <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl overflow-hidden divide-y divide-white/[0.06]">
+              <div className="bg-white/[0.06] rounded-xl overflow-hidden divide-y divide-white/[0.06]">
                 {overdueEntries.map((entry) => {
                   const selected = selectedIds.has(entry.id);
                   return (
@@ -638,7 +638,7 @@ export function RenegotiationModal({
 
               {/* Entrada */}
               <div className="space-y-3">
-                <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.06] rounded-xl">
+                <div className="flex items-center justify-between p-3 bg-white/[0.06] rounded-xl">
                   <div className="space-y-0.5">
                     <Label className="text-white font-medium cursor-pointer" onClick={() => setHasEntrada(v => !v)}>
                       Cobrar entrada
@@ -747,7 +747,7 @@ export function RenegotiationModal({
               </> )} {/* fim modo parcelamento */}
 
               {/* Toggle: Repassar taxas ao cliente */}
-              <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.06] rounded-xl">
+              <div className="flex items-center justify-between p-3 bg-white/[0.06] rounded-xl">
                 <div className="space-y-0.5">
                   <Label className="text-white font-medium cursor-pointer" onClick={() => setPassFees(v => !v)}>
                     Repassar taxas ao cliente
@@ -765,7 +765,7 @@ export function RenegotiationModal({
 
               {/* Resumo */}
               {(mode === "parcelamento" ? parsedAmount > 0 : customTotal > 0) && (
-                <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 space-y-1.5">
+                <div className="bg-white/[0.06] rounded-xl p-4 space-y-1.5">
                   <p className="text-white/50 text-xs font-black uppercase tracking-widest mb-2">Resumo</p>
 
                   {mode === "personalizado" ? (
@@ -832,7 +832,7 @@ export function RenegotiationModal({
 
               {/* Revisão: o que acontece com os boletos antigos no Asaas */}
               {revisao !== null && (
-                <div className="space-y-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                <div className="space-y-2 rounded-xl bg-white/[0.06] p-3">
                   <p className="text-[11px] font-black uppercase tracking-widest text-white/50">Boletos antigos no Asaas</p>
                   {revisao.length === 0 && <p className="text-xs text-white/50">Nenhum boleto antigo para conferir.</p>}
                   {revisao.map((c) => (
@@ -858,7 +858,7 @@ export function RenegotiationModal({
               )}
 
               {/* Aviso ao cliente */}
-              <div className="flex items-center justify-between gap-4 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+              <div className="flex items-center justify-between gap-4 rounded-xl bg-white/[0.06] p-3">
                 <div className="space-y-0.5">
                   <Label className="cursor-pointer font-medium text-white" onClick={() => setNotifyClient((v) => !v)}>
                     Avisar o cliente por WhatsApp

@@ -31,7 +31,7 @@ const formatCurrency = (value: number) => {
 const chartConfig: ChartConfig = {
   Projeção: {
     label: 'Projeção',
-    color: '#8B5CF6',
+    color: '#6829C0',
   },
 };
 
@@ -105,9 +105,9 @@ export function ProjectionChart({ contracts = [], activeContractsCount, financia
   const currentYear = new Date().getFullYear();
 
   const kpis = [
-    { label: `Faturamento ${currentYear}`, value: formatCurrency(totalProjection), color: '#8B5CF6' },
-    { label: 'Média Mensal', value: formatCurrency(monthlyAverage), color: '#6366F1' },
-    { label: 'Contratos Ativos', value: String(activeContractsNow), color: '#D8B4FE' },
+    { label: `Faturamento ${currentYear}`, value: formatCurrency(totalProjection), color: '#6829C0' },
+    { label: 'Média Mensal', value: formatCurrency(monthlyAverage), color: '#F4F4F4' },
+    { label: 'Contratos Ativos', value: String(activeContractsNow), color: 'rgba(244,244,244,0.5)' },
   ];
 
   return (
@@ -133,8 +133,8 @@ export function ProjectionChart({ contracts = [], activeContractsCount, financia
             >
               <defs>
                 <linearGradient id="fillProjeção" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor="#8B5CF6" stopOpacity={0.6} />
-                  <stop offset="95%" stopColor="#8B5CF6" stopOpacity={0.1} />
+                  <stop offset="5%" stopColor="#6829C0" stopOpacity={0.9} />
+                  <stop offset="95%" stopColor="#6829C0" stopOpacity={0.1} />
                 </linearGradient>
               </defs>
 
@@ -160,7 +160,7 @@ export function ProjectionChart({ contracts = [], activeContractsCount, financia
                 content={({ active, payload, label }) => {
                   if (active && payload && payload.length) {
                     return (
-                      <div className="rounded-xl border border-white/10 bg-[#343133] shadow-xl p-4 min-w-[200px]">
+                      <div className="rounded-xl bg-[#343133] shadow-xl p-4 min-w-[200px]">
                         <div className="text-sm font-semibold text-white mb-3.5 pb-2 border-b border-white/10">
                           {label}
                         </div>
@@ -186,15 +186,16 @@ export function ProjectionChart({ contracts = [], activeContractsCount, financia
                 dataKey="Projeção"
                 type="natural"
                 fill="url(#fillProjeção)"
-                fillOpacity={0.4}
-                stroke="#8B5CF6"
+                fillOpacity={1}
+                stroke="#6829C0"
+                strokeWidth={2}
                 dot={false}
                 animationBegin={0}
                 animationDuration={2000}
                 animationEasing="ease-in-out"
                 activeDot={{
                   r: 4,
-                  fill: '#8B5CF6',
+                  fill: '#6829C0',
                   stroke: 'white',
                   strokeWidth: 1.5,
                 }}

@@ -1743,7 +1743,7 @@ export default function Calendar() {
                </Select>
             </div>
 
-            <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.06] rounded-xl mt-1">
+            <div className="flex items-center justify-between p-3 bg-white/[0.06] rounded-xl mt-1">
               <div className="space-y-0.5">
                 <Label className="text-xs font-bold text-white/50 uppercase tracking-widest cursor-pointer" onClick={() => setCreateMeetLink(!createMeetLink)}>Google Meet / Call</Label>
                 <p className="text-white/50 text-[11px] text-balance mt-0.5">

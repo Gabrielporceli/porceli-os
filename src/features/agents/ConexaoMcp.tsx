@@ -151,7 +151,7 @@ export function ConexaoMcp() {
 
         {/* A chave só existe aqui e agora: o banco guarda o hash. */}
         {nova && (
-          <div className="space-y-3 rounded-2xl bg-amber-400/10 p-4">
+          <div className="space-y-3 rounded-2xl bg-white/[0.06] p-4">
             <p className="text-sm text-white">
               <strong>Copie agora.</strong> A chave “{nova.nome}” não aparece de novo. Se perder, revogue e gere outra.
             </p>

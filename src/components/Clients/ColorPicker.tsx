@@ -46,7 +46,7 @@ export function ColorPicker({
           */}
           <button
             type="button"
-            className="flex w-full items-center justify-between rounded-md border border-white/[0.06] bg-white/[0.06] px-3 py-2 text-sm text-white  placeholder:text-white/50 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex w-full items-center justify-between rounded-xl bg-white/[0.06] px-3 py-2 text-sm text-white transition-colors hover:bg-white/10 focus:outline-none disabled:cursor-not-allowed disabled:opacity-50"
           >
             <div className="flex items-center gap-2">
               <div className={`w-4 h-4 rounded-full ${selectedColor.split(' ')[0]}`} />

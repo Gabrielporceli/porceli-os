@@ -7,7 +7,7 @@ import { useDefinirNicho, useFichaCliente, useNichoDoCliente, useNichos } from "
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { FichaClienteModal } from "./FichaClienteModal";
 
-const card = "rounded-2xl border border-white/[0.06] bg-white/[0.03] px-5 py-4";
+const card = "rounded-2xl bg-white/[0.06] px-5 py-4";
 const reais = (v: number) => v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 
 /**

@@ -194,7 +194,7 @@ function NewMessageModal({ onClose, onCreate, isCreating, clients }: NewMessageM
                   className="w-full px-3 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-white text-sm placeholder-white/30 outline-none focus:border-white/40"
                 />
               ) : (
-                <div className="px-3 py-2 rounded-xl bg-white/[0.03] border border-white/[0.06] text-sm">
+                <div className="px-3 py-2 rounded-xl bg-white/[0.06] text-sm">
                   {resolvedPhone
                     ? <span className="text-white/70">{resolvedPhone}</span>
                     : <span className="text-white/20">
@@ -400,7 +400,7 @@ export default function ScheduledMessages() {
 
         {filtered.length === 0 ? (
           <div className="flex flex-col items-center justify-center py-16 gap-3">
-            <div className="w-14 h-14 rounded-2xl bg-white/[0.03] border border-white/[0.06] flex items-center justify-center">
+            <div className="w-14 h-14 rounded-2xl bg-white/[0.06] flex items-center justify-center">
               <Clock className="w-6 h-6 text-white/20" />
             </div>
             <p className="text-white/50 text-sm">

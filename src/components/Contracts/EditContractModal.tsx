@@ -313,7 +313,7 @@ export function EditContractModal({ isOpen, contract, onClose, onSave }: EditCon
               </div>
 
               {revisao !== null && (
-                <div className="space-y-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
+                <div className="space-y-2 rounded-xl bg-white/[0.06] p-3">
                   <p className="text-[11px] font-black uppercase tracking-widest text-white/50">
                     Parcelamento anterior no Asaas
                   </p>

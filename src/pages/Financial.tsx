@@ -385,7 +385,7 @@ export default function Financial() {
                     {/* Faturas individuais — visíveis só quando expandido */}
                     {isExpanded && (
                       <div className="px-2 sm:px-6 pb-6 pt-0">
-                        <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl overflow-hidden">
+                        <div className="bg-white/[0.06] rounded-2xl overflow-hidden">
                           {entries.map((entry: any, i: number) => (
                             <div
                               key={entry.id}
@@ -551,7 +551,7 @@ export default function Financial() {
                       {expense.is_recurring && (
                         <div>
                           <p className="text-white/50 text-[11px] uppercase font-black tracking-widest mb-1">Recorrência</p>
-                          <Badge className="bg-white/[0.06] text-white/70 border border-white/10 rounded-lg py-0.5 px-2 text-xs">
+                          <Badge className="bg-white/[0.06] text-white/70 rounded-lg py-0.5 px-2 text-xs">
                             {expense.recurrence_type === 'monthly' && 'Mensal'}
                             {expense.recurrence_type === 'yearly' && 'Anual'}
                             {expense.recurrence_type === 'quarterly' && 'Trimestral'}

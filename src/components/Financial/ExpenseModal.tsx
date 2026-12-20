@@ -168,7 +168,7 @@ export function ExpenseModal({ onAddExpense, open: externalOpen, onOpenChange: e
             />
           </div>
 
-          <div className="flex items-center space-x-3 p-3 rounded-2xl bg-white/[0.03] border border-white/[0.06]">
+          <div className="flex items-center space-x-3 p-3 rounded-2xl bg-white/[0.06]">
             <Checkbox
               id="isRecurring"
               checked={formData.isRecurring}

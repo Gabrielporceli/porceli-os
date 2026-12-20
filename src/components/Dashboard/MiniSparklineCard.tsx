@@ -31,7 +31,7 @@ function Dica({ active, payload, formatar }: any) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload as Ponto;
   return (
-    <div className="whitespace-nowrap rounded-xl border border-white/10 bg-[#343133] shadow-xl px-2.5 py-1.5 text-xs">
+    <div className="whitespace-nowrap rounded-xl bg-[#343133] shadow-xl px-2.5 py-1.5 text-xs">
       {p.label && <span className="text-white/50">{p.label} · </span>}
       <span className="font-semibold text-white">{formatar ? formatar(p.value) : p.value.toFixed(1)}</span>
     </div>

@@ -30,7 +30,7 @@ export function ContractBillingPreview({ startDate, endDate, paymentDay, value, 
 
   if (items.length === 0) {
     return (
-      <div className="p-4 rounded-xl bg-amber-500/5 border border-amber-500/10 text-xs text-amber-500/80 font-medium">
+      <div className="p-4 rounded-xl bg-white/[0.06] text-xs text-white/70 font-medium">
         Nenhuma cobrança seria gerada com essas datas — confira o período do contrato.
       </div>
     );
@@ -54,7 +54,7 @@ export function ContractBillingPreview({ startDate, endDate, paymentDay, value, 
         )}
       </div>
 
-      <div className="rounded-xl border border-white/[0.06] bg-white/[0.03] divide-y divide-white/[0.06] overflow-hidden">
+      <div className="rounded-xl bg-white/[0.06] divide-y divide-white/[0.06] overflow-hidden">
         {visible.map((item, idx) => (
           <div key={`${item.dueDate}-${idx}`} className="flex items-center justify-between px-4 py-2.5">
             <span className="text-white/70 text-xs font-medium capitalize">

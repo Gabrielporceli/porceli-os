@@ -61,7 +61,7 @@ export function DeleteLeadDialog({
               <h4 className="text-[11px] font-black uppercase tracking-widest text-white/50 ml-1">
                 Dados do Lead
               </h4>
-              <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 space-y-3">
+              <div className="bg-white/[0.06] rounded-xl p-4 space-y-3">
                 <div className="flex items-start gap-3">
                   <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center border border-primary/20">
                     <Profile2User className="w-5 h-5 text-primary" />

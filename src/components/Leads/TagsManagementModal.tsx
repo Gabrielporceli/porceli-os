@@ -181,7 +181,7 @@ export function TagsManagementModal({ open, onOpenChange }: TagsManagementModalP
             ) : (
               <div className="grid grid-cols-1 gap-3">
                 {tags.map((tag) => (
-                  <div key={tag.id} className="group flex items-center justify-between p-4 liquid-glass hover:bg-white/[0.03] border border-white/[0.06] rounded-2xl transition-all">
+                  <div key={tag.id} className="group flex items-center justify-between p-4 liquid-glass hover:bg-white/10 rounded-2xl transition-all">
                     {editingTag?.id === tag.id ? (
                       <div className="flex flex-col gap-4 w-full">
                         <div className="flex items-center gap-3">

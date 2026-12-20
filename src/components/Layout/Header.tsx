@@ -666,7 +666,7 @@ export const Header = () => {
                         className="flex h-10 w-10 shrink-0 snap-center items-center justify-center"
                       >
                         <span className="relative">
-                          <Icon className={cn("h-5 w-5 transition-colors duration-500", isHighlighted ? "lqg-text text-white" : avisoAgentes(item.url) ? "text-[#a78bfa]" : "text-white/50")} />
+                          <Icon className={cn("h-5 w-5 transition-colors duration-500", isHighlighted ? "lqg-text text-white" : avisoAgentes(item.url) ? "text-white" : "text-white/50")} />
                           {avisoAgentes(item.url) > 0 && <BolinhaAprovacoes n={avisoAgentes(item.url)} />}
                         </span>
                         <span className="sr-only">{item.title}{avisoAgentes(item.url) > 0 && ` (${avisoAgentes(item.url)} aprovações pendentes)`}</span>
@@ -756,7 +756,7 @@ export const Header = () => {
                     )}
                     <Icon className={cn(
                       "relative z-10 h-4 w-4 transition-colors sm:h-[18px] sm:w-[18px]",
-                      isActive ? "lqg-text text-white" : avisoAgentes(item.url) ? "text-[#c4b5fd]" : "text-white/50 group-hover:text-white/70"
+                      isActive ? "lqg-text text-white" : avisoAgentes(item.url) ? "text-white" : "text-white/50 group-hover:text-white/70"
                     )} />
                     {avisoAgentes(item.url) > 0 && <BolinhaAprovacoes n={avisoAgentes(item.url)} />}
                     <span className="sr-only">{item.title}{avisoAgentes(item.url) > 0 && ` (${avisoAgentes(item.url)} aprovações pendentes)`}</span>

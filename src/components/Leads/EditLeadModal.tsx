@@ -318,7 +318,7 @@ export function EditLeadModal({
                   onClick={() => window.open(normalizarUrl(formData.proposta_url) ?? "", "_blank", "noopener,noreferrer")}
                   title="Abrir proposta"
                   aria-label="Abrir proposta"
-                  className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl bg-white/[0.03] border border-white/[0.06] text-white/70 hover:text-white hover:bg-white/[0.06] transition-colors"
+                  className="h-11 w-11 shrink-0 flex items-center justify-center rounded-xl bg-white/[0.06] text-white/70 hover:text-white hover:bg-white/10 transition-colors"
                 >
                   <ExportSquare className="w-4 h-4" />
                 </button>

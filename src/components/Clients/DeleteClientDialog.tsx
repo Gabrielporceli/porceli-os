@@ -84,7 +84,7 @@ export function DeleteClientDialog({
                 Dados do Alvo
               </h4>
               
-              <div className="bg-white/[0.03] border border-white/[0.06] rounded-2xl p-5 space-y-6">
+              <div className="bg-white/[0.06] rounded-2xl p-5 space-y-6">
                 <div className="space-y-1">
                   <span className="text-white/50 text-[11px] font-black uppercase tracking-widest">Nome da Empresa</span>
                   <p className="text-white font-bold text-lg tracking-tight">{client.company}</p>

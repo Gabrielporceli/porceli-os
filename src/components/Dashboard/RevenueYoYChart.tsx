@@ -171,25 +171,16 @@ export function RevenueYoYChart({
 
   // Config for years
   const chartConfig: ChartConfig = {};
-  const yearColors = [
-    'var(--color-indigo-400)',
-    'var(--color-indigo-500)',
-    'var(--color-indigo-600)',
-    'var(--color-indigo-700)',
-  ];
-  
-  // Custom colors for Porceli theme (purples)
-  const porceliColors = [
-    '#4B5563', // Older (Gray)
-    '#6366F1', // Indigo
-    '#8B5CF6', // Purple
-    '#D8B4FE', // Light Purple
-  ];
+  // Ano atual no roxo da marca; os outros em branco, mais apagados quanto mais longe.
+  const APAGADOS = ['#F4F4F4', 'rgba(244,244,244,0.5)', 'rgba(244,244,244,0.25)'];
+  const outrosAnos = yearsToShow
+    .filter((y) => y !== currentYear)
+    .sort((a, b) => Math.abs(a - currentYear) - Math.abs(b - currentYear) || a - b);
 
-  yearsToShow.forEach((y, i) => {
+  yearsToShow.forEach((y) => {
     chartConfig[String(y)] = {
       label: `Ano ${y}`,
-      color: porceliColors[Math.min(i, porceliColors.length - 1)],
+      color: y === currentYear ? '#6829C0' : APAGADOS[Math.min(outrosAnos.indexOf(y), APAGADOS.length - 1)],
     };
   });
 
@@ -212,7 +203,7 @@ export function RevenueYoYChart({
             items={yearsToShow.map((y) => ({
               label: `Total ${y}`,
               value: formatCurrency(getYearTotal(y)),
-              color: chartConfig[String(y)].color || 'var(--color-indigo-500)',
+              color: chartConfig[String(y)].color,
               extra:
                 y === currentYear ? (
                   <span
@@ -248,8 +239,8 @@ export function RevenueYoYChart({
               
               {yearsToShow.map((y) => (
                 <linearGradient key={`fill-${y}`} id={`fill-${y}`} x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="5%" stopColor={chartConfig[String(y)].color} stopOpacity={0.6} />
-                  <stop offset="95%" stopColor={chartConfig[String(y)].color} stopOpacity={0.1} />
+                  <stop offset="5%" stopColor={chartConfig[String(y)].color} stopOpacity={y === currentYear ? 0.9 : 0.15} />
+                  <stop offset="95%" stopColor={chartConfig[String(y)].color} stopOpacity={y === currentYear ? 0.1 : 0} />
                 </linearGradient>
               ))}
             </defs>
@@ -276,7 +267,7 @@ export function RevenueYoYChart({
               content={({ active, payload, label }) => {
                 if (active && payload && payload.length) {
                   return (
-                    <div className="rounded-xl border border-white/10 bg-[#343133] shadow-xl p-4 min-w-[200px]">
+                    <div className="rounded-xl bg-[#343133] shadow-xl p-4 min-w-[200px]">
                       <div className="text-sm font-semibold text-white mb-3.5 pb-2 border-b border-white/10">
                         {label}
                       </div>
@@ -304,8 +295,9 @@ export function RevenueYoYChart({
                 dataKey={String(y)}
                 type="natural"
                 fill={`url(#fill-${y})`}
-                fillOpacity={0.4}
+                fillOpacity={1}
                 stroke={chartConfig[String(y)].color}
+                strokeWidth={2}
                 dot={false}
                 animationBegin={i * 200}
                 animationDuration={2000}
