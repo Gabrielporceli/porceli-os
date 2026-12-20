@@ -72,7 +72,7 @@ export function RoteiroModal({ ideia, formatos, onAtualizar, onClose }: Props) {
                 onChange={(e) => editar({ gancho: e.target.value })}
                 placeholder="Qual é o gancho?"
                 rows={2}
-                className={cn(field, "resize-none text-base font-semibold")}
+                className={cn(field, "resize-none text-lg font-semibold")}
               />
             </div>
 

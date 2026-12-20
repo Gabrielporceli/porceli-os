@@ -56,7 +56,7 @@ export function QuickAddMenu({ x, y, onPick, onClose }: QuickAddMenuProps) {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="block truncate text-xs font-medium text-white">{v.label}</span>
-                <span className="block text-[10px]" style={{ color: CATEGORY_DEFS[v.category].color }}>
+                <span className="block text-[11px]" style={{ color: CATEGORY_DEFS[v.category].color }}>
                   {CATEGORY_DEFS[v.category].label}
                 </span>
               </span>

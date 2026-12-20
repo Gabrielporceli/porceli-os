@@ -33,7 +33,7 @@ export function FunnelCard({ etapas, className }: Props) {
   return (
     <Card className={cn("surface-flat flex flex-col p-5", className)}>
       <div className="flex items-baseline justify-between gap-3">
-        <h3 className="text-[10px] font-black uppercase tracking-widest text-white/50">Etapas do funil</h3>
+        <h3 className="text-[11px] font-black uppercase tracking-widest text-white/50">Etapas do funil</h3>
         <span className="shrink-0 text-xs text-white/50">{leads} lead{leads === 1 ? "" : "s"}</span>
       </div>
 

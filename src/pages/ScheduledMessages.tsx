@@ -241,14 +241,14 @@ function NewMessageModal({ onClose, onCreate, isCreating, clients }: NewMessageM
             {/* Data e Hora */}
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Data</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Data</label>
                 <DatePicker className="h-10" 
                   date={schedDate ? new Date(schedDate + 'T12:00:00') : undefined}
                   setDate={(date) => setSchedDate(date ? format(date, "yyyy-MM-dd") : "")}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Horário</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Horário</label>
                 <TimePicker 
                   value={schedTime}
                   onChange={setSchedTime}
@@ -325,7 +325,7 @@ function MessageRow({ msg, index, onCancel, isCancelling, onDelete, isDeleting }
       <div className="flex items-center justify-between sm:contents pl-12 sm:pl-0">
         {/* Data e status */}
         <div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 sm:gap-1.5 flex-shrink-0">
-          <span className={cn("text-[10px] px-2 py-0.5 rounded-full border font-medium whitespace-nowrap", cfg.className)}>
+          <span className={cn("text-[11px] px-2 py-0.5 rounded-full border font-medium whitespace-nowrap", cfg.className)}>
             {cfg.label}
           </span>
           <span className="text-white/50 text-xs whitespace-nowrap">

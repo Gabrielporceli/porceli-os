@@ -70,7 +70,7 @@ function Field({ icon: Ic, label, children }: { icon: Icon; label: string; child
         <Ic className="h-4 w-4 text-primary" />
       </div>
       <div className="min-w-0 flex-1">
-        <span className="mb-1 block text-[10px] font-black uppercase tracking-widest text-white/50">{label}</span>
+        <span className="mb-1 block text-[11px] font-black uppercase tracking-widest text-white/50">{label}</span>
         <span className="block truncate text-sm font-medium text-white">{children}</span>
       </div>
     </div>
@@ -108,10 +108,10 @@ export function ClientDetailPanel({ client, planColors = {}, onEdit, onDelete }:
           <div className="flex flex-wrap items-center gap-3">
             <h4 className="truncate text-lg font-semibold text-white">{client.company}</h4>
             {status && (
-              <Badge className={`px-2 py-0.5 text-[10px] font-black uppercase tracking-widest ${getTagColor(status)}`}>{status}</Badge>
+              <Badge className={`px-2 py-0.5 text-[11px] font-black uppercase tracking-widest ${getTagColor(status)}`}>{status}</Badge>
             )}
             {client.plan && (
-              <Badge className={`px-2 py-0.5 text-[10px] font-black uppercase tracking-widest ${planClass(client.plan)}`}>{client.plan}</Badge>
+              <Badge className={`px-2 py-0.5 text-[11px] font-black uppercase tracking-widest ${planClass(client.plan)}`}>{client.plan}</Badge>
             )}
           </div>
           <div className="flex items-center gap-2 text-white/50">

@@ -45,7 +45,7 @@ export function PathEdge(props: EdgeProps) {
       {!selected && rate < 100 && (
         <EdgeLabelRenderer>
           <span
-            className="nodrag nopan pointer-events-none absolute rounded-full bg-[#6829c0] px-1.5 py-0.5 text-[10px] font-black tabular-nums text-white"
+            className="nodrag nopan pointer-events-none absolute rounded-full bg-[#6829c0] px-1.5 py-0.5 text-[11px] font-black tabular-nums text-white"
             style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)` }}
           >
             {rate}%

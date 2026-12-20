@@ -184,7 +184,7 @@ export function MenuComandos({ editor, titulos, teclaRef }: Props) {
         ...(abreAcima ? { bottom: window.innerHeight - gatilho.y + 24 } : { top: gatilho.y + 6 }),
       }}
     >
-      <p className="px-2 pb-1 pt-0.5 text-[10px] font-black uppercase tracking-widest text-white/50">
+      <p className="px-2 pb-1 pt-0.5 text-[11px] font-black uppercase tracking-widest text-white/50">
         {gatilho.tipo === "[[" ? "Link de nota" : "Inserir"}
       </p>
       {itens.map((item, i) => {
@@ -206,8 +206,8 @@ export function MenuComandos({ editor, titulos, teclaRef }: Props) {
               <Icone size={14} />
             </span>
             <span className="min-w-0 flex-1">
-              <span className="block truncate text-[13px] font-semibold text-white">{item.rotulo}</span>
-              {item.dica && <span className="block truncate text-[10px] text-white/50">{item.dica}</span>}
+              <span className="block truncate text-sm font-semibold text-white">{item.rotulo}</span>
+              {item.dica && <span className="block truncate text-[11px] text-white/50">{item.dica}</span>}
             </span>
           </button>
         );

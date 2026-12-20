@@ -60,7 +60,7 @@ export function FichaClienteCard({ clientId, empresa, responsavel }: { clientId:
           <DocumentText className="h-4 w-4 text-primary" />
         </div>
         <div className="min-w-0">
-          <span className="mb-1 block text-[10px] font-black uppercase tracking-widest text-white/50">Ficha do cliente</span>
+          <span className="mb-1 block text-[11px] font-black uppercase tracking-widest text-white/50">Ficha do cliente</span>
           <span className="block truncate text-sm font-medium text-white">
             {situacao}
             {rotuloDoModelo(ficha?.modelo_negocio) ? ` · ${rotuloDoModelo(ficha?.modelo_negocio)}` : ""}

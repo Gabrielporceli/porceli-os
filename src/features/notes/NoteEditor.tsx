@@ -79,7 +79,7 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
           value={rascunho.body}
           onChange={(e) => onEditar({ body: e.target.value })}
           autoFocus
-          className="min-h-[240px] w-full resize-y rounded-2xl bg-white/[0.03] p-3 font-mono text-[13px] leading-relaxed text-white outline-none focus:bg-white/[0.06]"
+          className="min-h-[240px] w-full resize-y rounded-2xl bg-white/[0.03] p-3 font-mono text-sm leading-relaxed text-white outline-none focus:bg-white/[0.06]"
         />
       ) : (
         <Suspense fallback={<p className="py-6 text-xs text-white/50">abrindo o editor…</p>}>
@@ -116,7 +116,7 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
 
           {entram.length > 0 && (
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="text-[10px] font-black uppercase tracking-widest text-white/50">Apontam pra cá</span>
+              <span className="text-[11px] font-black uppercase tracking-widest text-white/50">Apontam pra cá</span>
               {entram.map((n) => (
                 <button
                   key={n.id}
@@ -131,7 +131,7 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
           )}
 
           <div className="flex items-center justify-between gap-2">
-            <p className="min-w-0 truncate text-[10px] text-white/20">
+            <p className="min-w-0 truncate text-[11px] text-white/20">
               <code>{caminhoNoCofre({ title: rascunho.title, folder: rascunho.folder })}</code>
             </p>
             {/* Saída de emergência: editar o Markdown na mão quando o editor
@@ -141,7 +141,7 @@ export function NoteEditor({ rascunho, nota, todas, onEditar, onAbrirTitulo, onA
               onClick={() => setMostrarCodigo((v) => !v)}
               title="Editar o Markdown direto"
               className={cn(
-                "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[10px] transition-colors",
+                "flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[11px] transition-colors",
                 mostrarCodigo ? "bg-white/90 font-bold text-black" : "bg-white/[0.06] text-white/50 hover:text-white"
               )}
             >

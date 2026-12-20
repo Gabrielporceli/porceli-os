@@ -36,7 +36,7 @@ export function ConfirmarExclusao({ titulo, rotulo = "nota", quantidade = 0, onC
     <AlertDialog open={titulo !== null} onOpenChange={(aberto) => { if (!aberto) onCancelar(); }}>
       <AlertDialogContent className="surface-modal border-white/10 text-white shadow-2xl">
         <AlertDialogHeader>
-          <AlertDialogTitle className="flex items-center gap-2 text-xl font-bold tracking-tight">
+          <AlertDialogTitle className="flex items-center gap-2 text-lg font-bold tracking-tight">
             <Icon as={Trash} size={20} className="text-red-400" />
             Excluir {rotulo}
           </AlertDialogTitle>

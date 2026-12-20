@@ -23,6 +23,17 @@ Tons de branco sobre o escuro (não inventar intermediário)
     20% forte
   - linha: 6% · 10% · 20% · 40% (foco)
 
+Tamanho de texto (só estes seis)
+  - 11px  rótulo em caixa alta, selo, contador ...... text-[11px]
+  - 12px  apoio, legenda, data ...................... text-xs
+  - 14px  leitura, campo, botão, linha de lista ..... text-sm
+  - 18px  título de card, seção e janela ............ text-lg
+  - 24px  valor, número (18 em tela estreita) ....... text-lg xl:text-2xl
+  - 30px  o valor principal da tela ................. text-3xl
+  Rótulo em caixa alta leva sempre tracking-widest. Campo de digitar usa 16px no
+  celular (menos que isso o iPhone dá zoom). Ficam fora: os desenhos do mapa de
+  funil, o terminal dos agentes e os subtítulos de dentro das notas.
+
 Superfícies (cards, painéis, modais) — todas com:
   - desfoque de fundo: backdrop-filter: blur(20px) saturate(180%) brightness(1.12)
   - cantos: border-radius 24px (1.5rem)

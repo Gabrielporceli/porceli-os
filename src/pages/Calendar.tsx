@@ -1199,7 +1199,7 @@ export default function Calendar() {
                     <h4 className="text-white font-semibold text-sm leading-snug line-clamp-2">{event.name}</h4>
                     {st !== 'pending' && (
                       <span className={cn(
-                        "shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full",
+                        "shrink-0 text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full",
                         st === 'done' ? "bg-green-500/20 text-white" : "bg-blue-500/20 text-white"
                       )}>
                         {st === 'done' ? 'Concluído' : 'Andamento'}
@@ -1396,7 +1396,7 @@ export default function Calendar() {
 
               return (
                 <>
-                <p className="mb-3 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">
+                <p className="mb-3 px-1 text-[11px] font-bold uppercase tracking-widest text-white/50">
                   A fazer · {pendentes.length}
                 </p>
                 {pendentes.length === 0 && (
@@ -1475,7 +1475,7 @@ export default function Calendar() {
                     }
                   >
                     <div className="flex items-center gap-2 -mt-2">
-                      <h4 className="text-base font-semibold text-white tracking-tight leading-snug">
+                      <h4 className="text-sm font-semibold text-white tracking-tight leading-snug">
                         {item.title}
                       </h4>
                       {item.meetLink && (
@@ -1524,7 +1524,7 @@ export default function Calendar() {
                     <button
                       type="button"
                       onClick={() => setMostrarConcluidas((v) => !v)}
-                      className="flex w-full items-center gap-1.5 px-1 text-[10px] font-bold uppercase tracking-[0.2em] text-white/50 transition-colors hover:text-white/70"
+                      className="flex w-full items-center gap-1.5 px-1 text-[11px] font-bold uppercase tracking-widest text-white/50 transition-colors hover:text-white/70"
                     >
                       Concluídas · {concluidos.length}
                       <ArrowDown2 size={12} className={cn("transition-transform duration-300", !mostrarConcluidas && "-rotate-90")} />
@@ -1581,7 +1581,7 @@ export default function Calendar() {
                 </p>
                 <label
                   className={cn(
-                    "flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pl-2.5 pr-1 text-[10px] font-bold uppercase tracking-wider transition-[color,background-color,border-color] duration-300",
+                    "flex cursor-pointer items-center gap-1.5 rounded-full border py-1 pl-2.5 pr-1 text-[11px] font-bold uppercase tracking-widest transition-[color,background-color,border-color] duration-300",
                     selectedDay && isDayLocked(selectedDay)
                       ? "border-red-500/30 bg-red-500/10 text-red-400"
                       : "border-white/10 text-white/50 hover:text-white/70"
@@ -1688,7 +1688,7 @@ export default function Calendar() {
           </DialogDescription>
           <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Título</label>
+              <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Título</label>
               <input 
                 type="text"
                 placeholder="Ex: Reunião com Cliente"
@@ -1699,7 +1699,7 @@ export default function Calendar() {
             </div>
 
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Cliente</label>
+              <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Cliente</label>
               <input 
                 type="text"
                 placeholder="Nome do cliente"
@@ -1711,21 +1711,21 @@ export default function Calendar() {
 
             <Recolhe aberto={!createMeetLink} margem={[0, 12]}>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Checklist (opcional)</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Checklist (opcional)</label>
                 <EditorChecklist itens={newEventChecklist} onChange={setNewEventChecklist} />
               </div>
             </Recolhe>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Data</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Data</label>
                 <DatePicker className="h-10" 
                   date={newEventDate ? new Date(newEventDate + 'T12:00:00') : undefined}
                   setDate={(date) => setNewEventDate(date ? format(date, "yyyy-MM-dd") : "")}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Horário</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Horário</label>
                 <TimePicker 
                   value={newEventTime}
                   onChange={setNewEventTime}
@@ -1734,7 +1734,7 @@ export default function Calendar() {
             </div>
 
             <div className="space-y-1 p-3 bg-white/[0.03] rounded-xl mt-1">
-               <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Recorrencia</label>
+               <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Recorrencia</label>
                <Select
                  value={recurrenceType || "none"}
                  onValueChange={(val) => {
@@ -1757,7 +1757,7 @@ export default function Calendar() {
 
             <div className="flex items-center justify-between p-3 bg-white/[0.03] border border-white/[0.06] rounded-xl mt-1">
               <div className="space-y-0.5">
-                <Label className="text-xs font-bold text-white/50 uppercase tracking-wider cursor-pointer" onClick={() => setCreateMeetLink(!createMeetLink)}>Google Meet / Call</Label>
+                <Label className="text-xs font-bold text-white/50 uppercase tracking-widest cursor-pointer" onClick={() => setCreateMeetLink(!createMeetLink)}>Google Meet / Call</Label>
                 <p className="text-white/50 text-[11px] text-balance mt-0.5">
                   <TrocaTexto>{createMeetLink ? "Será criado um evento com Call no Meet." : "Será criada uma linha no Notion."}</TrocaTexto>
                 </p>
@@ -1812,7 +1812,7 @@ export default function Calendar() {
           
           <div className="flex-1 min-h-0 overflow-y-auto p-5 space-y-3">
             <div className="space-y-1">
-              <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Título</label>
+              <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Título</label>
               <input 
                 type="text"
                 value={editTitle}
@@ -1823,14 +1823,14 @@ export default function Calendar() {
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Data</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Data</label>
                 <DatePicker className="h-10" 
                   date={editDate}
                   setDate={setEditDate}
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Horário</label>
+                <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Horário</label>
                 <TimePicker
                   value={editTime}
                   onChange={setEditTime}
@@ -1841,7 +1841,7 @@ export default function Calendar() {
             {editingItem?.type === 'notion' && (
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Cliente</label>
+                  <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Cliente</label>
                   <input
                     type="text"
                     value={editClient}
@@ -1851,7 +1851,7 @@ export default function Calendar() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Recorrência</label>
+                  <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Recorrência</label>
                   <Select value={editRecurrence || "none"} onValueChange={(val) => setEditRecurrence(val === "none" ? "" : val as any)}>
                     <SelectTrigger className={cn("w-full bg-white/[0.03] border-white/[0.06] text-white/70 h-10 text-sm", !editRecurrence && VALOR_VAZIO)}>
                       <SelectValue />
@@ -1872,7 +1872,7 @@ export default function Calendar() {
 
             {(editingItem?.type === 'notion' || editingItem?.type === 'crm') && (
                <div className="space-y-2 pt-1">
-                 <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Status da Atividade</label>
+                 <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Status da Atividade</label>
                  <div className="grid grid-cols-2 gap-3 w-full">
                    <motion.div
                      className="w-full"

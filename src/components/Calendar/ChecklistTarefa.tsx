@@ -36,7 +36,7 @@ export function ChecklistTarefa({ taskId }: { taskId: string }) {
   const feitos = itens.filter((i) => i.feito).length;
   return (
     <div className="space-y-2 pt-1">
-      <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">
+      <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">
         Checklist · {feitos} de {itens.length}
       </label>
       <div className="space-y-1.5 rounded-xl bg-white/[0.03] p-3">
@@ -119,7 +119,7 @@ export function ProximoItemChecklist({ taskId }: { taskId: string }) {
           className="space-y-1 overflow-hidden"
         >
           <div className="flex items-center justify-between pl-1">
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/50">Etapas</span>
+            <span className="text-[11px] font-bold uppercase tracking-widest text-white/50">Etapas</span>
             {seta}
           </div>
           <div className="space-y-0.5">

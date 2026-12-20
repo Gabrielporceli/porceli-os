@@ -48,7 +48,7 @@ export function ContractBillingPreview({ startDate, endDate, paymentDay, value, 
           <Label>Preview das Cobranças ({items.length})</Label>
         </div>
         {items.length > 1 && (
-          <span className="text-[10px] text-white/50 font-bold uppercase tracking-widest">
+          <span className="text-[11px] text-white/50 font-bold uppercase tracking-widest">
             Total {currency(total)}
           </span>
         )}

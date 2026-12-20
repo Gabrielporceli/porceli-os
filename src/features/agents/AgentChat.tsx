@@ -48,7 +48,7 @@ function Composer({ placeholder, onSend, leading }: { placeholder: string; onSen
 function Bubble({ m, minha, autor }: { m: AgentMessage; minha: boolean; autor?: string }) {
   return (
     <div className={cn("flex flex-col", minha ? "items-end" : "items-start")}>
-      {autor && <span className="mb-0.5 px-2 text-[10px] font-bold uppercase tracking-widest text-white/50">{autor}</span>}
+      {autor && <span className="mb-0.5 px-2 text-[11px] font-bold uppercase tracking-widest text-white/50">{autor}</span>}
       <div
         className={cn(
           "max-w-[80%] whitespace-pre-wrap break-words rounded-2xl px-3.5 py-2 text-sm",
@@ -57,7 +57,7 @@ function Bubble({ m, minha, autor }: { m: AgentMessage; minha: boolean; autor?: 
       >
         {m.texto}
       </div>
-      <span className="mt-0.5 px-2 text-[10px] text-white/20">{hora(m.em)}</span>
+      <span className="mt-0.5 px-2 text-[11px] text-white/20">{hora(m.em)}</span>
     </div>
   );
 }
@@ -108,7 +108,7 @@ export function AgentChat({ agent, agents, messages, onEdit, onClose }: Props) {
         <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-bold">
             {agent.nome}
-            {agent.principal && <span className="ml-2 rounded-full bg-amber-300/15 px-2 py-0.5 text-[10px] font-bold uppercase text-amber-300">Principal</span>}
+            {agent.principal && <span className="ml-2 rounded-full bg-amber-300/15 px-2 py-0.5 text-[11px] font-bold uppercase text-amber-300">Principal</span>}
           </p>
           <p className="truncate text-xs text-white/50">{agent.papel || "Sem papel definido"}</p>
         </div>

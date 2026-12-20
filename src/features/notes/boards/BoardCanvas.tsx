@@ -280,7 +280,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
           {arestaSelecionada && (
             <>
               <span className="mx-1 h-5 w-px bg-white/10" />
-              <span className="pl-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white/50">seta</span>
+              <span className="pl-1 text-[11px] font-bold uppercase tracking-widest text-white/50">seta</span>
               <PillTabs
                 items={[{ value: "sim", label: "sim" }, { value: "não", label: "não" }]}
                 value={typeof arestaSelecionada.label === "string" ? arestaSelecionada.label : ""}
@@ -301,7 +301,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
           {nosSelecionados.length > 0 && (
             <>
               <span className="mx-1 h-5 w-px bg-white/10" />
-              <span className="pl-1 text-[11px] font-bold uppercase tracking-[0.08em] text-white/50">forma</span>
+              <span className="pl-1 text-[11px] font-bold uppercase tracking-widest text-white/50">forma</span>
               <PillTabs
                 items={FORMAS.map((f) => ({
                   value: f.id,

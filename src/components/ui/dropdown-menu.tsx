@@ -229,7 +229,7 @@ const DropdownMenuShortcut = ({ className, ...props }: React.HTMLAttributes<HTML
   return (
     <span
       className={cn(
-        "-me-1 ms-auto inline-flex h-5 max-h-full items-center rounded border border-white/[0.06] bg-[#2F2D2E] px-1 font-[inherit] text-[10px] font-medium text-white/70",
+        "-me-1 ms-auto inline-flex h-5 max-h-full items-center rounded border border-white/[0.06] bg-[#2F2D2E] px-1 font-[inherit] text-[11px] font-medium text-white/70",
         className,
       )}
       {...props}

@@ -107,7 +107,7 @@ function EditModal({ automation, onClose }: { automation: Automation; onClose: (
               <DialogHeader>
                 <DialogTitle className="text-white font-semibold text-sm">{automation.display_name}</DialogTitle>
               </DialogHeader>
-              <span className={cn('text-[10px] px-2 py-0.5 rounded-full border', colors.badge)}>
+              <span className={cn('text-[11px] px-2 py-0.5 rounded-full border', colors.badge)}>
                 {CATEGORY_LABELS[automation.category] ?? automation.category}
               </span>
             </div>
@@ -200,7 +200,7 @@ function AutomationRow({
         <div className="min-w-0 overflow-hidden max-w-xl">
           <div className="flex items-center gap-2 mb-1 flex-wrap">
             <h4 className="text-white font-bold tracking-tight">{automation.display_name}</h4>
-            <span className={cn("text-[10px] px-2 py-0.5 rounded-full border flex-shrink-0 font-medium", colors.badge)}>
+            <span className={cn("text-[11px] px-2 py-0.5 rounded-full border flex-shrink-0 font-medium", colors.badge)}>
               {CATEGORY_LABELS[automation.category] ?? automation.category}
             </span>
           </div>
@@ -212,7 +212,7 @@ function AutomationRow({
 
       {/* Frequência */}
       <div className="hidden md:block px-6 flex-shrink-0 w-52">
-        <p className="text-white/50 text-[10px] uppercase font-black tracking-widest mb-1">Frequência</p>
+        <p className="text-white/50 text-[11px] uppercase font-black tracking-widest mb-1">Frequência</p>
         <div className="flex items-center gap-1.5">
           {automation.trigger_type === 'webhook'
             ? <Link2 className="w-3 h-3 text-white/20 flex-shrink-0" />
@@ -224,7 +224,7 @@ function AutomationRow({
 
       {/* Último disparo */}
       <div className="hidden lg:block text-center px-6 flex-shrink-0 w-44">
-        <p className="text-white/50 text-[10px] uppercase font-black tracking-widest mb-1">Último envio</p>
+        <p className="text-white/50 text-[11px] uppercase font-black tracking-widest mb-1">Último envio</p>
         <div className="flex items-center justify-center gap-1.5">
           {automation.enabled
             ? <TickCircle className="w-3.5 h-3.5 text-green-400/70" />
@@ -338,7 +338,7 @@ export default function Automations() {
                     </div>
                     <div className={cn("inline-flex items-center gap-2 rounded-full px-3 py-1", colors.badge)}>
                       <div className={cn("w-2 h-2 rounded-full", colors.dot)} />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-white">
+                      <span className="text-[11px] font-bold uppercase tracking-widest text-white">
                         {items.filter(a => a.enabled).length}/{items.length} ativas
                       </span>
                     </div>

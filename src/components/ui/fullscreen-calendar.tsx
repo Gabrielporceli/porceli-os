@@ -159,7 +159,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
               onClick={goToToday}
               // pl compensa o espaço que o letter-spacing deixa DEPOIS da última letra
               // (sem isso o texto fica 1px deslocado pra esquerda).
-              className="px-6 pl-[calc(1.5rem+0.2em)] rounded-full shadow-none hover:bg-white/[0.06] text-white border-none h-10 font-bold text-[11px] uppercase tracking-[0.2em]"
+              className="px-6 pl-[calc(1.5rem+0.2em)] rounded-full shadow-none hover:bg-white/[0.06] text-white border-none h-10 font-bold text-[11px] uppercase tracking-widest"
               variant="ghost"
             >
               Hoje
@@ -216,7 +216,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
             </div>
           )}
           {/* Week Days Header */}
-          <div className="grid grid-cols-7 text-center text-[11px] font-black uppercase tracking-[0.2em] text-white/70 px-1.5 pt-3 pb-1 max-lg:px-3.5">
+          <div className="grid grid-cols-7 text-center text-[11px] font-black uppercase tracking-widest text-white/70 px-1.5 pt-3 pb-1 max-lg:px-3.5">
             <div>Dom</div>
             <div>Seg</div>
             <div>Ter</div>
@@ -262,7 +262,7 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
                       <div className={cn("relative z-[1] flex h-full flex-col", compacto && "items-center justify-center gap-1")}>
                       {compacto ? (
                         <>
-                          <span className={cn("text-base font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/70")}>
+                          <span className={cn("text-sm font-semibold tabular-nums leading-none", count > 0 || selected || today ? "text-white" : "text-white/70")}>
                             <span className={cn(
                             "inline-flex h-6 min-w-6 items-center justify-center rounded-full px-1.5 tabular-nums transition-colors duration-300",
                           )}>{format(day, "d")}</span>

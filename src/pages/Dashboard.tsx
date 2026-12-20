@@ -14,15 +14,10 @@ import { usePageReady } from "@/hooks/usePageReady";
 import { useDashboardData } from "@/hooks/useDashboardData";
 import { RevenueYoYChart } from "@/components/Dashboard/RevenueYoYChart";
 import { AnimatedValue } from "@/components/ui/AnimatedValue";
-import { useIsMobile } from "@/hooks/use-mobile";
 
 export default function Dashboard() {
   const isReady = usePageReady();
   const d = useDashboardData();
-  // No celular os quadradinhos têm ~166px: o título do chip encurta pra não
-  // ser cortado ("Previsão 12 meses" virava "PREVISÃO…"). A descrição do
-  // card continua dizendo o resto.
-  const curto = useIsMobile();
 
   if (!isReady) return <PageLoader />;
 
@@ -50,7 +45,7 @@ export default function Dashboard() {
     claro?: boolean;
   }) => (
     <Card className={`${claro ? "surface-light" : "surface-flat"} flex h-full flex-col p-5 ${className ?? ""}`}>
-      <p className={`mb-3 text-[10px] font-black uppercase tracking-widest ${claro ? "text-[#2F2D2E]/50" : "text-white/50"}`}>{titulo}</p>
+      <p className={`mb-3 text-[11px] font-black uppercase tracking-widest ${claro ? "text-[#2F2D2E]/50" : "text-white/50"}`}>{titulo}</p>
       <div className={`flex flex-1 flex-col justify-between divide-y ${claro ? "divide-black/[0.08]" : "divide-white/[0.06]"}`}>
         {linhas.map((l) => (
           <div key={l.label} className="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0">
@@ -64,7 +59,7 @@ export default function Dashboard() {
     </Card>
   );
 
-  const stat = "text-xl text-white md:text-xl 2xl:text-2xl";
+  const stat = "text-lg text-white xl:text-2xl";
 
   return (
     /*
@@ -97,7 +92,7 @@ export default function Dashboard() {
           pendente), destaque em cor chapada, 2×1. Lucro e margem saem da
           MESMA base, senão um usa o recebido e o outro o previsto. */}
       <Card className="surface-accent flex h-full flex-col justify-between p-5 col-span-2 max-md:order-1 xl:col-start-1 xl:row-start-1">
-        <p className="text-[10px] font-black uppercase tracking-widest text-white/50">Faturamento previsto</p>
+        <p className="text-[11px] font-black uppercase tracking-widest text-white/50">Faturamento previsto</p>
         <p className="text-3xl font-semibold tracking-tighter text-white">
           <AnimatedValue value={d.formatCurrency(d.faturamentoGeralMesAtual)} />
         </p>
@@ -111,10 +106,11 @@ export default function Dashboard() {
       <MetaAnoCard faturado={d.revenueKPIs.totalCurrent} className="h-full col-span-2 max-md:order-1 md:row-span-2 xl:col-start-1 xl:row-start-2" />
 
       {/* Números principais — 1×1, borda curvada + círculo de vidro. */}
-      <StatsCard title={curto ? "MRR" : "MRR (Mensal)"} value={d.formatCurrency(d.monthlyRevenue)} icon={DollarCircle} description="Mensalidades valendo hoje" valueClassName={stat} className="h-full max-md:order-2 xl:col-start-3 xl:row-start-1" />
-      <StatsCard title={curto ? "12 meses" : "Previsão 12 meses"} value={d.formatCurrency(d.receitaPrevista12m)} icon={TrendUp} description={`${d.formatCurrency(d.receitaContratada12m)} já contratado`} valueClassName={stat} className="h-full max-md:order-3 xl:col-start-4 xl:row-start-1" />
-      <StatsCard title={curto ? "Clientes" : "Clientes Ativos"} value={d.activeClients.toString()} icon={Profile2User} description="Com mensalidade vigente" valueClassName={stat} className="h-full max-md:order-4 xl:col-start-3 xl:row-start-2" />
-      <StatsCard title={curto ? "A vencer" : "Contratos a vencer"} value={d.expiringIn30Days.toString()} icon={Calendar} description="30 dias, sem renovação" valueClassName={stat} className="h-full max-md:order-5 xl:col-start-4 xl:row-start-2" />
+      {/* Rótulos curtos: o recorte do ícone corta os longos. A descrição completa. */}
+      <StatsCard title="MRR" value={d.formatCurrency(d.monthlyRevenue)} icon={DollarCircle} description="Mensalidades valendo hoje" valueClassName={stat} className="h-full max-md:order-2 xl:col-start-3 xl:row-start-1" />
+      <StatsCard title="12 meses" value={d.formatCurrency(d.receitaPrevista12m)} icon={TrendUp} description={`Previsto · ${d.formatCurrency(d.receitaContratada12m)} já contratado`} valueClassName={stat} className="h-full max-md:order-3 xl:col-start-4 xl:row-start-1" />
+      <StatsCard title="Clientes" value={d.activeClients.toString()} icon={Profile2User} description="Com mensalidade vigente" valueClassName={stat} className="h-full max-md:order-4 xl:col-start-3 xl:row-start-2" />
+      <StatsCard title="A vencer" value={d.expiringIn30Days.toString()} icon={Calendar} description="Contratos em 30 dias" valueClassName={stat} className="h-full max-md:order-5 xl:col-start-4 xl:row-start-2" />
 
       {/* Funil — bloco alto, 2×3. */}
       <FunnelCard etapas={d.funnelStages} className="h-full col-span-2 max-md:order-9 md:row-span-3 xl:col-start-5 xl:row-start-1" />
@@ -143,18 +139,18 @@ export default function Dashboard() {
       {/* Recebíveis — 2×1, os dois lados do mesmo assunto num card só. */}
       <Card className="surface-light grid h-full grid-cols-2 divide-x divide-black/[0.08] p-5 col-span-2 max-md:order-6 xl:col-start-3 xl:row-start-3">
         <div className="flex flex-col justify-between pr-4">
-          <p className="text-[10px] font-black uppercase tracking-widest text-[#2F2D2E]/50">A receber</p>
-          <p className="text-xl font-semibold tracking-tight text-[#2F2D2E] 2xl:text-2xl">
+          <p className="text-[11px] font-black uppercase tracking-widest text-[#2F2D2E]/50">A receber</p>
+          <p className="text-lg font-semibold tracking-tight text-[#2F2D2E] xl:text-2xl">
             <AnimatedValue value={d.formatCurrency(d.aReceberMesAtual)} />
           </p>
-          <p className="text-[10px] text-[#2F2D2E]/50">Este mês, no prazo</p>
+          <p className="text-[11px] text-[#2F2D2E]/50">Este mês, no prazo</p>
         </div>
         <div className="flex flex-col justify-between pl-4">
-          <p className="text-[10px] font-black uppercase tracking-widest text-[#2F2D2E]/50">Vencidos</p>
-          <p className={`text-xl font-semibold tracking-tight 2xl:text-2xl ${d.vencidos > 0 ? "text-red-600" : "text-[#2F2D2E]"}`}>
+          <p className="text-[11px] font-black uppercase tracking-widest text-[#2F2D2E]/50">Vencidos</p>
+          <p className={`text-lg font-semibold tracking-tight xl:text-2xl ${d.vencidos > 0 ? "text-red-600" : "text-[#2F2D2E]"}`}>
             <AnimatedValue value={d.formatCurrency(d.vencidos)} />
           </p>
-          <p className="text-[10px] text-[#2F2D2E]/50">Qualquer mês</p>
+          <p className="text-[11px] text-[#2F2D2E]/50">Qualquer mês</p>
         </div>
       </Card>
 

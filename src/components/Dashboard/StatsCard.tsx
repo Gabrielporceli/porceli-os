@@ -39,7 +39,7 @@ export function StatsCard({ title, value, icon: IconCmp, trend, description, cla
         </span>
       }
     >
-      <p className={cn("text-xl font-semibold tabular-nums tracking-tighter md:text-3xl", valueClassName ?? "text-white")}>
+      <p className={cn("text-lg font-semibold tabular-nums tracking-tighter md:text-2xl", valueClassName ?? "text-white")}>
         <AnimatedValue value={String(value)} />
       </p>
       {description && (
@@ -48,12 +48,12 @@ export function StatsCard({ title, value, icon: IconCmp, trend, description, cla
       {trend && (
         <div className="flex items-center mt-2.5">
           <div className={cn(
-            "flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[10px] font-bold border",
+            "flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] font-bold border",
             trend.isPositive ? 'bg-green-500/10 text-green-400 border-green-500/20' : 'bg-red-500/10 text-red-400 border-red-500/20'
           )}>
             {trend.isPositive ? '+' : ''}{trend.value}%
           </div>
-          <span className="text-white/20 text-[10px] ml-2 font-medium">vs mês anterior</span>
+          <span className="text-white/20 text-[11px] ml-2 font-medium">vs mês anterior</span>
         </div>
       )}
     </DeconstructedCard>

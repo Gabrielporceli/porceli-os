@@ -164,7 +164,7 @@ function PreviaTerminal({ nome, papel, cor, principal }: { nome: string; papel: 
         <span className="truncate text-sm font-bold text-white">{n}</span>
         {papel.trim() && <span className="truncate text-[11px] text-white/50">{papel.trim()}</span>}
         {principal && (
-          <span className="shrink-0 rounded-full bg-amber-400/15 px-1.5 py-0.5 text-[10px] font-black uppercase text-amber-300">Principal</span>
+          <span className="shrink-0 rounded-full bg-amber-400/15 px-1.5 py-0.5 text-[11px] font-black uppercase text-amber-300">Principal</span>
         )}
         <span className="ml-auto h-3 w-3 shrink-0 rounded-full ring-1 ring-white/30" style={{ background: cor }} />
       </div>

@@ -629,10 +629,10 @@ export default function LeadsKanban() {
                   <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/[0.06] shrink-0">
                     <div className="flex items-center gap-2.5 min-w-0 flex-1">
                       <div className={`w-2 h-2 rounded-full ${stage.color} flex-shrink-0`} />
-                      <h3 className="font-black text-white text-xs uppercase tracking-[0.15em] truncate">
+                      <h3 className="font-black text-white text-xs uppercase tracking-widest truncate">
                         {stage.name}
                       </h3>
-                      <span className="text-[10px] font-black text-white/50 leading-none flex-shrink-0">
+                      <span className="text-[11px] font-black text-white/50 leading-none flex-shrink-0">
                         {count}
                       </span>
                     </div>
@@ -697,7 +697,7 @@ export default function LeadsKanban() {
                                             >
                                               <GripVertical className="w-3.5 h-3.5" />
                                             </div>
-                                            <span className="text-[11px] font-bold text-white/50 uppercase tracking-wider truncate">
+                                            <span className="text-[11px] font-bold text-white/50 uppercase tracking-widest truncate">
                                               {lead.company || lead.phone}
                                             </span>
                                           </div>
@@ -740,7 +740,7 @@ export default function LeadsKanban() {
                                                   onClick={(e) => e.stopPropagation()}
                                                   onPointerDown={(e) => e.stopPropagation()}
                                                   title="Abrir proposta"
-                                                  className="shrink-0 flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/10 hover:text-white transition-colors"
+                                                  className="shrink-0 flex items-center gap-1 text-[11px] font-bold uppercase tracking-widest px-2 py-0.5 rounded-full bg-white/[0.06] text-white/70 hover:bg-white/10 hover:text-white transition-colors"
                                                 >
                                                   <DocumentText size={12} />
                                                   Proposta
@@ -750,13 +750,13 @@ export default function LeadsKanban() {
                                           )}
 
                                           <div className="flex items-center justify-between gap-2 pt-1 border-t border-white/[0.06]">
-                                            <span className="text-[10px] font-bold uppercase tracking-wider text-white/20 flex-shrink-0">
+                                            <span className="text-[11px] font-bold uppercase tracking-widest text-white/20 flex-shrink-0">
                                               {new Date(lead.updated_at).toLocaleDateString("pt-BR", {
                                                 day: "2-digit", month: "2-digit"
                                               })}
                                             </span>
                                             {lead.meeting_date && !lead.reuniao_realizada && (
-                                              <span className="shrink-0 text-[10px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full bg-primary/20 text-white">
+                                              <span className="shrink-0 text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-primary/20 text-white">
                                                 {new Date(lead.meeting_date).toLocaleString('pt-BR', {
                                                   day: '2-digit', month: '2-digit',
                                                   hour: '2-digit', minute: '2-digit'
@@ -798,7 +798,7 @@ export default function LeadsKanban() {
 
                         {filteredLeads.length === 0 && (
                           <div className="border-2 border-dashed border-white/[0.06] rounded-2xl p-6 text-center">
-                            <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/20">
+                            <p className="text-[11px] font-black uppercase tracking-widest text-white/20">
                               Arraste leads para cá
                             </p>
                           </div>

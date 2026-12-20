@@ -149,15 +149,15 @@ export function SalesFunnelHorizontalChart({
       {/* KPIs (mesmo padrão do ProjectionChart) */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8 mt-2">
         <div className="premium-glass p-4 rounded-xl border-white/[0.06] hover:border-primary/20 transition-colors">
-          <p className="text-white/50 text-[10px] font-bold uppercase tracking-wider mb-1">Leads no funil</p>
+          <p className="text-white/50 text-[11px] font-bold uppercase tracking-widest mb-1">Leads no funil</p>
           <p className="text-2xl font-bold text-white tabular-nums">{totalLeads}</p>
         </div>
         <div className="premium-glass p-4 rounded-xl border-white/[0.06] hover:border-primary/20 transition-colors">
-          <p className="text-white/50 text-[10px] font-bold uppercase tracking-wider mb-1">Etapas com leads</p>
+          <p className="text-white/50 text-[11px] font-bold uppercase tracking-widest mb-1">Etapas com leads</p>
           <p className="text-2xl font-bold text-white tabular-nums">{stagesWithLeads}</p>
         </div>
         <div className="premium-glass p-4 rounded-xl border-white/[0.06] hover:border-primary/20 transition-colors">
-          <p className="text-white/50 text-[10px] font-bold uppercase tracking-wider mb-1">Conversão (1ª → última)</p>
+          <p className="text-white/50 text-[11px] font-bold uppercase tracking-widest mb-1">Conversão (1ª → última)</p>
           <p className="text-2xl font-bold text-white tabular-nums">{formatPct(conversion)}</p>
         </div>
       </div>

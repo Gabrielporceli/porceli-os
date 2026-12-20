@@ -116,7 +116,7 @@ const GitHubCalendar = ({
             <div className="flex w-full">
               <div className="flex flex-col gap-[3px] mr-3 shrink-0 pt-[1px]">
                 {dayLabels.map((day, index) => (
-                  <span key={index} className="text-[10px] font-black text-white/70 uppercase w-3 h-[13px] flex items-center">
+                  <span key={index} className="text-[11px] font-black text-white/70 uppercase w-3 h-[13px] flex items-center">
                     {day}
                   </span>
                 ))}
@@ -127,7 +127,7 @@ const GitHubCalendar = ({
         </div>
 
         <div className="flex justify-center pt-2">
-          <div className="flex gap-2 text-[10px] items-center font-black text-white/70 uppercase tracking-widest">
+          <div className="flex gap-2 text-[11px] items-center font-black text-white/70 uppercase tracking-widest">
             <span>Menos</span>
             {colors.map((color, index) => (
               <div key={index} className="w-2.5 h-2.5 rounded-[2px] border border-white/[0.06]" style={{ backgroundColor: color }} />

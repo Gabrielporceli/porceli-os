@@ -100,11 +100,11 @@ function Linha({
       <button
         type="button"
         onClick={onClick}
-        className="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5 text-left text-[13px]"
+        className="flex min-w-0 flex-1 items-center gap-2 px-2.5 py-1.5 text-left text-sm"
       >
         <Icon as={Folder2} size={recuo ? 12 : 13} className="shrink-0 text-white/50" />
         <span className={cn("flex-1 truncate", selecionada ? "text-white" : "text-white/70")}>{nome}</span>
-        <span className={cn("shrink-0 text-[10px] text-white/50", onExcluir && "group-hover:hidden")}>{total}</span>
+        <span className={cn("shrink-0 text-[11px] text-white/50", onExcluir && "group-hover:hidden")}>{total}</span>
       </button>
       {onExcluir && (
         <button
@@ -191,7 +191,7 @@ export function FolderTree({ pastas, contagem, totalGeral, ativa, onSelecionar, 
                 }}
                 onBlur={confirmar}
                 placeholder="nome da pasta"
-                className="min-w-0 flex-1 bg-transparent py-0.5 text-[13px] text-white placeholder:text-white/50 outline-none"
+                className="min-w-0 flex-1 bg-transparent py-0.5 text-sm text-white placeholder:text-white/50 outline-none"
               />
               <button
                 type="button"
@@ -206,7 +206,7 @@ export function FolderTree({ pastas, contagem, totalGeral, ativa, onSelecionar, 
             <button
               type="button"
               onClick={() => setCriando(true)}
-              className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-[13px] text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white"
+              className="flex w-full items-center gap-2 rounded-xl px-2.5 py-1.5 text-left text-sm text-white/50 transition-colors hover:bg-white/[0.06] hover:text-white"
             >
               <Icon as={Add} size={13} className="shrink-0" />
               <span className="flex-1 truncate">

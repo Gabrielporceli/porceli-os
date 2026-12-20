@@ -69,7 +69,7 @@ export function BotaoAprovacoes({ pendentes, onClick, className }: { pendentes: 
     <LiquidGlassButton onClick={onClick} className={cn("h-11 gap-2 px-5 text-xs font-bold uppercase tracking-widest", className)}>
       Aprovações
       {pendentes > 0 && (
-        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[10px] font-black tabular-nums text-white">
+        <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-[11px] font-black tabular-nums text-white">
           {pendentes}
         </span>
       )}
@@ -133,7 +133,7 @@ function Item({ a, onDecidido }: { a: Aprovacao; onDecidido: () => void }) {
 
       {temTexto && (
         <section className="mt-5 space-y-2">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-white/50">Texto que será publicado</p>
+          <p className="text-[11px] font-bold uppercase tracking-widest text-white/50">Texto que será publicado</p>
           <div className="flex items-start gap-3 rounded-xl bg-black/25 p-4 shadow-[inset_0_0_0_1px_rgba(255,255,255,0.04)]">
             {editando ? (
               <Textarea

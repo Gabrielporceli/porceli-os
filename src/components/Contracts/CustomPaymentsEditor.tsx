@@ -74,7 +74,7 @@ export function CustomPaymentsEditor({ payments, onChange, defaultDate }: Props)
       {payments.map((p, i) => (
         <div key={p.id} className="overflow-hidden rounded-2xl border border-white/[0.06] bg-white/[0.03]">
           <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
-            <span className="text-[10px] font-black uppercase tracking-widest text-white/50">Pagamento {i + 1}</span>
+            <span className="text-[11px] font-black uppercase tracking-widest text-white/50">Pagamento {i + 1}</span>
             {payments.length > 1 && (
               <button type="button" onClick={() => onChange(payments.filter((x) => x.id !== p.id))} className="acao-texto perigo">
                 Remover
@@ -85,7 +85,7 @@ export function CustomPaymentsEditor({ payments, onChange, defaultDate }: Props)
           <div className="space-y-3 p-4">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/50">Valor</label>
+                <label className="text-[11px] font-black uppercase tracking-widest text-white/50">Valor</label>
                 <input
                   type="text"
                   inputMode="numeric"
@@ -96,7 +96,7 @@ export function CustomPaymentsEditor({ payments, onChange, defaultDate }: Props)
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-[10px] font-black uppercase tracking-widest text-white/50">Vencimento</label>
+                <label className="text-[11px] font-black uppercase tracking-widest text-white/50">Vencimento</label>
                 <DatePicker
                   date={p.dueDate ? parseISO(p.dueDate) : undefined}
                   setDate={(d) => update(p.id, { dueDate: d ? format(d, "yyyy-MM-dd") : "" })}

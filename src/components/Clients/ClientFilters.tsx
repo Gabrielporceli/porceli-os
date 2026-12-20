@@ -149,7 +149,7 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
             <div className="space-y-10">
               {/* Nome da Empresa */}
               <div className="space-y-4">
-                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-[0.2em] border-b border-white/[0.06] pb-2">
+                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-widest border-b border-white/[0.06] pb-2">
                   Empresa
                 </h3>
                 <div className="space-y-2">
@@ -166,7 +166,7 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
 
               {/* Status */}
               <div className="space-y-4">
-                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-[0.2em] border-b border-white/[0.06] pb-2">
+                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-widest border-b border-white/[0.06] pb-2">
                   Status do Cliente
                 </h3>
                 <div className="grid grid-cols-1 gap-3">
@@ -199,7 +199,7 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
 
               {/* Tipo de Plano */}
               <div className="space-y-4">
-                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-[0.2em] border-b border-white/[0.06] pb-2">
+                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-widest border-b border-white/[0.06] pb-2">
                   Tipo de Plano
                 </h3>
                 <div className="grid grid-cols-1 gap-3">
@@ -236,7 +236,7 @@ export function ClientFilters({ isOpen, onClose, filters, onFiltersChange }: Cli
 
               {/* Período do Fim de Contrato */}
               <div className="space-y-4">
-                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-[0.2em] border-b border-white/[0.06] pb-2">
+                <h3 className="text-[11px] font-black text-white/50 uppercase tracking-widest border-b border-white/[0.06] pb-2">
                   Vencimento de Contrato
                 </h3>
                 <div className="grid grid-cols-1 gap-4">

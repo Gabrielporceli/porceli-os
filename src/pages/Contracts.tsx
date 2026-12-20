@@ -397,8 +397,8 @@ export default function Contracts() {
                 </div>
                 <div className="flex items-center justify-between sm:justify-end gap-6 shrink-0">
                   <div className="text-right">
-                    <p className="text-[10px] text-yellow-500/60 font-black uppercase tracking-widest">Restam</p>
-                    <p className="text-base font-semibold text-white">{getDaysUntilExpiration(contract.endDate)} dias</p>
+                    <p className="text-[11px] text-yellow-500/60 font-black uppercase tracking-widest">Restam</p>
+                    <p className="text-lg font-semibold text-white">{getDaysUntilExpiration(contract.endDate)} dias</p>
                   </div>
                   <motion.div>
                     <LiquidGlassButton
@@ -465,7 +465,7 @@ export default function Contracts() {
                           animate={{ opacity: 1 }}
                           exit={{ opacity: 0 }}
                           transition={{ duration: 0.2 }}
-                          className="absolute inset-0 text-[10px] text-white/50"
+                          className="absolute inset-0 text-[11px] text-white/50"
                         >
                           {cc.length} {cc.length === 1 ? 'contrato' : 'contratos'}
                         </motion.p>
@@ -521,14 +521,14 @@ export default function Contracts() {
                         {getStatusBadge(contract.status)}
                       </div>
                       <div>
-                        <p className="text-white/50 text-[10px] font-black uppercase tracking-widest mb-1">Valor</p>
+                        <p className="text-white/50 text-[11px] font-black uppercase tracking-widest mb-1">Valor</p>
                         <div className="flex items-baseline gap-1">
                           <span className="text-sm font-semibold text-white">{formatCurrency(contract.monthlyValue)}</span>
                           <span className="text-white/20 text-xs">/mês</span>
                         </div>
                       </div>
                       <div>
-                        <p className="text-white/50 text-[10px] font-black uppercase tracking-widest mb-1">Vigência</p>
+                        <p className="text-white/50 text-[11px] font-black uppercase tracking-widest mb-1">Vigência</p>
                         <div className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-white/50 text-xs">
                           <Calendar className="w-3 h-3 opacity-40 shrink-0" />
                           <span>{formatDate(contract.startDate)}</span>

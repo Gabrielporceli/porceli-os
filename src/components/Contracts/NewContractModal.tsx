@@ -200,7 +200,7 @@ export function NewContractModal({ isOpen, onClose, onSave, isPending }: NewCont
 
           <form id="new-contract-form" onSubmit={handleSubmit} className="p-6 space-y-8">
             <div className="space-y-6">
-              <h3 className="text-[11px] font-black text-white/50 uppercase tracking-[0.2em] border-b border-white/[0.06] pb-2">
+              <h3 className="text-[11px] font-black text-white/50 uppercase tracking-widest border-b border-white/[0.06] pb-2">
                 Dados do Contrato
               </h3>
 

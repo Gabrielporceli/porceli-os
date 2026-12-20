@@ -345,7 +345,7 @@ export default function Notes() {
           // Com ele a lista rola por dentro e as notas já aparecem.
           <aside className="surface-flat space-y-4 overflow-y-auto p-3.5 max-lg:max-h-[228px] lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)]">
             <div className="space-y-2">
-              <span className="px-1 text-[10px] font-black uppercase tracking-widest text-white/50">
+              <span className="px-1 text-[11px] font-black uppercase tracking-widest text-white/50">
                 Pastas
               </span>
               <FolderTree

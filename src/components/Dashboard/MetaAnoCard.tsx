@@ -49,7 +49,7 @@ export function MetaAnoCard({ faturado, className }: Props) {
   return (
     <Card className={cn("surface-flat flex flex-col p-5", className)}>
       <div className="flex items-center justify-between gap-3">
-        <p className="text-[10px] font-black uppercase tracking-widest text-white/50">Meta do ano</p>
+        <p className="text-[11px] font-black uppercase tracking-widest text-white/50">Meta do ano</p>
         <button type="button" onClick={abrir} title="Trocar a meta" aria-label="Trocar a meta" className="acao-vidro so-icone">
           <Edit2 size={14} color="currentColor" />
         </button>
@@ -68,7 +68,7 @@ export function MetaAnoCard({ faturado, className }: Props) {
           />
         </svg>
         <div className="relative text-center">
-          <p className="text-4xl font-semibold tracking-tighter text-white tabular-nums">
+          <p className="text-3xl font-semibold tracking-tighter text-white tabular-nums">
             <AnimatedValue value={`${Math.round(pct * 100)}%`} />
           </p>
           <p className="mt-1 text-xs text-white/70">de {reais(meta)}</p>

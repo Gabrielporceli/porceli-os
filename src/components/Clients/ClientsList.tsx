@@ -91,7 +91,7 @@ export function ClientsList({ clients, onEditClient, onDeleteClient, planColors 
                     animate={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.2 }}
-                    className="absolute inset-0 truncate text-[10px] text-white/50"
+                    className="absolute inset-0 truncate text-[11px] text-white/50"
                   >
                     {client.plan || 'Sem plano'}
                   </motion.p>

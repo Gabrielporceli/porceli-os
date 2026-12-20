@@ -84,7 +84,7 @@ function useSideNavWallpaper(ref: React.RefObject<HTMLElement>, enabled: boolean
 /** Número de aprovações pendentes no canto do ícone "Agentes". */
 function BolinhaAprovacoes({ n }: { n: number }) {
   return (
-    <span className="pointer-events-none absolute -right-1 -top-1 z-20 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#6829c0] px-1 text-[9px] font-black tabular-nums text-white shadow-[0_0_8px_rgba(104,41,192,0.8)]">
+    <span className="pointer-events-none absolute -right-1 -top-1 z-20 inline-flex h-4 min-w-4 items-center justify-center rounded-full bg-[#6829c0] px-1 text-[11px] font-black tabular-nums text-white shadow-[0_0_8px_rgba(104,41,192,0.8)]">
       {n > 9 ? "9+" : n}
     </span>
   );

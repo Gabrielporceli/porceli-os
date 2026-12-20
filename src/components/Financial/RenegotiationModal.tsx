@@ -551,13 +551,13 @@ export function RenegotiationModal({
                     <div key={p.id} className="liquid-glass !rounded-xl overflow-hidden">
                       {/* Header do card */}
                       <div className="flex items-center justify-between px-4 py-2.5 border-b border-white/[0.06]">
-                        <span className="text-white/50 text-[10px] font-black uppercase tracking-widest">
+                        <span className="text-white/50 text-[11px] font-black uppercase tracking-widest">
                           Pagamento {i + 1}
                         </span>
                         {customPayments.length > 1 && (
                           <motion.button
                             onClick={() => removeCustomPayment(p.id)}
-                            className="text-white/20 hover:text-red-500 transition-colors text-[10px] font-bold uppercase tracking-wider"
+                            className="text-white/20 hover:text-red-500 transition-colors text-[11px] font-bold uppercase tracking-widest"
                           >
                             Remover
                           </motion.button>
@@ -568,7 +568,7 @@ export function RenegotiationModal({
                       <div className="p-4 space-y-3">
                         <div className="grid grid-cols-2 gap-3">
                           <div className="space-y-1">
-                            <label className="text-white/50 text-[10px] font-black uppercase tracking-widest">Valor</label>
+                            <label className="text-white/50 text-[11px] font-black uppercase tracking-widest">Valor</label>
                             <input
                               type="text"
                               inputMode="numeric"
@@ -579,7 +579,7 @@ export function RenegotiationModal({
                             />
                           </div>
                           <div className="space-y-1">
-                            <label className="text-white/50 text-[10px] font-black uppercase tracking-widest">Vencimento</label>
+                            <label className="text-white/50 text-[11px] font-black uppercase tracking-widest">Vencimento</label>
                             <DatePicker
                               date={p.dueDate ? parseISO(p.dueDate) : undefined}
                               setDate={(d) => updateCustomPayment(p.id, "dueDate", d ? format(d, "yyyy-MM-dd") : "")}
@@ -840,7 +840,7 @@ export function RenegotiationModal({
               {/* Revisão: o que acontece com os boletos antigos no Asaas */}
               {revisao !== null && (
                 <div className="space-y-2 rounded-xl border border-white/[0.06] bg-white/[0.03] p-3">
-                  <p className="text-[10px] font-black uppercase tracking-widest text-white/50">Boletos antigos no Asaas</p>
+                  <p className="text-[11px] font-black uppercase tracking-widest text-white/50">Boletos antigos no Asaas</p>
                   {revisao.length === 0 && <p className="text-xs text-white/50">Nenhum boleto antigo para conferir.</p>}
                   {revisao.map((c) => (
                     <div key={c.entry_id} className="flex items-start justify-between gap-3 text-xs">

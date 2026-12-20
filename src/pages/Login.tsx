@@ -104,7 +104,7 @@ const Login = () => {
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: 0.2 }}
-                  className="text-xl font-bold gradient-text"
+                  className="text-lg font-bold gradient-text"
                 >
                   Porceli System
                 </motion.h1>

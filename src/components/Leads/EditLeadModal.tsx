@@ -168,8 +168,8 @@ export function EditLeadModal({
             <div className="absolute top-0 -right-[300px] hidden lg:block w-[280px]">
               <div className="liquid-glass rounded-3xl p-6 flex flex-col items-center gap-5">
                 <div className="w-full text-center space-y-1">
-                  <p className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Conversa</p>
-                  <h3 className="text-base font-semibold tracking-tight text-white line-clamp-1">{lead.name}</h3>
+                  <p className="text-[11px] font-bold text-white/50 uppercase tracking-widest">Conversa</p>
+                  <h3 className="text-lg font-semibold tracking-tight text-white line-clamp-1">{lead.name}</h3>
                 </div>
 
                 {/* QR direto sobre o vidro, sem tile de fundo — decisão de

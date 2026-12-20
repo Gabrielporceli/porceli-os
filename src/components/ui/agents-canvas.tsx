@@ -72,7 +72,7 @@ function AgentNode({ data }: NodeProps<Node<AgentNodeData>>) {
         <Handle type="target" position={Position.Top} className="!pointer-events-none !h-0 !w-0 !border-0 !bg-transparent !top-1/2 !left-1/2" />
         <Handle type="source" position={Position.Top} className="!pointer-events-none !h-0 !w-0 !border-0 !bg-transparent !top-1/2 !left-1/2" />
         {a.principal && (
-          <span className="absolute -right-2 -top-1 z-10 rounded-full bg-[#4a4849] px-1.5 py-0.5 text-[9px] font-black uppercase text-white">
+          <span className="absolute -right-2 -top-1 z-10 rounded-full bg-[#4a4849] px-1.5 py-0.5 text-[11px] font-black uppercase text-white">
             Principal
           </span>
         )}
@@ -91,7 +91,7 @@ function AgentNode({ data }: NodeProps<Node<AgentNodeData>>) {
         <p className="text-sm font-bold text-white">{a.nome}</p>
         <p className="line-clamp-1 text-[11px] text-white/50">{a.papel}</p>
       </div>
-      <span className={cn("rounded-full px-2 py-0.5 text-[10px] font-bold uppercase", STATUS_STYLE[a.status])}>
+      <span className={cn("rounded-full px-2 py-0.5 text-[11px] font-bold uppercase", STATUS_STYLE[a.status])}>
         {a.status}
       </span>
     </div>
@@ -186,7 +186,7 @@ function NomeEditavel({ nome, onSalvar }: { nome: string; onSalvar?: (nome: stri
   if (!editando || !onSalvar) {
     return (
       <span
-        className={cn("truncate text-[13px] font-bold text-white", onSalvar && "cursor-text")}
+        className={cn("truncate text-sm font-bold text-white", onSalvar && "cursor-text")}
         title={onSalvar ? "Duplo clique para renomear" : undefined}
         onDoubleClick={(e) => {
           if (!onSalvar) return;
@@ -217,7 +217,7 @@ function NomeEditavel({ nome, onSalvar }: { nome: string; onSalvar?: (nome: stri
         e.stopPropagation();
       }}
       onFocus={(e) => e.target.select()}
-      className="nodrag w-40 rounded-md border border-violet-400/50 bg-black/40 px-1.5 py-0.5 text-[13px] font-bold text-white outline-none"
+      className="nodrag w-40 rounded-md border border-violet-400/50 bg-black/40 px-1.5 py-0.5 text-sm font-bold text-white outline-none"
     />
   );
 }
@@ -284,7 +284,7 @@ function TerminalNode({ id, data }: NodeProps<Node<TerminalNodeData>>) {
           <NomeEditavel nome={a.nome} onSalvar={onRename ? (n) => onRename(id, n) : undefined} />
           <span className="hidden truncate text-[11px] text-white/50 sm:inline">{a.papel}</span>
           {a.principal && (
-            <span className="shrink-0 rounded-full bg-amber-400/15 px-1.5 py-0.5 text-[9px] font-black uppercase text-amber-300">
+            <span className="shrink-0 rounded-full bg-amber-400/15 px-1.5 py-0.5 text-[11px] font-black uppercase text-amber-300">
               Principal
             </span>
           )}

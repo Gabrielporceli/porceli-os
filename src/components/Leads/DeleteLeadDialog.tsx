@@ -58,7 +58,7 @@ export function DeleteLeadDialog({
 
           {lead && (
             <div className="space-y-3">
-              <h4 className="text-[10px] font-black uppercase tracking-widest text-white/50 ml-1">
+              <h4 className="text-[11px] font-black uppercase tracking-widest text-white/50 ml-1">
                 Dados do Lead
               </h4>
               <div className="bg-white/[0.03] border border-white/[0.06] rounded-xl p-4 space-y-3">
@@ -67,20 +67,20 @@ export function DeleteLeadDialog({
                     <Profile2User className="w-5 h-5 text-primary" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-white font-bold text-base truncate">{lead.name}</p>
+                    <p className="text-white font-bold text-lg truncate">{lead.name}</p>
                     <p className="text-white/50 text-sm truncate">{lead.company}</p>
                   </div>
                 </div>
                 <div className="grid grid-cols-2 gap-4 pt-1">
                   {lead.phone && (
                     <div>
-                      <span className="text-white/20 text-[10px] font-bold uppercase block mb-0.5">Telefone</span>
+                      <span className="text-white/20 text-[11px] font-bold uppercase block mb-0.5">Telefone</span>
                       <p className="text-white/70 text-xs truncate">{lead.phone}</p>
                     </div>
                   )}
                   {lead.email && (
                     <div>
-                      <span className="text-white/20 text-[10px] font-bold uppercase block mb-0.5">E-mail</span>
+                      <span className="text-white/20 text-[11px] font-bold uppercase block mb-0.5">E-mail</span>
                       <p className="text-white/70 text-xs truncate" title={lead.email}>{lead.email}</p>
                     </div>
                   )}

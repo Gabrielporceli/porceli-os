@@ -33,7 +33,7 @@ interface Chave {
 /** Chave para os agentes de tráfego: o MCP recusa qualquer outra ferramenta. */
 const SO_FICHA = ["ficha_do_cliente"];
 
-const rotulo = "text-[10px] font-black uppercase tracking-widest text-white/50";
+const rotulo = "text-[11px] font-black uppercase tracking-widest text-white/50";
 
 function configHermes(chave: string) {
   return `mcp_servers:
@@ -192,7 +192,7 @@ export function ConexaoMcp() {
                       {c.nome}
                       <span className="ml-2 font-mono text-[11px] text-white/50">{c.prefixo}…</span>
                       {c.ferramentas?.length ? (
-                        <span className="ml-2 rounded-full bg-white/[0.06] px-2 py-0.5 text-[10px] text-white/50">
+                        <span className="ml-2 rounded-full bg-white/[0.06] px-2 py-0.5 text-[11px] text-white/50">
                           só {c.ferramentas.join(", ")}
                         </span>
                       ) : null}
@@ -206,7 +206,7 @@ export function ConexaoMcp() {
                     </p>
                   </div>
                   {revogada ? (
-                    <span className="shrink-0 rounded-full bg-white/[0.06] px-2.5 py-1 text-[10px] text-white/50">Revogada</span>
+                    <span className="shrink-0 rounded-full bg-white/[0.06] px-2.5 py-1 text-[11px] text-white/50">Revogada</span>
                   ) : (
                     <button type="button" title="Revogar" onClick={() => revogar(c)} className="acao-vidro so-icone perigo">
                       <Trash size={14} color="currentColor" />

@@ -122,16 +122,16 @@ export function DeleteContractDialog({
 
                   <div className="text-left bg-white/[0.03] p-6 rounded-2xl border border-white/[0.06] space-y-4">
                     <div className="flex justify-between items-center">
-                      <span className="text-white/50 text-[10px] font-black uppercase tracking-widest">Meses Restantes</span>
+                      <span className="text-white/50 text-[11px] font-black uppercase tracking-widest">Meses Restantes</span>
                       <span className="text-white font-bold">{monthsRemaining}</span>
                     </div>
                     <div className="flex justify-between items-center">
-                      <span className="text-white/50 text-[10px] font-black uppercase tracking-widest">Valor Restante</span>
+                      <span className="text-white/50 text-[11px] font-black uppercase tracking-widest">Valor Restante</span>
                       <span className="text-white font-bold">{formatCurrency(remainingValue)}</span>
                     </div>
                     <div className="pt-4 border-t border-white/[0.06] flex justify-between items-center">
-                      <span className="text-red-400/60 text-[10px] font-black uppercase tracking-widest">Multa Rescisória (20%)</span>
-                      <span className="text-red-400 font-black text-xl">{formatCurrency(penaltyFee)}</span>
+                      <span className="text-red-400/60 text-[11px] font-black uppercase tracking-widest">Multa Rescisória (20%)</span>
+                      <span className="text-red-400 font-black text-2xl">{formatCurrency(penaltyFee)}</span>
                     </div>
                   </div>
                 </div>
@@ -144,7 +144,7 @@ export function DeleteContractDialog({
             <div className="p-7 space-y-6">
               <div className="space-y-5">
                 <div className="space-y-2">
-                  <label className="text-white/50 text-[10px] font-black uppercase tracking-widest">
+                  <label className="text-white/50 text-[11px] font-black uppercase tracking-widest">
                     Valor da Multa (R$)
                   </label>
                   <Input
@@ -162,7 +162,7 @@ export function DeleteContractDialog({
                 </div>
 
                 <div className="space-y-2">
-                  <label className="text-white/50 text-[10px] font-black uppercase tracking-widest">
+                  <label className="text-white/50 text-[11px] font-black uppercase tracking-widest">
                     Data de Vencimento
                   </label>
                   <Input
