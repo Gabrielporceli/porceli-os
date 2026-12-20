@@ -1716,7 +1716,7 @@ export default function Calendar() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Data</label>
-                <DatePicker 
+                <DatePicker className="h-10" 
                   date={newEventDate ? new Date(newEventDate + 'T12:00:00') : undefined}
                   setDate={(date) => setNewEventDate(date ? format(date, "yyyy-MM-dd") : "")}
                 />
@@ -1821,7 +1821,7 @@ export default function Calendar() {
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Data</label>
-                <DatePicker 
+                <DatePicker className="h-10" 
                   date={editDate}
                   setDate={setEditDate}
                 />

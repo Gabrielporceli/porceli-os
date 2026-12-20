@@ -221,7 +221,7 @@ export function NewLeadModal({
 
             <div className="space-y-2">
               <Label className="text-white/70 text-sm font-medium">Hora da Reunião</Label>
-              <TimePicker
+              <TimePicker className="h-11"
                 value={formData.meeting_time}
                 onChange={(time) => handleInputChange("meeting_time", time)}
               />

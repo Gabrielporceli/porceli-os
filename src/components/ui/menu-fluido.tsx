@@ -1,4 +1,5 @@
 import * as React from "react";
+import { CampoVivo } from "./campo-vivo";
 import { lerp, saturate, stepSpring, type Spring } from "./vidro/physics";
 
 /*
@@ -13,7 +14,7 @@ import { lerp, saturate, stepSpring, type Spring } from "./vidro/physics";
   (foco e cliques não esperam): quem faz a volta é uma cópia sem interação.
 */
 
-const ABRE = { omega: 15, zeta: 0.86 };
+const ABRE = { omega: 16, zeta: 0.74 };
 const FECHA = { omega: 25, zeta: 1 };
 /** Pescoço: solta quando o menu já saiu este tanto (0–1) e rompe abaixo deste resto. */
 const SOLTA = 0.12;
@@ -144,10 +145,12 @@ function criarCorpo(menu: HTMLElement, caixa: HTMLElement) {
   };
 }
 
-/** O texto do botão acompanha o puxão do menu e volta. */
-function puxarRotulo(botao: Element, d: number) {
-  for (const f of botao.children)
-    f.animate([{ translate: "0 0" }, { translate: `0 ${2.5 * d}px`, offset: 0.28 }, { translate: `0 ${-1.2 * d}px`, offset: 0.62 }, { translate: "0 0" }], { duration: 460, easing: "ease-in-out" });
+/** A escolha nova chega ao botão vinda do menu. */
+function trazerValor(botao: Element, d: number) {
+  [...botao.children].find((f) => !f.hasAttribute("data-pele") && f.tagName !== "svg")?.animate(
+    [{ opacity: 0, transform: `translateY(${9 * d}px)`, filter: "blur(5px)" }, { opacity: 1, transform: "none", filter: "blur(0px)" }],
+    { duration: 320, easing: "cubic-bezier(.22,1,.36,1)" },
+  );
 }
 
 function abrir(menu: HTMLElement, caixa: HTMLElement) {
@@ -159,6 +162,9 @@ function abrir(menu: HTMLElement, caixa: HTMLElement) {
   let quadro = 0;
   let antes = 0;
   let pronto = false;
+  let rompeu = false;
+  const vivo = botao && !calmo ? CampoVivo.de(botao) : null;
+  const textoAntes = botao?.textContent;
   menu.style.opacity = "0";
 
   const passo = (agora: number) => {
@@ -182,7 +188,7 @@ function abrir(menu: HTMLElement, caixa: HTMLElement) {
       }
       corpo = criarCorpo(menu, caixa);
       const d = lado === "top" ? -1 : 1;
-      puxarRotulo(botao, d);
+      vivo?.cutucar();
       pecasDe(menu).forEach((p, i) =>
         p.animate([{ opacity: 0, translate: `0 ${-8 * d}px`, filter: "blur(5px)" }, { filter: "blur(0px)" }], {
           duration: ITEM.dura,
@@ -199,10 +205,22 @@ function abrir(menu: HTMLElement, caixa: HTMLElement) {
     const a = stepSpring(pos, 1, ABRE.omega, ABRE.zeta, dt);
     const preso = pos.x < SOLTA;
     const b = stepSpring(ponte, preso ? 1 : 0, preso ? PRENDE.omega : AFINA.omega, 1, dt);
-    if (a || (b && ponte.x > 0.01)) {
-      corpo.desenhar(botao.getBoundingClientRect(), pos.x, ponte.x);
+    const d = lado === "top" ? -1 : 1;
+    if (!rompeu) {
+      vivo?.puxar(ponte.x * suave(0, 0.12, pos.x), d);
+      if (!preso && ponte.x < ROMPE) {
+        rompeu = true;
+        vivo?.romper();
+      }
+    }
+    // O tranco joga o menu para o outro lado, com metade da força.
+    const tranco = vivo?.tranco ?? 0;
+    menu.style.translate = `0 ${(-tranco * 0.5).toFixed(2)}px`;
+    if (a || (b && ponte.x > 0.01) || Math.abs(tranco) > 0.15) {
+      corpo.desenhar(vivo?.rect() ?? botao.getBoundingClientRect(), pos.x, ponte.x);
       quadro = requestAnimationFrame(passo);
     } else {
+      menu.style.removeProperty("translate");
       corpo.tirar();
       corpo = null;
     }
@@ -213,6 +231,8 @@ function abrir(menu: HTMLElement, caixa: HTMLElement) {
     cancelAnimationFrame(quadro);
     const lado = menu.dataset.side;
     if (!pronto || calmo) return;
+    vivo?.puxar(0, lado === "top" ? -1 : 1);
+    if (botao && botao.textContent !== textoAntes) trazerValor(botao, lado === "top" ? -1 : 1);
     fechar(menu, caixa, botao, lado === "left" || lado === "right" ? null : pos.x, corpo);
   };
 }
@@ -251,12 +271,15 @@ function fechar(menu: HTMLElement, caixa: HTMLElement, botao: HTMLElement | null
   const ponte: Spring = { x: 0, v: 0 };
   voltando.get(botao)?.parar();
   voltando.set(botao, { onde: () => pos.x, parar });
+  const campo = CampoVivo.de(botao);
+  const d = menuCopia.dataset.side === "top" ? -1 : 1;
+  menuCopia.style.removeProperty("translate");
   const corpo = criarCorpo(menuCopia, copia);
   for (const p of pecasDe(menuCopia)) p.animate([{}, { opacity: 0, filter: "blur(3px)" }], { duration: 110, easing: "ease-out", fill: "forwards" });
   let antes = performance.now();
   const passo = (agora: number) => {
     if (!vivo) return;
-    const b = botao.getBoundingClientRect();
+    const b = campo.rect();
     // O botão sumiu junto (fechou o modal, trocou de tela): a cópia não fica para trás.
     if (!botao.isConnected || !b.width) return parar();
     const dt = Math.min(Math.max((agora - antes) / 1000, 0), 1 / 30);
@@ -264,9 +287,10 @@ function fechar(menu: HTMLElement, caixa: HTMLElement, botao: HTMLElement | null
     stepSpring(pos, 0, FECHA.omega, FECHA.zeta, dt);
     stepSpring(ponte, pos.x < 0.55 ? 1 : 0, PRENDE.omega, 1, dt);
     if (pos.x < 0.01) {
-      puxarRotulo(botao, menuCopia.dataset.side === "top" ? 0.5 : -0.5);
+      campo.receber();
       return parar();
     }
+    campo.puxar(ponte.x * suave(0, 0.12, pos.x), d);
     corpo.desenhar(b, pos.x, ponte.x);
     requestAnimationFrame(passo);
   };

@@ -54,13 +54,13 @@ export function TimePicker({ value, onChange, className, placeholder = "00:00" }
             // data-[state=open] sobrescreve pra não pegar o bg-accent cinza
             // que o variant="outline" aplica por padrão quando o popover abre
             // — o botão deve ficar igual, aberto ou fechado.
-            "w-full justify-start text-left font-medium bg-white/[0.06] border-white/[0.12] text-white hover:bg-white/[0.06] hover:border-white/25 hover:text-white data-[state=open]:bg-white/[0.06] data-[state=open]:border-white/25 data-[state=open]:text-white transition-colors rounded-xl h-10 px-3.5",
+            "campo-vidro w-full justify-start text-left font-medium bg-white/[0.06] border-white/[0.12] text-white hover:bg-white/[0.06] hover:border-white/25 hover:text-white data-[state=open]:bg-white/[0.06] data-[state=open]:border-white/25 data-[state=open]:text-white transition-colors rounded-xl h-10 px-3.5",
             !value && "text-white/40",
             className
           )}
         >
           <Clock className="mr-2 h-4 w-4 text-white/40" />
-          {value || placeholder}
+          <span>{value || placeholder}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent

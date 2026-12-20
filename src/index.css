@@ -1462,6 +1462,29 @@ button:focus-visible,
 }
 .borda-vidro { box-shadow: var(--borda-vidro); }
 
+/* Campos (texto, lista de escolha, data, horário): a mesma luz do vidro, mais baixa que
+   a dos botões, no lugar do traço cinza em volta. Em foco ou aberto, acende.
+   O :root triplicado vence as regras antigas que tiram ou trocam a sombra no foco. */
+:root:root:root :is(.campo-vidro, input.border, textarea.border, button[role="combobox"].border):not(.nodrag, [type="checkbox"], [type="radio"], [type="range"]) {
+  --campo-borda:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.055),
+    inset 1.4px 2.2px 1.5px -1.6px rgba(255, 255, 255, 0.5),
+    inset -1.5px -1.6px 1.5px -1.5px rgba(255, 255, 255, 0.36),
+    inset -2px -6px 2px -5px rgba(255, 255, 255, 0.2),
+    inset 0 4px 6px -3px rgba(0, 0, 0, 0.3);
+  border-width: 0 !important;
+  box-shadow: var(--campo-borda) !important;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+:root:root:root :is(.campo-vidro, input.border, textarea.border, button[role="combobox"].border):not(.nodrag, [type="checkbox"], [type="radio"], [type="range"]):is(input:focus, textarea:focus, div:focus-within, :focus-visible, [data-state="open"]) {
+  --campo-borda:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.11),
+    inset 1.6px 2.6px 2px -1.8px rgba(255, 255, 255, 0.85),
+    inset -1.8px -1.9px 2px -1.8px rgba(255, 255, 255, 0.65),
+    inset -2.5px -7px 2px -5.5px rgba(255, 255, 255, 0.4),
+    inset 0 4px 6px -3px rgba(0, 0, 0, 0.3);
+}
+
 /* O mesmo desenho do Checkbox de vidro (ui/marca-vidro), em CSS: aqui o input é
    do editor de notas ou do card do mapa de funil, que dá zoom. */
 .nota-editor ul[data-type="taskList"] input[type="checkbox"], .marca-css {

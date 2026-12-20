@@ -17,7 +17,11 @@ type PointerDownOutsideEvent = Parameters<
 
 const DropdownMenu = DropdownMenuPrimitive.Root;
 
-const DropdownMenuTrigger = DropdownMenuPrimitive.Trigger;
+const DropdownMenuTrigger = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Trigger>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>
+>((props, ref) => <DropdownMenuPrimitive.Trigger ref={ref} data-menu-gatilho="" {...props} />);
+DropdownMenuTrigger.displayName = DropdownMenuPrimitive.Trigger.displayName;
 
 const DropdownMenuGroup = DropdownMenuPrimitive.Group;
 
@@ -68,7 +72,7 @@ const DropdownMenuContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Content>
 >(
   (
-    { className, sideOffset = 10, children, onPointerDown, onPointerDownOutside, onCloseAutoFocus, ...props },
+    { className, sideOffset = 14, children, onPointerDown, onPointerDownOutside, onCloseAutoFocus, ...props },
     ref,
   ) => {
     const isCloseFromMouse = React.useRef<boolean>(false);

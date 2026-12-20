@@ -242,7 +242,7 @@ function NewMessageModal({ onClose, onCreate, isCreating, clients }: NewMessageM
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
                 <label className="text-[10px] font-bold text-white/40 uppercase tracking-[0.2em]">Data</label>
-                <DatePicker 
+                <DatePicker className="h-10" 
                   date={schedDate ? new Date(schedDate + 'T12:00:00') : undefined}
                   setDate={(date) => setSchedDate(date ? format(date, "yyyy-MM-dd") : "")}
                 />
