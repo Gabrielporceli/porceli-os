@@ -63,7 +63,7 @@ function desvio(caixa: DOMRect, botao: DOMRect) {
   return entre(MARGEM_TELA, Math.max(innerHeight - MARGEM_TELA - caixa.height, MARGEM_TELA), topo) - caixa.top;
 }
 
-const DO_MENU = ["background", "border-color", "box-shadow", "backdrop-filter"];
+const DO_MENU = ["background", "box-shadow", "backdrop-filter"];
 const DO_QUADRO = ["clip-path", "opacity", "scale", "filter", "transform-origin", "will-change"];
 
 function criarCorpo(menu: HTMLElement, caixa: HTMLElement) {
@@ -72,13 +72,13 @@ function criarCorpo(menu: HTMLElement, caixa: HTMLElement) {
   const corpo = document.createElement("div");
   corpo.setAttribute("aria-hidden", "true");
   corpo.setAttribute("data-corpo", "");
-  corpo.style.cssText = `position:absolute;left:0;top:0;box-sizing:border-box;pointer-events:none;z-index:-1;background:${e.backgroundColor};border:${e.borderTopWidth} solid ${e.borderTopColor}`;
+  corpo.style.cssText = `position:absolute;left:0;top:0;box-sizing:border-box;pointer-events:none;z-index:-1;background:${e.backgroundColor}`;
   // A cor e a luz do botão, que dão lugar às do menu.
   const luz = document.createElement("div");
-  luz.style.cssText = "position:absolute;inset:-1px;border-radius:inherit;background:rgba(255,255,255,.11)";
+  luz.style.cssText = "position:absolute;inset:0;border-radius:inherit;background:rgba(255,255,255,.11)";
   corpo.append(luz);
   caixa.prepend(corpo);
-  for (const p of DO_MENU) menu.style.setProperty(p, p === "background" || p === "border-color" ? "transparent" : "none", "important");
+  for (const p of DO_MENU) menu.style.setProperty(p, p === "background" ? "transparent" : "none", "important");
   menu.style.transformOrigin = "50% 50%";
   menu.style.willChange = "scale, translate, filter";
 
@@ -113,7 +113,6 @@ function criarCorpo(menu: HTMLElement, caixa: HTMLElement) {
       c.borderRadius = `${r}px`;
       const fora = suave(0, 48, 2 * Math.max(hx - b.width / 2, hy - b.height / 2));
       c.boxShadow = `0 14px 36px rgba(0,0,0,${(0.35 * fora).toFixed(3)})`;
-      c.borderColor = fora < 0.02 ? "transparent" : e.borderTopColor;
       luz.style.opacity = (1 - suave(0, 0.5, calma)).toFixed(3);
 
       // O conteúdo acompanha o tamanho do corpo, recortado por ele, e entra em foco.

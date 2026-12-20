@@ -432,7 +432,7 @@ button:focus-visible,
      curvas concêntricas. */
   .surface-menu {
     background: #2F2D2E !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    border: 0 !important;
     border-radius: 1rem !important;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
   }
@@ -443,6 +443,7 @@ button:focus-visible,
      mesmo que alguma tela passe outra classe de raio. */
   [data-radix-popper-content-wrapper] > [role="menu"],
   [data-radix-popper-content-wrapper] > [role="listbox"] {
+    border: 0 !important;
     border-radius: 1rem !important;
   }
   [data-radix-popper-content-wrapper] > [role="menu"] {
@@ -1839,6 +1840,30 @@ html.teclado-aberto .agente-foco {
     scrollbar-width: none;
   }
   .lista-4::-webkit-scrollbar { display: none; }
+}
+
+/* Pontas das listas dentro dos menus (ui/esmaecer.ts). */
+@property --some-acima {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --some-abaixo {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+.esmaecer {
+  --mascara: linear-gradient(to bottom, transparent, #000 var(--some-acima), #000 calc(100% - var(--some-abaixo)), transparent);
+  -webkit-mask-image: var(--mascara);
+  mask-image: var(--mascara);
+  transition: --some-acima 0.25s, --some-abaixo 0.25s;
+}
+.esmaecer[data-mais-acima] {
+  --some-acima: 28px;
+}
+.esmaecer[data-mais-abaixo] {
+  --some-abaixo: 28px;
 }
 
 /* Menu ainda saindo do botão: não recebe clique (ui/menu-fluido.tsx). */

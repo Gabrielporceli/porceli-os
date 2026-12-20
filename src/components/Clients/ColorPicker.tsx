@@ -57,7 +57,7 @@ export function ColorPicker({
         </PopoverTrigger>
         <PopoverContent
           // Aplicamos o estilo correto também no conteúdo do popover.
-          className="w-auto rounded-lg border border-Porceli-gray-700 bg-Porceli-gray-800 p-2 shadow-lg"
+          className="w-auto rounded-lg bg-Porceli-gray-800 p-2 shadow-lg"
           sideOffset={4}
         >
           <div className="grid grid-cols-5 gap-2">

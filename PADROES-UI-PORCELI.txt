@@ -288,6 +288,9 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
   Já vem pronto em Select, DropdownMenu e Popover (ui/menu-fluido.tsx e
   ui/campo-vivo.ts): não colocar outra animação de abrir ou fechar por cima.
   Texto dentro do botão sempre num elemento (<span>), nunca solto.
+  Menu não tem borda: só o fundo e a sombra. Lista que rola dentro dele some aos
+  poucos na ponta que ainda tem item escondido (ui/esmaecer.ts); título de coluna
+  fica fora da parte que rola.
 
 
 19. CAMPOS SEM BORDA (texto, lista de escolha, data, horário)

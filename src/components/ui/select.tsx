@@ -5,6 +5,7 @@ import * as SelectPrimitive from "@radix-ui/react-select"
 import { Check, ChevronDown, ChevronUp } from "lucide-react"
 
 import { cn } from "@/lib/utils"
+import { useEsmaecer } from "./esmaecer"
 import { MenuFluido } from "./menu-fluido"
 
 const Select = SelectPrimitive.Root
@@ -72,7 +73,9 @@ SelectScrollDownButton.displayName =
 const SelectContent = React.forwardRef<
   React.ElementRef<typeof SelectPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof SelectPrimitive.Content>
->(({ className, children, position = "popper", align = "center", sideOffset = 4, ...props }, ref) => (
+>(({ className, children, position = "popper", align = "center", sideOffset = 4, ...props }, ref) => {
+  const listaRef = useEsmaecer()
+  return (
   <SelectPrimitive.Portal>
     <SelectPrimitive.Content
       ref={ref}
@@ -90,9 +93,10 @@ const SelectContent = React.forwardRef<
           com o mouse parado perto da borda. A lista rola com a roda em qualquer
           ponto, e a altura NÃO é presa à do botão (isso escondia os itens). */}
       <SelectPrimitive.Viewport
+        ref={listaRef}
         onWheel={(e) => e.stopPropagation()}
         className={cn(
-          "scrollbar-hide focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 max-h-[min(20rem,var(--radix-select-content-available-height))] overflow-y-auto overscroll-contain p-1",
+          "esmaecer scrollbar-hide focus:outline-none focus-visible:ring-0 focus-visible:ring-offset-0 max-h-[min(20rem,var(--radix-select-content-available-height))] overflow-y-auto overscroll-contain p-1",
           position === "popper" && "w-full min-w-[var(--radix-select-trigger-width)]",
         )}
       >
@@ -100,7 +104,8 @@ const SelectContent = React.forwardRef<
       </SelectPrimitive.Viewport>
     </SelectPrimitive.Content>
   </SelectPrimitive.Portal>
-))
+  )
+})
 SelectContent.displayName = SelectPrimitive.Content.displayName
 
 const SelectLabel = React.forwardRef<
