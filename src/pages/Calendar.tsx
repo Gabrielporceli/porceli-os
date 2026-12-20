@@ -1405,7 +1405,7 @@ export default function Calendar() {
                   A fazer · {pendentes.length}
                 </p>
                 {pendentes.length === 0 && (
-                  <p className="mb-2 flex items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-4 py-3 text-sm text-white/50">
+                  <p className="mb-2 flex items-center gap-2 rounded-xl bg-white/[0.06] px-4 py-3 text-sm text-white/50">
                     <TickCircle size={16} variant="Bold" className="text-green-400" /> Tudo feito por hoje.
                   </p>
                 )}
@@ -1556,7 +1556,7 @@ export default function Calendar() {
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ duration: 0.25, ease: "easeOut", delay: 0.05 + n * 0.045 }}
                               onClick={() => { setEditingItem(item); setIsEditActivityModalOpen(true); }}
-                              className="flex w-full items-center gap-3 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3.5 py-2.5 text-left transition-colors hover:bg-white/[0.06]"
+                              className="flex w-full items-center gap-3 rounded-xl bg-white/[0.06] px-3.5 py-2.5 text-left transition-colors hover:bg-white/10"
                             >
                               <TickCircle size={16} variant="Bold" className="shrink-0 text-green-400/80" />
                               <span className="min-w-0 flex-1 truncate text-sm text-white/50 line-through decoration-white/20">{item.title}</span>
