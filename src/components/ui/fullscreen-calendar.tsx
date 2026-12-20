@@ -136,67 +136,61 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
     if (compacto) escolherDia(today)
   }
 
-  // No computador o cabeçalho mora dentro do card, na mesma altura do cabeçalho do
-  // painel "Atividades" ao lado: mês à esquerda, navegação e "Novo evento" à
-  // direita. No compacto fica acima do card.
-  const cabecalho = (
-    <div className="flex flex-col space-y-4 p-4 md:flex-row md:items-center md:justify-between md:space-y-0 lg:h-[88px] lg:shrink-0 lg:gap-4 lg:border-b lg:border-white/[0.06] lg:px-5 lg:py-0">
-      {/* Celular: a cápsula de navegação fica à esquerda e o mês à direita,
-          na mesma linha (o mês nem aparecia: era `hidden sm:block`). */}
-      <div className="flex items-center justify-between gap-3 md:justify-start md:gap-4 lg:min-w-0 lg:flex-1 lg:flex-row-reverse lg:justify-between">
-        {leftActions}
-        {/* Cápsula de navegação do mês — mesma lente de vidro líquido
-            (refração SVG + bevel) dos outros botões */}
-        <div className="relative isolate inline-flex items-center rounded-full p-1">
-          <span className="lqg-lens absolute inset-0 -z-10 rounded-[inherit] pointer-events-none" />
-          <Button
-            onClick={previousMonth}
-            className="rounded-full shadow-none hover:bg-white/[0.06] text-white/70 border-none h-10 w-10 flex items-center justify-center"
-            variant="ghost"
-            size="icon"
-          >
-            <ChevronLeftIcon size={18} strokeWidth={2.5} />
-          </Button>
-          <Button
-            onClick={goToToday}
-            // pl compensa o espaço que o letter-spacing deixa DEPOIS da última letra
-            // (sem isso o texto fica 1px deslocado pra esquerda).
-            className="px-6 pl-[calc(1.5rem+0.2em)] rounded-full shadow-none hover:bg-white/[0.06] text-white border-none h-10 font-bold text-[11px] uppercase tracking-widest"
-            variant="ghost"
-          >
-            Hoje
-          </Button>
-          <Button
-            onClick={nextMonth}
-            className="rounded-full shadow-none hover:bg-white/[0.06] text-white/70 border-none h-10 w-10 flex items-center justify-center"
-            variant="ghost"
-            size="icon"
-          >
-            <ChevronRightIcon size={18} strokeWidth={2.5} />
-          </Button>
-        </div>
-
-        <h2 className="text-lg font-semibold text-white tracking-tight leading-none capitalize sm:ml-2 lg:ml-0 lg:truncate lg:text-2xl lg:leading-tight">
-          {format(firstDayCurrentMonth, compacto ? "MMMM, yyyy" : "MMMM yyyy", { locale: ptBR })}
-        </h2>
-      </div>
-
-      <div className="flex flex-wrap items-center gap-2 md:gap-3">
-        {rightActions}
-        <LiquidGlassButton
-          tint="primary"
-          onClick={() => onAddEvent?.(selectedDay)}
-          className="h-10 w-full px-5 text-[11px] font-bold uppercase tracking-widest md:h-11 md:w-auto md:px-6 md:text-xs"
-        >
-          Novo Evento
-        </LiquidGlassButton>
-      </div>
-    </div>
-  )
-
   return (
     <div className="flex flex-1 flex-col">
-      {compacto && cabecalho}
+      {/* Calendar Header */}
+      <div className="flex flex-col space-y-4 p-4 md:flex-row md:items-center md:justify-between md:space-y-0 lg:flex-none">
+        {/* Celular: a cápsula de navegação fica à esquerda e o mês à direita,
+            na mesma linha (o mês nem aparecia: era `hidden sm:block`). */}
+        <div className="flex items-center justify-between gap-3 md:justify-start md:gap-4">
+          {leftActions}
+          {/* Cápsula de navegação do mês — mesma lente de vidro líquido
+              (refração SVG + bevel) dos outros botões */}
+          <div className="relative isolate inline-flex items-center rounded-full p-1">
+            <span className="lqg-lens absolute inset-0 -z-10 rounded-[inherit] pointer-events-none" />
+            <Button
+              onClick={previousMonth}
+              className="rounded-full shadow-none hover:bg-white/[0.06] text-white/70 border-none h-10 w-10 flex items-center justify-center"
+              variant="ghost"
+              size="icon"
+            >
+              <ChevronLeftIcon size={18} strokeWidth={2.5} />
+            </Button>
+            <Button
+              onClick={goToToday}
+              // pl compensa o espaço que o letter-spacing deixa DEPOIS da última letra
+              // (sem isso o texto fica 1px deslocado pra esquerda).
+              className="px-6 pl-[calc(1.5rem+0.2em)] rounded-full shadow-none hover:bg-white/[0.06] text-white border-none h-10 font-bold text-[11px] uppercase tracking-widest"
+              variant="ghost"
+            >
+              Hoje
+            </Button>
+            <Button
+              onClick={nextMonth}
+              className="rounded-full shadow-none hover:bg-white/[0.06] text-white/70 border-none h-10 w-10 flex items-center justify-center"
+              variant="ghost"
+              size="icon"
+            >
+              <ChevronRightIcon size={18} strokeWidth={2.5} />
+            </Button>
+          </div>
+
+          <h2 className="text-lg font-semibold text-white tracking-tight leading-none capitalize sm:ml-2">
+            {format(firstDayCurrentMonth, "MMMM, yyyy", { locale: ptBR })}
+          </h2>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2 md:gap-3">
+          {rightActions}
+          <LiquidGlassButton
+            tint="primary"
+            onClick={() => onAddEvent?.(selectedDay)}
+            className="h-10 w-full px-5 text-[11px] font-bold uppercase tracking-widest md:h-11 md:w-auto md:px-6 md:text-xs"
+          >
+            Novo Evento
+          </LiquidGlassButton>
+        </div>
+      </div>
 
       {/* Calendar Grid — SEM overflow-hidden aqui: um clip quadrado neste
           wrapper cortava a sombra externa do card de vidro em linha reta,
@@ -206,7 +200,6 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
         {/* Curvas concêntricas: raio do quadro (24px) = raio da célula + respiro
               (18 + 6 no desktop, 10 + 14 no celular). Senão sobra um trecho reto no canto. */}
         <div className="surface-flat no-elevation rounded-3xl overflow-hidden flex flex-col h-full isolate">
-          {!compacto && cabecalho}
           {/* Compacto: alterna entre o mês inteiro e só a semana do dia escolhido. */}
           {compacto && (
             <div className="flex justify-center px-3.5 pt-3.5">

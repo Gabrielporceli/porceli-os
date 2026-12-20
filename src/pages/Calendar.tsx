@@ -1136,7 +1136,7 @@ export default function Calendar() {
 
       {/* Painel lateral — Atividades do dia (navegável) */}
       <aside className="flex w-full shrink-0 flex-col overflow-hidden rounded-3xl surface-flat lg:w-[340px]">
-        <div className="p-5 border-b border-white/[0.06] shrink-0 flex items-center justify-between gap-3 lg:h-[88px] lg:py-0">
+        <div className="p-5 border-b border-white/[0.06] shrink-0 flex items-center justify-between gap-3">
           <div className="min-w-0">
             <h3 className="text-lg font-semibold text-white tracking-tight">{panelLabel}</h3>
             <p className="text-white/70 text-xs mt-0.5 truncate first-letter:uppercase">
