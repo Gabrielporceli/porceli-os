@@ -35,7 +35,7 @@ export function ResumoFunil({ leads, stages }: { leads: Lead[]; stages: Stage[] 
     <div className="flex flex-wrap items-center gap-x-8 gap-y-3">
       {itens.map(({ icone: Icone, valor, texto }) => (
         <div key={texto.split(" ·")[0]} className="flex items-center gap-3">
-          <span className="liquid-glass flex h-11 w-11 shrink-0 items-center justify-center !rounded-full">
+          <span className="bolinha flex h-11 w-11 shrink-0 items-center justify-center rounded-full">
             <Icone size={18} className="text-white" />
           </span>
           <div>

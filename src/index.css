@@ -693,12 +693,20 @@ button:focus-visible,
      As sombras pretas do bisel ficam de fora — num círculo de 44px elas tomam o
      miolo e ele parece mais escuro que o card. (Classe repetida para vencer o
      .liquid-glass aninhado.) */
+  .bolinha,
   .dc-circulo.dc-circulo.dc-circulo > * {
     background: rgba(47, 45, 46, 0.72) !important;
     box-shadow:
       inset 0 0 0 1px rgba(255, 255, 255, 0.06),
       inset 1.8px 3px 2px -2px color-mix(in srgb, white 60%, transparent),
       inset -2px -2px 2px -2px color-mix(in srgb, white 50%, transparent) !important;
+  }
+  /* Bolinha solta em cima da foto de fundo (resumo do Funil): só clareia o que está
+     atrás, então nunca fica mais escura que o fundo. */
+  .bolinha {
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
   }
   .dc-modal > .dc-circulo.dc-circulo.dc-circulo > * {
     background: rgba(52, 49, 51, 0.9) !important;
