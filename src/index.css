@@ -1450,20 +1450,6 @@ button:focus-visible,
 .nota-editor ul[data-type="taskList"] li { display: flex; align-items: flex-start; gap: 0.5rem; }
 .nota-editor ul[data-type="taskList"] li > label { margin-top: 0.22rem; flex-shrink: 0; }
 .nota-editor ul[data-type="taskList"] li > div { flex: 1; min-width: 0; }
-/* A borda do .liquid-glass (mesmos insets), para peças pequenas que têm fundo próprio. */
-:root {
-  --borda-vidro:
-    inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-    inset 1.8px 3px 2px -2px color-mix(in srgb, white 80%, transparent),
-    inset -2px -2px 2px -2px color-mix(in srgb, white 65%, transparent),
-    inset -3px -8px 2px -6px color-mix(in srgb, white 50%, transparent),
-    inset -0.3px -1px 4px 0px color-mix(in srgb, black 12%, transparent),
-    inset -1.5px 2.5px 3px -2px color-mix(in srgb, black 16%, transparent),
-    inset 0px 3px 4px -2px color-mix(in srgb, black 16%, transparent),
-    inset 2px -6.5px 2px -4px color-mix(in srgb, black 10%, transparent);
-}
-.borda-vidro { box-shadow: var(--borda-vidro); }
-
 /* Campos (texto, lista de escolha, data, horário): sem borda, só o preenchimento. Em foco
    ou aberto o fundo clareia. A sombra interna cheia é esse preenchimento: soma ao fundo de
    cada tela e anima. O :root triplicado vence as regras antigas de sombra no foco. */
@@ -1487,18 +1473,16 @@ button:focus-visible,
   flex-shrink: 0;
   border-radius: 30%;
   cursor: pointer;
-  background: rgba(255, 255, 255, 0.10);
-  box-shadow: var(--borda-vidro);
-  transition: background-color 250ms ease, box-shadow 250ms ease, transform 250ms cubic-bezier(.34, 1.56, .64, 1);
+  background: rgba(255, 255, 255, 0.16);
+  transition: background-color 250ms ease, transform 250ms cubic-bezier(.34, 1.56, .64, 1);
 }
 .nota-editor ul[data-type="taskList"] input[type="checkbox"]:active, .marca-css:active { transform: scale(1.16); }
 .nota-editor ul[data-type="taskList"] input[type="checkbox"]:focus-visible, .marca-css:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.4); outline-offset: 2px;
 }
-.marca-css[data-claro] { --marca-tam: 0.95rem; background: rgba(47, 45, 46, 0.08); box-shadow: inset 0 0 0 1.2px rgba(47, 45, 46, 0.4); }
+.marca-css[data-claro] { --marca-tam: 0.95rem; background: rgba(47, 45, 46, 0.18); }
 .nota-editor ul[data-type="taskList"] input[type="checkbox"]:checked, .marca-css:checked {
   background: #6829c0;
-  box-shadow: var(--borda-vidro);
 }
 .nota-editor ul[data-type="taskList"] input[type="checkbox"]::after, .marca-css::after {
   content: "";

@@ -91,7 +91,7 @@ Regra: um desenho só de cada, em vidro (Liquid Glass).
   - dentro de pílula pequena: altura={18}, nunca scale
 
   Caixa de marcar (ui/checkbox; só o desenho: ui/marca-vidro)
-  - 22px, canto de 30%, contorno branco quando vazia, roxa com ✓ quando marcada
+  - 22px, canto de 30%, sem borda: cinza claro quando vazia, roxa com ✓ quando marcada
   - no clique o vidro incha com luz BRANCA, nunca azul
   - notas e mapa de funil usam a versão em CSS (.marca-css)
 
@@ -296,6 +296,6 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
 19. CAMPOS SEM BORDA (texto, lista de escolha, data, horário)
 ------------------------------------------------------------
   Só o preenchimento cinza; em foco ou aberto o fundo clareia. A luz do vidro
-  fica para o que é peça: cards, botões e caixa de marcar. Input, Textarea e
+  fica para o que é peça: cards e botões. A caixa de marcar também não tem borda. Input, Textarea e
   SelectTrigger já vêm assim; campo feito à mão leva a classe .campo-vidro.
   Campos lado a lado têm a mesma altura.

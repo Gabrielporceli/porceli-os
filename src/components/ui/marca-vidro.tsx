@@ -15,10 +15,11 @@ const CAIXA = 100;
 const MARGEM = { x: 40, top: 40, bottom: 120 };
 const TAMPA = 1.2;
 const INCHA = 1.18;
+/** Sem borda, é o fundo que mostra a caixa vazia. */
+const VAZIA = "rgba(255,255,255,.16)";
 
 export function MarcaVidro({ marcada, tamanho = 20, className }: { marcada: boolean; tamanho?: number; className?: string }) {
   const raiz = React.useRef<HTMLSpanElement>(null);
-  const borda = React.useRef<HTMLSpanElement>(null);
   const apertada = React.useRef(false);
   const sim = React.useRef({ fill: { x: marcada ? 1 : 0, v: 0 } as Spring, press: { x: 0, v: 0 } as Spring });
   const u = tamanho / CAIXA;
@@ -45,7 +46,7 @@ export function MarcaVidro({ marcada, tamanho = 20, className }: { marcada: bool
       const x = MARGEM.x * u, y = MARGEM.top * u, r = tamanho * 0.3;
       const p = saturate(s.fill.x);
       roundRect(bg, x, y, tamanho, tamanho, r);
-      bg.fillStyle = tokens.well;
+      bg.fillStyle = VAZIA;
       bg.fill();
       if (p > 0) {
         bg.save();
@@ -77,8 +78,7 @@ export function MarcaVidro({ marcada, tamanho = 20, className }: { marcada: bool
         { ...escala, restRefraction: 0, cornerRadius: raio * TAMPA * INCHA },
       );
       lente.radius = raio * (lente.hy / (CAIXA / 2));
-      // A borda é a do .liquid-glass do OS (span .borda-vidro, em CSS) no tamanho exato da tampa.
-      if (borda.current) borda.current.style.transform = `scale(${lente.hx / (CAIXA / 2)})`;
+      // Sem borda (rim 0): só o preenchimento, como os campos.
       return { ...lente, rim: 0, x: MARGEM.x + CAIXA / 2, y: MARGEM.top + CAIXA / 2, stretchX: 1, stretchY: 1, shiftX: 0 };
     },
   });
@@ -104,14 +104,13 @@ export function MarcaVidro({ marcada, tamanho = 20, className }: { marcada: bool
   return (
     <span ref={raiz} aria-hidden data-theme="dark" className={cn("relative block shrink-0", className)} style={{ width: tamanho, height: tamanho }}>
       {!pronto && (
-        <span className={cn("absolute inset-0 flex items-center justify-center rounded-[30%] transition-colors", marcada ? "bg-[#6829c0]" : "bg-white/10")}>
+        <span className={cn("absolute inset-0 flex items-center justify-center rounded-[30%] transition-colors", marcada ? "bg-[#6829c0]" : "bg-white/[0.16]")}>
           {marcada && (
             <svg viewBox="0 0 20 20" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" strokeLinejoin="round" className="h-full w-full"><path d="m4.6 10.4 3.8 3.6 7.4-8" /></svg>
           )}
         </span>
       )}
       <canvas ref={canvasRef} className="pointer-events-none absolute max-w-none" style={{ left: -MARGEM.x * u, top: -MARGEM.top * u, ...tela }} />
-      <span ref={borda} className="borda-vidro pointer-events-none absolute inset-0 rounded-[30%]" />
     </span>
   );
 }
