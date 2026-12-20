@@ -59,7 +59,7 @@ const DropdownMenuSubContent = React.forwardRef<
   <DropdownMenuPrimitive.SubContent
     ref={ref}
     className={cn(
-      "z-[5000000] w-[var(--radix-dropdown-menu-trigger-width)] overflow-hidden rounded-lg border border-white/[0.06] bg-[#2F2D2E] p-1 text-white shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
+      "z-[5000000] w-[var(--radix-dropdown-menu-trigger-width)] overflow-hidden rounded-lg border border-white/[0.06] bg-[#343133] p-1 text-white shadow-lg data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2",
       className,
     )}
     {...props}
@@ -115,7 +115,7 @@ const DropdownMenuContent = React.forwardRef<
           ref={ref}
           sideOffset={sideOffset}
           className={cn(
-            "z-[5000000] w-[var(--radix-dropdown-menu-trigger-width)] overflow-hidden rounded-lg border border-white/[0.06] bg-[#2F2D2E] p-1 text-white shadow-lg",
+            "z-[5000000] w-[var(--radix-dropdown-menu-trigger-width)] overflow-hidden rounded-lg border border-white/[0.06] bg-[#343133] p-1 text-white shadow-lg",
             className,
           )}
           onPointerDown={handlePointerDown}
@@ -229,7 +229,7 @@ const DropdownMenuShortcut = ({ className, ...props }: React.HTMLAttributes<HTML
   return (
     <span
       className={cn(
-        "-me-1 ms-auto inline-flex h-5 max-h-full items-center rounded border border-white/[0.06] bg-[#2F2D2E] px-1 font-[inherit] text-[11px] font-medium text-white/70",
+        "-me-1 ms-auto inline-flex h-5 max-h-full items-center rounded border border-white/[0.06] bg-[#343133] px-1 font-[inherit] text-[11px] font-medium text-white/70",
         className,
       )}
       {...props}

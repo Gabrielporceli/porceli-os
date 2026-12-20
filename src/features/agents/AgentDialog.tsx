@@ -110,7 +110,7 @@ export function AgentDialog({ open, onClose, agent, isFirst, onCreated }: Props)
                     aria-label={c}
                     className={cn(
                       "h-8 w-8 rounded-full transition hover:scale-110",
-                      cor === c ? "ring-2 ring-white ring-offset-2 ring-offset-[#2F2D2E]" : "opacity-75 hover:opacity-100",
+                      cor === c ? "ring-2 ring-white ring-offset-2 ring-offset-[#343133]" : "opacity-75 hover:opacity-100",
                     )}
                     style={{ background: COR_TERMINAL[c] }}
                   />

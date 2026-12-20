@@ -144,10 +144,8 @@ export function FullScreenCalendar({ data, onAddEvent, onEventClick, onDaySelect
             na mesma linha (o mês nem aparecia: era `hidden sm:block`). */}
         <div className="flex items-center justify-between gap-3 md:justify-start md:gap-4">
           {leftActions}
-          {/* Cápsula de navegação do mês — cinza sólido, com a borda do vidro
-              (refração SVG + bevel) dos outros botões */}
-          <div className="relative isolate inline-flex items-center rounded-full bg-[#2f2d2e] p-1">
-            <span className="lqg-lens lqg-lens--nav absolute inset-0 -z-10 rounded-[inherit] pointer-events-none" />
+          {/* Cápsula de navegação do mês — o mesmo cinza dos cards */}
+          <div className="surface-flat no-elevation inline-flex items-center !rounded-full p-1">
             <Button
               onClick={previousMonth}
               className="rounded-full shadow-none hover:bg-white/[0.06] text-white/70 border-none h-10 w-10 flex items-center justify-center"

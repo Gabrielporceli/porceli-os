@@ -33,7 +33,7 @@ export function ListaDaEtapa({ droppableRef, quantidade, arrastando, className, 
     <div
       ref={ref}
       data-lista-etapa=""
-      className={cn("scrollbar-hide min-h-0 flex-1 overflow-y-auto overscroll-contain", !arrastando && "esmaecer", className)}
+      className={cn("relative scrollbar-hide min-h-0 flex-1 overflow-y-auto overscroll-contain", !arrastando && "esmaecer", className)}
       {...props}
     />
   );

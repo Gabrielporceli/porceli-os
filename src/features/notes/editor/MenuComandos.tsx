@@ -178,7 +178,7 @@ export function MenuComandos({ editor, titulos, teclaRef }: Props) {
   return createPortal(
     <div
       ref={listaRef}
-      className="fixed z-[9999] max-h-[280px] w-64 overflow-y-auto rounded-2xl bg-[#2F2D2E] p-1.5 shadow-2xl backdrop-blur-xl scrollbar-hide"
+      className="fixed z-[9999] max-h-[280px] w-64 overflow-y-auto rounded-2xl bg-[#343133] p-1.5 shadow-2xl backdrop-blur-xl scrollbar-hide"
       style={{
         left: esquerda,
         ...(abreAcima ? { bottom: window.innerHeight - gatilho.y + 24 } : { top: gatilho.y + 6 }),

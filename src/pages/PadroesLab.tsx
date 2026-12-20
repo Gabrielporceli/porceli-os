@@ -126,16 +126,16 @@ const ANTES_ABAS = ["Todas", "Agendadas", "Enviadas", "Falhou"];
 function MiniLista({ titulo, linhas, claro = false, nota }: { titulo: string; linhas: [string, string][]; claro?: boolean; nota?: string }) {
   return (
     <Card className={cn(claro ? "surface-light" : "surface-flat", "flex flex-col p-4")}>
-      <p className={cn("mb-2 text-[10px] font-black uppercase tracking-widest", claro ? "text-[#2F2D2E]/50" : "text-white/40")}>{titulo}</p>
+      <p className={cn("mb-2 text-[10px] font-black uppercase tracking-widest", claro ? "text-[#343133]/50" : "text-white/40")}>{titulo}</p>
       <div className={cn("divide-y", claro ? "divide-black/[0.08]" : "divide-white/[0.06]")}>
         {linhas.map(([l, v]) => (
           <div key={l} className="flex items-center justify-between py-1.5 text-xs">
-            <span className={claro ? "text-[#2F2D2E]/60" : "text-white/55"}>{l}</span>
-            <b className={claro ? "text-[#2F2D2E]" : "text-white"}>{v}</b>
+            <span className={claro ? "text-[#343133]/60" : "text-white/55"}>{l}</span>
+            <b className={claro ? "text-[#343133]" : "text-white"}>{v}</b>
           </div>
         ))}
       </div>
-      {nota && <p className={cn("mt-2 text-[10px]", claro ? "text-[#2F2D2E]/50" : "text-white/40")}>{nota}</p>}
+      {nota && <p className={cn("mt-2 text-[10px]", claro ? "text-[#343133]/50" : "text-white/40")}>{nota}</p>}
     </Card>
   );
 }

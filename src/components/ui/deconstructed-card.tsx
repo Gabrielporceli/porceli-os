@@ -235,7 +235,7 @@ export function DeconstructedCard({
     <div className={cn("relative", className)}>
       {card}
       <div
-        className="absolute flex items-center justify-center"
+        className="dc-circulo absolute flex items-center justify-center"
         style={{ top: CIRCLE_GAP, right: CIRCLE_GAP, width: CIRCLE_D, height: CIRCLE_D }}
       >
         {circle}

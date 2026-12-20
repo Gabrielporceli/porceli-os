@@ -22,7 +22,7 @@ const TEMA = {
   cursor: "#a78bfa",
   cursorAccent: "#121212",
   selectionBackground: "rgba(167,139,250,.35)",
-  black: "#2F2D2E",
+  black: "#343133",
   brightBlack: "#858184",
 };
 

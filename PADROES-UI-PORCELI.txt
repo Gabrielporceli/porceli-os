@@ -10,7 +10,7 @@ BASE: PALETA E SUPERFÍCIES
 -------------------------------------------------------------------------------
 
 Paleta
-  - #2F2D2E  cinza grafite: a cor padrão das superfícies.
+  - #343133  cinza principal: a cor dos cards de vidro vista na tela.
   - #F4F4F4  cinza claro: uso pontual, para contraste.
   - #121212  fundo da tela e do terminal dos agentes.
   - #6829C0  roxo: SÓ em card de destaque e em detalhe pequeno (ver regra 7).
@@ -43,7 +43,7 @@ Superfícies (cards, painéis, modais) — todas com:
 
   Fundo de cada superfície:
   - cinza escuro (padrão) .. rgba(47, 45, 46, .72)
-  - cinza claro ............ rgba(244, 244, 244, .78), texto #2F2D2E
+  - cinza claro ............ rgba(244, 244, 244, .78), texto #343133
   - roxo (destaque) ........ rgba(104, 41, 192, .85)
   - vidro .................. translúcido, sem cor própria (só o desfoque e o bisel)
 

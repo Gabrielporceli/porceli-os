@@ -616,7 +616,7 @@ function CanvasInner({ nodes: initialNodes, edges: initialEdges, onChange, heade
                 <AlignGuides x={guides.x} y={guides.y} />
                 <Controls showInteractive={false} />
                 <MiniMap pannable zoomable maskColor="rgba(0,0,0,0.35)" nodeColor="rgba(255,255,255,0.22)" nodeBorderRadius={6} />
-                <Background variant={BackgroundVariant.Dots} gap={GRID} size={1.4} color="#2F2D2E" />
+                <Background variant={BackgroundVariant.Dots} gap={GRID} size={1.4} color="#343133" />
               </ReactFlow>
             </FunnelActionsContext.Provider>
 

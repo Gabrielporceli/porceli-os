@@ -25,7 +25,7 @@ export function ContractsKPIs({ contracts }: ContractsKPIsProps) {
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-      <Card className="bg-[#2F2D2E] border-white/[0.06] p-6">
+      <Card className="bg-[#343133] border-white/[0.06] p-6">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 bg-primary/20 rounded-lg flex items-center justify-center">
             <DocumentText className="w-6 h-6 text-primary" />
@@ -37,7 +37,7 @@ export function ContractsKPIs({ contracts }: ContractsKPIsProps) {
         </div>
       </Card>
 
-      <Card className="bg-[#2F2D2E] border-white/[0.06] p-6">
+      <Card className="bg-[#343133] border-white/[0.06] p-6">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 bg-green-600/20 rounded-lg flex items-center justify-center">
             <TickCircle className="w-6 h-6 text-green-400" />
@@ -49,7 +49,7 @@ export function ContractsKPIs({ contracts }: ContractsKPIsProps) {
         </div>
       </Card>
 
-      <Card className="bg-[#2F2D2E] border-white/[0.06] p-6">
+      <Card className="bg-[#343133] border-white/[0.06] p-6">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 bg-yellow-600/20 rounded-lg flex items-center justify-center">
             <Clock className="w-6 h-6 text-yellow-400" />
@@ -61,7 +61,7 @@ export function ContractsKPIs({ contracts }: ContractsKPIsProps) {
         </div>
       </Card>
 
-      <Card className="bg-[#2F2D2E] border-white/[0.06] p-6">
+      <Card className="bg-[#343133] border-white/[0.06] p-6">
         <div className="flex items-center gap-3">
           <div className="w-12 h-12 bg-blue-600/20 rounded-lg flex items-center justify-center">
             <DocumentText className="w-6 h-6 text-blue-400" />

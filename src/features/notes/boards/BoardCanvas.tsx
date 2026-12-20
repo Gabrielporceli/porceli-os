@@ -220,7 +220,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
         markerEnd: { type: MarkerType.ArrowClosed, color: e.selected ? COR_SETA_SELECIONADA : COR_SETA },
         style: { stroke: e.selected ? COR_SETA_SELECIONADA : COR_SETA, strokeWidth: e.selected ? 2.2 : 1.8 },
         labelStyle: { fill: "#fff", fontSize: 11, fontWeight: 700 },
-        labelBgStyle: { fill: "rgb(47,45,46)", fillOpacity: 0.95 },
+        labelBgStyle: { fill: "rgb(52,49,51)", fillOpacity: 0.95 },
         labelBgPadding: [6, 3] as [number, number],
         labelBgBorderRadius: 6,
       })),
@@ -342,7 +342,7 @@ function Interno({ kind, nodes: iniciais, edges: arestasIniciais, onChange, titl
           deleteKeyCode={["Delete", "Backspace"]}
         >
           <Controls showInteractive={false} />
-          <Background variant={BackgroundVariant.Dots} gap={18} size={1.4} color="#2F2D2E" />
+          <Background variant={BackgroundVariant.Dots} gap={18} size={1.4} color="#343133" />
         </ReactFlow>
       </div>
     </div>

@@ -156,7 +156,7 @@ function SeletorCor({ atual, valor, onEscolher }: { atual: string; valor?: Avata
         <span className="h-3 w-3 rounded-full ring-1 ring-white/30" style={{ background: atual }} />
       </button>
       {aberto && (
-        <div className="absolute right-0 top-8 z-50 grid w-[132px] grid-cols-4 gap-1.5 rounded-xl border border-white/10 bg-[#2F2D2E] p-2 shadow-2xl">
+        <div className="absolute right-0 top-8 z-50 grid w-[132px] grid-cols-4 gap-1.5 rounded-xl border border-white/10 bg-[#343133] p-2 shadow-2xl">
           {CORES.map((c) => (
             <button
               key={c}
@@ -168,7 +168,7 @@ function SeletorCor({ atual, valor, onEscolher }: { atual: string; valor?: Avata
               }}
               className={cn(
                 "h-6 w-6 rounded-full transition hover:scale-110",
-                valor === c ? "ring-2 ring-white ring-offset-2 ring-offset-[#2F2D2E]" : "",
+                valor === c ? "ring-2 ring-white ring-offset-2 ring-offset-[#343133]" : "",
               )}
               style={{ background: COR_TERMINAL[c] }}
             />

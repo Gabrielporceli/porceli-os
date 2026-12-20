@@ -135,6 +135,12 @@ function KanbanGlassBackdrop() {
   );
 }
 
+/** Etapa gravada toda em maiúsculas ("CLIENTE") aparece como as outras ("Cliente"). */
+const nomeDaEtapa = (nome: string) =>
+  nome === nome.toUpperCase()
+    ? nome.toLowerCase().replace(/^\p{L}/u, (l) => l.toUpperCase()).replace(/\d+\p{L}/gu, (t) => t.toUpperCase())
+    : nome;
+
 export default function LeadsKanban() {
   const navigate = useNavigate();
   const isMobile = useIsMobile();
@@ -623,8 +629,6 @@ export default function LeadsKanban() {
               scrollbarWidth: "none",
               msOverflowStyle: "none",
               WebkitOverflowScrolling: "touch",
-              maskImage: "linear-gradient(to right, transparent, black 8px, black calc(100% - 8px), transparent)",
-              WebkitMaskImage: "linear-gradient(to right, transparent, black 8px, black calc(100% - 8px), transparent)",
             }}
             onPointerDown={onPointerDownPan}
             onPointerMove={onPointerMovePan}
@@ -634,34 +638,42 @@ export default function LeadsKanban() {
             {stages.map((stage: Stage) => {
               const filteredLeads = getLeadsByStage(stage.id);
               const count = filteredLeads.length;
+              const total = filteredLeads.reduce((soma, l) => soma + (l.value ?? 0), 0);
 
               return (
                 <div
                   key={stage.id}
                   className={cn(
-                    "flex-shrink-0 flex flex-col rounded-3xl overflow-hidden bg-[#2f2d2e] ring-1 ring-white/[0.05]",
+                    "relative flex-shrink-0 flex flex-col rounded-3xl overflow-hidden",
                     isMobile ? "w-72" : "w-[300px]"
                   )}
                 >
-                  {/* Cabeçalho da coluna */}
-                  <div className="flex items-center justify-between gap-2 px-4 py-3 border-b border-white/[0.06] shrink-0">
-                    <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                      <div className={`w-2 h-2 rounded-full ${stage.color} flex-shrink-0`} />
-                      <h3 className="font-black text-white text-xs uppercase tracking-widest truncate">
-                        {stage.name}
+                  {/* O vidro é uma camada atrás, e não a própria coluna: desfoque num
+                      ancestral prende o position:fixed do card que está sendo arrastado. E a coluna
+                      não pode ter `isolate` nem z-index: o card voando ficaria atrás da
+                      coluna seguinte. Por isso o conteúdo é que vem `relative`, por cima. */}
+                  <div className="surface-flat no-elevation pointer-events-none !absolute inset-0" aria-hidden="true" />
+
+                  {/* Cabeçalho da coluna, no desenho do painel de atividades do Calendário */}
+                  <div className="relative flex items-center justify-between gap-3 p-5 border-b border-white/[0.06] shrink-0">
+                    <div className="min-w-0 flex-1">
+                      <h3 className="flex items-center gap-2.5 text-lg font-semibold tracking-tight text-white">
+                        <span className={`h-2 w-2 shrink-0 rounded-full ${stage.color}`} />
+                        <span className="truncate">{nomeDaEtapa(stage.name)}</span>
                       </h3>
-                      <span className="text-[11px] font-black text-white/50 leading-none flex-shrink-0">
-                        {count}
-                      </span>
+                      <p className="mt-0.5 truncate text-xs tabular-nums text-white/70">
+                        {count} {count === 1 ? "lead" : "leads"}
+                        {total > 0 && ` · ${total.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })}`}
+                      </p>
                     </div>
                     <Button
                       variant="ghost"
                       size="icon"
-                      className="text-white/50 hover:bg-white/10 hover:text-white w-7 h-7 rounded-lg shrink-0"
+                      className="text-white/70 hover:bg-white/10 hover:text-white w-8 h-8 rounded-lg shrink-0"
                       onClick={() => handleEditStage(stage)}
                       data-no-pan
                     >
-                      <More2 className="w-3.5 h-3.5" />
+                      <More2 className="w-4 h-4" />
                     </Button>
                   </div>
 
@@ -674,7 +686,7 @@ export default function LeadsKanban() {
                         arrastando={isDraggingCard}
                         {...provided.droppableProps}
                         className={cn(
-                          "p-3 space-y-3",
+                          "p-4 space-y-3",
                           snapshot.isDraggingOver && "bg-primary/[0.05]"
                         )}
                       >
@@ -706,7 +718,7 @@ export default function LeadsKanban() {
                                       )}
                                     >
                                       <DeconstructedCard
-                                        className="dc-kanban-card"
+                                        className={cn("dc-kanban-card", snapshot.isDragging && "dc-kanban-voando")}
                                         chip={
                                           <div className="flex items-center gap-1.5 min-w-0">
                                             <div
@@ -817,8 +829,8 @@ export default function LeadsKanban() {
                         {provided.placeholder}
 
                         {filteredLeads.length === 0 && (
-                          <div className="border-2 border-dashed border-white/[0.06] rounded-2xl p-6 text-center">
-                            <p className="text-[11px] font-black uppercase tracking-widest text-white/20">
+                          <div className="rounded-2xl bg-white/[0.03] p-6 text-center">
+                            <p className="text-xs text-white/50">
                               Arraste leads para cá
                             </p>
                           </div>

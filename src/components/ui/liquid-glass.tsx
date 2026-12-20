@@ -28,7 +28,7 @@ interface LiquidGlassProps extends React.HTMLAttributes<HTMLDivElement> {
     refraction?: boolean;
     /**
      * Classe do material quando `refraction={false}`. Padrão `.liquid-glass`
-     * (vidro neutro); `surface-flat` é o vidro cinza #2F2D2E dos modais e
+     * (vidro neutro); `surface-flat` é o vidro cinza #343133 dos modais e
      * cards do sistema.
      */
     material?: "liquid-glass" | "surface-flat" | "surface-modal";

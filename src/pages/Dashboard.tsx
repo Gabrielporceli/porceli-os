@@ -28,7 +28,7 @@ export default function Dashboard() {
       ? claro ? "text-green-600" : "text-green-400"
       : t === "down"
         ? claro ? "text-red-600" : "text-red-400"
-        : claro ? "text-[#2F2D2E]" : "text-white";
+        : claro ? "text-[#343133]" : "text-white";
 
   // Card de lista: várias métricas parecidas num bloco só, uma por linha
   // (rótulo à esquerda, número à direita). É o que quebra a grade de
@@ -45,11 +45,11 @@ export default function Dashboard() {
     claro?: boolean;
   }) => (
     <Card className={`${claro ? "surface-light" : "surface-flat"} flex h-full flex-col p-5 ${className ?? ""}`}>
-      <p className={`mb-3 text-[11px] font-black uppercase tracking-widest ${claro ? "text-[#2F2D2E]/50" : "text-white/50"}`}>{titulo}</p>
+      <p className={`mb-3 text-[11px] font-black uppercase tracking-widest ${claro ? "text-[#343133]/50" : "text-white/50"}`}>{titulo}</p>
       <div className={`flex flex-1 flex-col justify-between divide-y ${claro ? "divide-black/[0.08]" : "divide-white/[0.06]"}`}>
         {linhas.map((l) => (
           <div key={l.label} className="flex items-center justify-between gap-3 py-2 first:pt-0 last:pb-0">
-            <span className={`text-xs ${claro ? "text-[#2F2D2E]/60" : "text-white/50"}`}>{l.label}</span>
+            <span className={`text-xs ${claro ? "text-[#343133]/60" : "text-white/50"}`}>{l.label}</span>
             <span className={`text-sm font-semibold tabular-nums tracking-tight ${corTom(l.tone, claro)}`}>
               <AnimatedValue value={l.value} />
             </span>
@@ -139,18 +139,18 @@ export default function Dashboard() {
       {/* Recebíveis — 2×1, os dois lados do mesmo assunto num card só. */}
       <Card className="surface-light grid h-full grid-cols-2 divide-x divide-black/[0.08] p-5 col-span-2 max-md:order-6 xl:col-start-3 xl:row-start-3">
         <div className="flex flex-col justify-between pr-4">
-          <p className="text-[11px] font-black uppercase tracking-widest text-[#2F2D2E]/50">A receber</p>
-          <p className="text-lg font-semibold tracking-tight text-[#2F2D2E] xl:text-2xl">
+          <p className="text-[11px] font-black uppercase tracking-widest text-[#343133]/50">A receber</p>
+          <p className="text-lg font-semibold tracking-tight text-[#343133] xl:text-2xl">
             <AnimatedValue value={d.formatCurrency(d.aReceberMesAtual)} />
           </p>
-          <p className="text-[11px] text-[#2F2D2E]/50">Este mês, no prazo</p>
+          <p className="text-[11px] text-[#343133]/50">Este mês, no prazo</p>
         </div>
         <div className="flex flex-col justify-between pl-4">
-          <p className="text-[11px] font-black uppercase tracking-widest text-[#2F2D2E]/50">Vencidos</p>
-          <p className={`text-lg font-semibold tracking-tight xl:text-2xl ${d.vencidos > 0 ? "text-red-600" : "text-[#2F2D2E]"}`}>
+          <p className="text-[11px] font-black uppercase tracking-widest text-[#343133]/50">Vencidos</p>
+          <p className={`text-lg font-semibold tracking-tight xl:text-2xl ${d.vencidos > 0 ? "text-red-600" : "text-[#343133]"}`}>
             <AnimatedValue value={d.formatCurrency(d.vencidos)} />
           </p>
-          <p className="text-[11px] text-[#2F2D2E]/50">Qualquer mês</p>
+          <p className="text-[11px] text-[#343133]/50">Qualquer mês</p>
         </div>
       </Card>
 

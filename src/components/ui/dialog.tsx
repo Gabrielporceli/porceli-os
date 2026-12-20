@@ -160,7 +160,7 @@ const GrowFromClickOrigin = React.forwardRef<
       // Bônus: some um backdrop-filter com feDisplacementMap por modal
       // aberto, que é dos efeitos mais caros da tela.
       refraction={false}
-      // Vidro CINZA (#2F2D2E) dos cards do sistema, na versão mais sólida
+      // Vidro CINZA (#343133) dos cards do sistema, na versão mais sólida
       // pra modal (.surface-modal).
       material="surface-modal"
       radius={24}

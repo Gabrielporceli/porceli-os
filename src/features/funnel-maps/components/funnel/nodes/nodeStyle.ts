@@ -3,7 +3,7 @@
  * atrapalha a leitura de números num mapa cheio de cards e linhas).
  *
  * O fundo do mapa é preto, então os cards são majoritariamente CLAROS, como o
- * card "Saúde do negócio": #F4F4F4 com texto #2F2D2E, verde/vermelho escuros.
+ * card "Saúde do negócio": #F4F4F4 com texto #343133, verde/vermelho escuros.
  * O roxo #6829C0 fica só no passo de conversão (o que tem ticket), a meta do
  * funil, como o card de destaque do Dashboard — e aí o texto é branco.
  */
@@ -28,9 +28,9 @@ export interface Tone {
 
 const LIGHT: Tone = {
   card: 'border-black/10 bg-[#F4F4F4]',
-  text: 'text-[#2F2D2E]',
-  muted: 'text-[#2F2D2E]/60',
-  caption: 'text-[#2F2D2E]/50',
+  text: 'text-[#343133]',
+  muted: 'text-[#343133]/60',
+  caption: 'text-[#343133]/50',
   strip: 'border-black/[0.08] bg-black/[0.05]',
   pill: 'bg-[#6829C0] text-white ring-1 ring-black/10',
   chrome: 'border-black/[0.08] bg-black/[0.05]',

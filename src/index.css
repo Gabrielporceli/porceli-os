@@ -120,7 +120,9 @@ button:focus-visible,
 
 /*
   ===== CINZAS DO SISTEMA =====
-  Cores cheias: #121212 (fundo da tela), #2F2D2E (superfície: modal, menu, card)
+  Cinza principal: #343133. É a cor média do vidro dos cards (.surface-flat) vista na
+  tela. Onde não dá para usar vidro (menu, janela, dica), vai ela cheia.
+  Cores cheias: #121212 (fundo da tela), #343133 (superfície: modal, menu, card)
   e #F4F4F4 (card claro). Nenhum outro cinza, e nenhum puxando para o azul.
 
   Texto sobre o escuro
@@ -146,10 +148,10 @@ button:focus-visible,
     --background: 0 0% 7%;
     --foreground: 0 0% 100%;
 
-    --card: 330 2% 18%;
+    --card: 320 3% 20%;
     --card-foreground: 0 0% 100%;
 
-    --popover: 330 2% 18%;
+    --popover: 320 3% 20%;
     --popover-foreground: 0 0% 100%;
 
     --primary: 265 65% 46%;
@@ -305,7 +307,7 @@ button:focus-visible,
      levemente mais opaco para legibilidade, elevação contida. */
   .liquid-glass {
     position: relative;
-    background: rgba(28, 28, 28, 0.28) !important;
+    background: rgba(47, 45, 46, 0.72) !important;
     backdrop-filter: blur(20px) saturate(180%) brightness(1.12) !important;
     -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.12) !important;
     border: none !important;
@@ -365,7 +367,7 @@ button:focus-visible,
     z-index: -2;
     pointer-events: none;
     background-image:
-      linear-gradient(rgba(28, 28, 28, 0.28), rgba(28, 28, 28, 0.28)),
+      linear-gradient(rgba(42, 40, 41, 0.72), rgba(42, 40, 41, 0.72)),
       linear-gradient(rgba(0, 0, 0, 0.25), rgba(0, 0, 0, 0.25)),
       url("/app-bg.webp");
     background-repeat: no-repeat;
@@ -402,7 +404,7 @@ button:focus-visible,
      .liquid-glass (desfoque + saturação + brilho atrás, e o bevel de 8
      insets), só que o fundo é a COR da paleta em vez do cinza neutro.
 
-     Paleta: #2F2D2E (padrão), #F4F4F4 (claro, pontual) e #6829C0 — o roxo
+     Paleta: #343133 (padrão), #F4F4F4 (claro, pontual) e #6829C0 — o roxo
      SÓ em card de destaque e detalhe pequeno. */
   .surface-flat,
   .surface-accent,
@@ -431,7 +433,7 @@ button:focus-visible,
      sem o bevel do liquid glass. Raio 16px com respiro de 4px = itens 12px,
      curvas concêntricas. */
   .surface-menu {
-    background: #2F2D2E !important;
+    background: #343133 !important;
     border: 0 !important;
     border-radius: 1rem !important;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.35) !important;
@@ -456,6 +458,8 @@ button:focus-visible,
     border-radius: 12px !important;
   }
 
+  /* O cinza principal em vidro. O 47/45/46 a 72% com o brilho do desfoque dá, na
+     tela, o #343133 da paleta. .liquid-glass e .dc-single usam o mesmo. */
   .surface-flat {
     background: rgba(47, 45, 46, 0.72) !important;
   }
@@ -487,7 +491,7 @@ button:focus-visible,
      no Calendário, com listas que rolam por dentro) preenchem a altura toda;
      nos de altura automática isso não muda nada. */
   .dc-modal > .dc-single {
-    background: rgba(47, 45, 46, 0.9);
+    background: rgba(52, 49, 51, 0.9);
     display: flex;
     flex-direction: column;
   }
@@ -529,7 +533,7 @@ button:focus-visible,
      escurecida e desfocada — com 72% o que passa por trás rouba contraste
      do texto. */
   .surface-modal {
-    background: rgba(47, 45, 46, 0.9) !important;
+    background: rgba(52, 49, 51, 0.9) !important;
   }
 
   /* Legibilidade dentro de modais (DialogContent, AlertDialogContent e o
@@ -565,7 +569,7 @@ button:focus-visible,
   /* Claro: quebra o ritmo dos escuros. Texto no cinza da paleta. */
   .surface-light {
     background: rgba(244, 244, 244, 0.78) !important;
-    color: #2F2D2E;
+    color: #343133;
   }
 
   /* Elementos liquid-glass aninhados: mesmo material, bevel mais suave */
@@ -645,7 +649,7 @@ button:focus-visible,
   */
   .dc-single {
     position: relative;
-    background: rgba(28, 28, 28, 0.28);
+    background: rgba(47, 45, 46, 0.72);
     backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
     -webkit-backdrop-filter: blur(20px) saturate(180%) brightness(1.12);
     /* SEM box-shadow aqui: box-shadow calcula pela caixa retangular e não
@@ -668,13 +672,41 @@ button:focus-visible,
     }
   }
 
-  /* Card de lead dentro do kanban: sem fundo visível (a coluna é sólida,
-     o backdrop-filter clareia e cria contraste indesejado). */
+  /* Card de lead dentro do kanban: o mesmo clareado dos cards do painel de
+     atividades (.status-card), sem desfoque — a coluna já desfoca o fundo. */
   .dc-kanban-card .dc-single {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.06);
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     filter: none;
+  }
+
+  /* Voando por cima das outras colunas: cheio, senão os textos se misturam. */
+  .dc-kanban-voando .dc-single {
+    background: #343133;
+  }
+
+  /* A bolinha do recorte é um pedaço do card: MESMA cor dele, e só a borda clara.
+     As sombras pretas do bisel ficam de fora — num círculo de 44px elas tomam o
+     miolo e ele parece mais escuro que o card. (Classe repetida para vencer o
+     .liquid-glass aninhado.) */
+  .dc-circulo.dc-circulo.dc-circulo > * {
+    background: rgba(47, 45, 46, 0.72) !important;
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+      inset 1.8px 3px 2px -2px color-mix(in srgb, white 60%, transparent),
+      inset -2px -2px 2px -2px color-mix(in srgb, white 50%, transparent) !important;
+  }
+  .dc-modal > .dc-circulo.dc-circulo.dc-circulo > * {
+    background: rgba(52, 49, 51, 0.9) !important;
+  }
+  .dc-kanban-card > .dc-circulo.dc-circulo.dc-circulo > * {
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+  .dc-kanban-voando > .dc-circulo.dc-circulo.dc-circulo > * {
+    background: #343133 !important;
   }
 
   .dc-chip-row {
@@ -896,7 +928,7 @@ button:focus-visible,
   }
 
   .nav-item-dark-pill {
-    background: #2F2D2E !important;
+    background: #343133 !important;
     color: #fff !important;
     border-radius: 9999px;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2) !important;
@@ -977,7 +1009,7 @@ button:focus-visible,
 
   .message-bubble.bg-porceli-gray-700:hover,
   div.message-bubble.bg-porceli-gray-700:hover {
-    background-color: #2F2D2E !important;
+    background-color: #343133 !important;
     /* Original gray-700 color */
   }
 
@@ -1480,7 +1512,7 @@ button:focus-visible,
 .nota-editor ul[data-type="taskList"] input[type="checkbox"]:focus-visible, .marca-css:focus-visible {
   outline: 2px solid rgba(255, 255, 255, 0.4); outline-offset: 2px;
 }
-.marca-css[data-claro] { --marca-tam: 0.95rem; background: rgba(47, 45, 46, 0.18); }
+.marca-css[data-claro] { --marca-tam: 0.95rem; background: rgba(52, 49, 51, 0.18); }
 .nota-editor ul[data-type="taskList"] input[type="checkbox"]:checked, .marca-css:checked {
   background: #6829c0;
 }

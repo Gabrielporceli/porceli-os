@@ -35,7 +35,7 @@ const PostIt = memo(function PostIt({
       data-aberto={aberto ? "true" : undefined}
       style={{
         // Tinta do papel POR CIMA do cinza sólido: sem transparência.
-        background: `linear-gradient(${cor.fundo}, ${cor.fundo}), #2F2D2E`,
+        background: `linear-gradient(${cor.fundo}, ${cor.fundo}), #343133`,
         // A cor da fita vira variável pro CSS poder usá-la no anel de
         // "aberto" — mantém a cor do papel mandando, e não um roxo fixo.
         ["--fita" as string]: cor.fita,

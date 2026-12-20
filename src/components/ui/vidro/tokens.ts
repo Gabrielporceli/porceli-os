@@ -28,7 +28,7 @@ export const glassTokens: Record<GlassThemeName, GlassTokens> = {
     well: 'rgba(0, 0, 0, 0.055)',
   },
   dark: {
-    surface: '#2F2D2E',
+    surface: '#343133',
     track: '#4a4849',
     accent: '#6829c0',
     accentDeep: '#3b1672',

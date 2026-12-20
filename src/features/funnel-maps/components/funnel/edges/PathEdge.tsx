@@ -55,7 +55,7 @@ export function PathEdge(props: EdgeProps) {
       {selected && (
         <EdgeLabelRenderer>
           <div
-            className="nodrag nopan pointer-events-auto absolute flex overflow-hidden rounded-xl border border-white/10 bg-[#2F2D2E] shadow-lg"
+            className="nodrag nopan pointer-events-auto absolute flex overflow-hidden rounded-xl border border-white/10 bg-[#343133] shadow-lg"
             style={{ transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)` }}
           >
             <Tool active={curve === 'bezier'} title="Linha curva" onClick={() => updateEdgeData(id, { curve: 'bezier' })}>

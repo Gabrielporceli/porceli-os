@@ -31,7 +31,7 @@ function Dica({ active, payload, formatar }: any) {
   if (!active || !payload?.length) return null;
   const p = payload[0].payload as Ponto;
   return (
-    <div className="whitespace-nowrap rounded-xl border border-white/10 bg-[#2F2D2E] shadow-xl px-2.5 py-1.5 text-xs">
+    <div className="whitespace-nowrap rounded-xl border border-white/10 bg-[#343133] shadow-xl px-2.5 py-1.5 text-xs">
       {p.label && <span className="text-white/50">{p.label} · </span>}
       <span className="font-semibold text-white">{formatar ? formatar(p.value) : p.value.toFixed(1)}</span>
     </div>
@@ -41,7 +41,7 @@ function Dica({ active, payload, formatar }: any) {
 /** Ponto final da curva: onde o número do card está hoje. Anel na cor do fundo. */
 function PontoFinal({ cx, cy, index, total, cor }: any) {
   if (index !== total - 1 || cx == null || cy == null) return null;
-  return <circle cx={cx} cy={cy} r={3.5} fill={cor} stroke="#2F2D2E" strokeWidth={2} />;
+  return <circle cx={cx} cy={cy} r={3.5} fill={cor} stroke="#343133" strokeWidth={2} />;
 }
 
 export function MiniSparklineCard({
@@ -110,7 +110,7 @@ export function MiniSparklineCard({
               fill={linhaZero ? 'transparent' : `url(#${gradientId})`}
               baseValue={dominio[0]}
               dot={(p: any) => <PontoFinal key={p.index} {...p} total={data.length} cor={cor} />}
-              activeDot={{ r: 4, fill: cor, stroke: '#2F2D2E', strokeWidth: 2 }}
+              activeDot={{ r: 4, fill: cor, stroke: '#343133', strokeWidth: 2 }}
               isAnimationActive
               animationBegin={0}
               animationDuration={1400}
