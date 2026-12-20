@@ -320,3 +320,11 @@ FORMATO a tela usa para o trabalho que ela faz. Decidir isto ANTES da cor.
   fica para o que é peça: cards e botões. A caixa de marcar também não tem borda. Input,
   Textarea e SelectTrigger já vêm assim; campo feito à mão leva a classe .campo-vidro.
   Campos lado a lado têm a mesma altura.
+
+
+20. PILL DE SITUAÇÃO (ui/pill-marca.tsx)
+------------------------------------------------------------
+  Situação de cliente, contrato ou atividade usa <PillMarca>, com a miniatura da logo.
+  Roxo: valendo agora (Ativo, Andamento). Cinza: a vencer, concluído, inativo.
+  Vermelho: só Vencido. Fica parada; gira uma vez quando o texto muda ou quando o
+  mouse entra no card, que precisa ter o atributo data-pill-area.

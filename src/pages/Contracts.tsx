@@ -4,7 +4,7 @@ import { usePageReady } from "@/hooks/usePageReady";
 import { cn } from "@/lib/utils";
 import { Card } from "@/components/ui/card";
 import { LiquidGlassButton } from "@/components/ui/liquid-glass-button";
-import { Badge } from "@/components/ui/badge";
+import { PillMarca } from "@/components/ui/pill-marca";
 import { Calendar, Danger, DocumentText, DollarCircle, ExportSquare, Edit2, Refresh, Trash} from 'iconsax-react';
 import { ContractsHeader } from "@/components/Contracts/ContractsHeader";
 import { EditContractModal } from "@/components/Contracts/EditContractModal";
@@ -70,16 +70,11 @@ export default function Contracts() {
 
   const getStatusBadge = (status: Contract['status']) => {
     switch (status) {
-      case 'active':
-        return <Badge variant="outline" className="bg-green-500/10 text-green-400 border-green-500/20 hover:bg-green-500/20 transition-all font-bold px-3 py-1 rounded-full">Ativo</Badge>;
-      case 'expiring':
-        return <Badge variant="outline" className="bg-yellow-500/10 text-yellow-500 border-yellow-500/30 hover:bg-yellow-500/20 transition-all font-bold px-3 py-1 rounded-full">A vencer</Badge>;
-      case 'concluded':
-        return <Badge variant="outline" className="bg-blue-500/10 text-blue-400 border-blue-500/20 hover:bg-blue-500/20 transition-all font-bold px-3 py-1 rounded-full">Concluído</Badge>;
-      case 'inactive':
-        return <Badge variant="outline" className="bg-red-500/10 text-red-500 border-red-500/20 hover:bg-red-500/20 transition-all font-bold px-3 py-1 rounded-full">Inativo</Badge>;
-      default:
-        return <Badge variant="outline" className="bg-white/[0.06] text-white/50 border-white/10 font-bold px-3 py-1 rounded-full">Desconhecido</Badge>;
+      case 'active': return <PillMarca>Ativo</PillMarca>;
+      case 'expiring': return <PillMarca tom="cinza">A vencer</PillMarca>;
+      case 'concluded': return <PillMarca tom="cinza">Concluído</PillMarca>;
+      case 'inactive': return <PillMarca tom="cinza">Inativo</PillMarca>;
+      default: return <PillMarca tom="cinza">Desconhecido</PillMarca>;
     }
   };
 
@@ -480,6 +475,7 @@ export default function Contracts() {
               {selectedContracts.map((contract) => (
                 <div
                   key={contract.id}
+                  data-pill-area
                   className="bg-white/[0.03] hover:bg-white/[0.06] border border-white/[0.06] rounded-2xl px-4 py-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors"
                 >
                   {/* Info */}

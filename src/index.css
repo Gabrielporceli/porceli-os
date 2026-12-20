@@ -1930,3 +1930,17 @@ html.teclado-aberto .agente-foco {
 [data-abrindo] * {
   pointer-events: none !important;
 }
+
+/* ── Pontas da pill de situação (ui/pill-marca) ── */
+.pill-marca-ponta {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 14px;
+  pointer-events: none;
+  border-radius: 999px 0 0 999px;
+  backdrop-filter: blur(2.5px);
+  -webkit-backdrop-filter: blur(2.5px);
+  mask-image: linear-gradient(to right, #000 35%, transparent);
+  -webkit-mask-image: linear-gradient(to right, #000 35%, transparent);
+}

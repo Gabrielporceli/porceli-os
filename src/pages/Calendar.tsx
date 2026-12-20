@@ -17,6 +17,7 @@ import { DragDropContext, Droppable, Draggable, type DropResult } from "@hello-p
 import { createPortal } from "react-dom";
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
+import { PillMarca } from "@/components/ui/pill-marca";
 import { DatePicker } from "@/components/ui/date-picker";
 import { TimePicker } from "@/components/ui/time-picker";
 import { parseISO, format } from "date-fns";
@@ -1198,17 +1199,13 @@ export default function Calendar() {
                 <div
                   key={event.id}
                   onClick={() => handleEventClick(event)}
+                  data-pill-area
                   className="status-card rounded-2xl p-4 cursor-pointer transition-all hover:brightness-110"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <h4 className="text-white font-semibold text-sm leading-snug line-clamp-2">{event.name}</h4>
                     {st !== 'pending' && (
-                      <span className={cn(
-                        "shrink-0 text-[11px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full",
-                        st === 'done' ? "bg-green-500/20 text-white" : "bg-blue-500/20 text-white"
-                      )}>
-                        {st === 'done' ? 'Concluído' : 'Andamento'}
-                      </span>
+                      <PillMarca tom={st === 'done' ? 'cinza' : 'roxo'}>{st === 'done' ? 'Concluído' : 'Andamento'}</PillMarca>
                     )}
                   </div>
                   {event.clients && event.clients.length > 0 && (

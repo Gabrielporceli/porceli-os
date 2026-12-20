@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Building, Calendar, Call, Hashtag, Sms, Edit2, Trash} from 'iconsax-react';
 import { LiquidGlassButton } from '@/components/ui/liquid-glass-button';
 import { Badge } from '@/components/ui/badge';
+import { PillMarca } from '@/components/ui/pill-marca';
 import { usePlansContext } from '@/contexts/PlansContext';
 import { FichaClienteCard } from './FichaClienteCard';
 
@@ -52,14 +53,7 @@ const formatDate = (iso?: string) => {
   return `${dia}/${mes}/${ano}`;
 };
 
-const getTagColor = (tag: string) => {
-  switch (tag.toLowerCase()) {
-    case 'ativo': return 'bg-green-500/20 text-white hover:bg-green-500/20';
-    case 'a vencer': return 'bg-yellow-500/20 text-white hover:bg-yellow-500/20';
-    case 'vencido': return 'bg-red-500/20 text-white hover:bg-red-500/20';
-    default: return 'bg-white/10 text-white hover:bg-white/20';
-  }
-};
+const TOM_SITUACAO: Record<string, 'roxo' | 'cinza' | 'vermelho'> = { ativo: 'roxo', vencido: 'vermelho' };
 
 type Icon = ComponentType<{ className?: string }>;
 
@@ -103,12 +97,12 @@ export function ClientDetailPanel({ client, planColors = {}, onEdit, onDelete }:
 
   return (
     <>
-      <div className={`${card} flex flex-col justify-between gap-4 lg:flex-row lg:items-center`}>
+      <div data-pill-area className={`${card} flex flex-col justify-between gap-4 lg:flex-row lg:items-center`}>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-3">
             <h4 className="truncate text-lg font-semibold text-white">{client.company}</h4>
             {status && (
-              <Badge className={`px-2 py-0.5 text-[11px] font-black uppercase tracking-widest ${getTagColor(status)}`}>{status}</Badge>
+              <PillMarca tom={TOM_SITUACAO[status.toLowerCase()] ?? 'cinza'}>{status}</PillMarca>
             )}
             {client.plan && (
               <Badge className={`px-2 py-0.5 text-[11px] font-black uppercase tracking-widest ${planClass(client.plan)}`}>{client.plan}</Badge>
