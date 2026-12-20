@@ -12,6 +12,7 @@ import { Loader2, GripVertical, Save } from 'lucide-react';
 import { Add, ArrowDown2, ArrowLeft2, ArrowRight2, Book1, Calendar as CalendarIcon, Clock, Edit, ExportSquare, Lock, More2, Refresh, Repeat, Tag, TickCircle, Trash, Unlock, Warning2 } from 'iconsax-react';
 import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import { AnimatePresence, motion } from "framer-motion";
+import { Recolhe, TrocaTexto } from "@/components/ui/troca-suave";
 import { DragDropContext, Droppable, Draggable, type DropResult } from "@hello-pangea/dnd";
 import { createPortal } from "react-dom";
 import { supabase } from "@/integrations/supabase/client";
@@ -1576,7 +1577,7 @@ export default function Calendar() {
             <div className="w-full md:w-[330px] shrink-0 md:overflow-y-auto custom-scrollbar p-4 md:p-5 flex flex-col gap-5">
               <div className="flex items-center justify-between gap-3">
                 <p className="text-sm font-semibold text-white">
-                  {createMeetLink ? "Novo evento no Google" : "Nova atividade"}
+                  <TrocaTexto>{createMeetLink ? "Novo evento no Google" : "Nova atividade"}</TrocaTexto>
                 </p>
                 <label
                   className={cn(
@@ -1643,17 +1644,17 @@ export default function Calendar() {
                   />
                 </div>
 
-                {!createMeetLink && (
+                <Recolhe aberto={!createMeetLink} margem={[-16, 0]}>
                   <div className="space-y-1.5">
                     <Label className={ROTULO_FORM}>Checklist</Label>
                     <EditorChecklist itens={newEventChecklist} onChange={setNewEventChecklist} />
                   </div>
-                )}
+                </Recolhe>
 
                 <label className="flex cursor-pointer items-center justify-between gap-3 border-t border-white/10 pt-4">
-                  <span>
+                  <span className="min-w-0">
                     <span className="block text-sm font-semibold text-white">Reunião no Google Meet</span>
-                    <span className="block text-xs text-white/50">{createMeetLink ? "Cria o evento com link no Google Agenda" : "Desligado: salva como tarefa no Notion"}</span>
+                    <TrocaTexto className="text-xs text-white/50">{createMeetLink ? "Cria o evento com link no Google Agenda" : "Desligado: salva como tarefa no Notion"}</TrocaTexto>
                   </span>
                   <Switch checked={createMeetLink} onCheckedChange={setCreateMeetLink} />
                 </label>
@@ -1677,8 +1678,8 @@ export default function Calendar() {
         <DialogContent
           className="sm:max-w-[450px] max-h-[90vh] text-white"
           chip={
-            <DialogTitle className="truncate font-semibold tracking-tight">
-              {createMeetLink ? "Novo Evento no Google" : "Nova Tarefa no Notion"}
+            <DialogTitle className="font-semibold tracking-tight">
+              <TrocaTexto>{createMeetLink ? "Novo Evento no Google" : "Nova Tarefa no Notion"}</TrocaTexto>
             </DialogTitle>
           }
         >
@@ -1708,12 +1709,12 @@ export default function Calendar() {
               />
             </div>
 
-            {!createMeetLink && (
+            <Recolhe aberto={!createMeetLink} margem={[0, 12]}>
               <div className="space-y-1">
                 <label className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">Checklist (opcional)</label>
                 <EditorChecklist itens={newEventChecklist} onChange={setNewEventChecklist} />
               </div>
-            )}
+            </Recolhe>
 
             <div className="grid grid-cols-2 gap-4">
               <div className="space-y-1">
@@ -1758,7 +1759,7 @@ export default function Calendar() {
               <div className="space-y-0.5">
                 <Label className="text-xs font-bold text-white/50 uppercase tracking-wider cursor-pointer" onClick={() => setCreateMeetLink(!createMeetLink)}>Google Meet / Call</Label>
                 <p className="text-white/50 text-[11px] text-balance mt-0.5">
-                  {createMeetLink ? "Será criado um evento com Call no Meet." : "Será criada uma linha no Notion."}
+                  <TrocaTexto>{createMeetLink ? "Será criado um evento com Call no Meet." : "Será criada uma linha no Notion."}</TrocaTexto>
                 </p>
               </div>
               <Switch

@@ -118,7 +118,8 @@ function criarCorpo(menu: HTMLElement, caixa: HTMLElement) {
       // O conteúdo acompanha o tamanho do corpo, recortado por ele, e entra em foco.
       const [fx, fy] = [hx / cw, hy / ch];
       const igual = Math.sqrt(fx * fy);
-      const cabe = caber((cw - 3) * igual, (ch - 3) * igual, hx, hy, r);
+      // Relativo ao menu parado (que também "não cabe" nos próprios cantos): termina em 1 exato, sem pulo.
+      const cabe = Math.min(caber((cw - 3) * igual, (ch - 3) * igual, hx, hy, r) / caber(cw - 3, ch - 3, cw, ch, raio), 1);
       const kx = entre(0.1, 1.5, igual * entre(1 / ESTICA, ESTICA, fx / igual)) * cabe;
       const ky = entre(0.1, 1.5, igual * entre(1 / ESTICA, ESTICA, fy / igual)) * cabe;
       const m = menu.style;
@@ -127,7 +128,7 @@ function criarCorpo(menu: HTMLElement, caixa: HTMLElement) {
       m.clipPath = `inset(${Math.max(ch - hy / ky, 0).toFixed(1)}px ${Math.max(cw - hx / kx, 0).toFixed(1)}px round ${(r / Math.min(kx, ky)).toFixed(1)}px)`;
       m.opacity = (suave(0, 0.75, calma) * conteudo).toFixed(3);
       const desfoque = MORPH.desfoque * (1 - suave(0, 1, calma));
-      m.filter = desfoque > 0.6 ? `blur(${desfoque.toFixed(1)}px)` : "none";
+      m.filter = desfoque > 0.05 ? `blur(${desfoque.toFixed(2)}px)` : "none";
     },
   };
 }
