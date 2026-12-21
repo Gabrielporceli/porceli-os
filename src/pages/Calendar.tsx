@@ -1199,7 +1199,7 @@ export default function Calendar() {
                 <div
                   key={event.id}
                   onClick={() => handleEventClick(event)}
-                  data-pill-area
+                  
                   className="status-card rounded-2xl p-4 cursor-pointer transition-all hover:brightness-110"
                 >
                   <div className="flex items-start justify-between gap-2">

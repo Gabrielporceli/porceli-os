@@ -458,7 +458,7 @@ export default function Financial() {
               {normalEntries.map((entry) => {
                 const statusTag = getStatusTag(entry);
                 return (
-                  <div key={entry.id} data-pill-area className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8 p-4 sm:p-6 hover:bg-white/[0.03] transition-all duration-300 group">
+                  <div key={entry.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 sm:gap-8 p-4 sm:p-6 hover:bg-white/[0.03] transition-all duration-300 group">
                     <h4 className="text-white font-semibold text-sm w-full sm:w-1/3 min-w-0 truncate shrink-0">{entry.name}</h4>
                     {/* Celular: Valor e Vencimento lado a lado, Referência
                         embaixo; antes cada campo ocupava uma linha inteira. */}
@@ -536,7 +536,7 @@ export default function Financial() {
             return (
               <div className="divide-y divide-white/[0.06] lista-limitada">
                 {filteredExpenses.map((expense) => (
-                  <div key={expense.id} data-pill-area className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 hover:bg-white/[0.03] transition-all duration-300 group">
+                  <div key={expense.id} className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 hover:bg-white/[0.03] transition-all duration-300 group">
                     <div className="w-full sm:w-1/3 min-w-0 sm:pr-6">
                       <h4 className="text-white font-semibold text-sm truncate">{expense.description}</h4>
                       {expense.category && (

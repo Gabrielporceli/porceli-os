@@ -97,7 +97,7 @@ export function ClientDetailPanel({ client, planColors = {}, onEdit, onDelete }:
 
   return (
     <>
-      <div data-pill-area className={`${card} flex flex-col justify-between gap-4 lg:flex-row lg:items-center`}>
+      <div className={`${card} flex flex-col justify-between gap-4 lg:flex-row lg:items-center`}>
         <div className="min-w-0 flex-1 space-y-2">
           <div className="flex flex-wrap items-center gap-3">
             <h4 className="truncate text-lg font-semibold text-white">{client.company}</h4>
