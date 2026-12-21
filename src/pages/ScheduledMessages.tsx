@@ -280,7 +280,7 @@ function MessageRow({ msg, index, onCancel, isCancelling, onDelete, isDeleting }
       initial={{ opacity: 0, y: 6 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: index * 0.03 }}
-      data-pill-area
+      
       className="flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-4 px-4 sm:px-6 py-4 hover:bg-white/[0.03] transition-all duration-300 group"
     >
       <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0 flex-1">

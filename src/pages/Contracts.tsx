@@ -475,7 +475,7 @@ export default function Contracts() {
               {selectedContracts.map((contract) => (
                 <div
                   key={contract.id}
-                  data-pill-area
+                  
                   className="bg-white/[0.06] hover:bg-white/10 rounded-2xl px-4 py-4 sm:px-5 flex flex-col lg:flex-row lg:items-center justify-between gap-4 transition-colors"
                 >
                   {/* Info */}

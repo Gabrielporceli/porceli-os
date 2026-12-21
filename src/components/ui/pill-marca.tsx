@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /**
  * Pill de situação com a miniatura da logo. Fica parada (dá para ler) e a fita dá UMA
- * volta quando o texto muda ou quando o mouse entra no card (`data-pill-area`).
+ * volta só quando o texto muda (no hover ela fica parada).
  */
 const TOM = {
   roxo: "lqg-lens--primary",
@@ -38,13 +38,6 @@ export function PillMarca({ children: texto, tom = "roxo", className }: PillMarc
     setPar([par[0], texto]);
     setVolta((v) => v + 1);
   }, [texto, par]);
-
-  useEffect(() => {
-    const area = caixa.current?.closest("[data-pill-area]");
-    const girar = () => !girando.current && setVolta((v) => v + 1);
-    area?.addEventListener("pointerenter", girar);
-    return () => area?.removeEventListener("pointerenter", girar);
-  }, []);
 
   useLayoutEffect(() => {
     const c = caixa.current;
