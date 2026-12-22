@@ -4,12 +4,35 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ExportSquare } from "iconsax-react";
+import { Icon } from "@/components/ui/icon";
 import { cn } from "@/lib/utils";
 import type { Ideia } from "./usePauta";
 
 const field = "bg-white/[0.03] border-white/[0.06] text-white placeholder:text-white/50 rounded-xl";
 const label = "text-white/70 text-xs font-bold uppercase tracking-widest";
 const VAZIO = "__vazio__";
+const LINK = /https?:\/\/[^\s)\]>"]+/g;
+
+/** Links achados num texto, sem repetir e sem o ponto final colado. */
+function links(texto: string): string[] {
+  return [...new Set((texto.match(LINK) ?? []).map((u) => u.replace(/[.,;]+$/, "")))];
+}
+
+function AbrirLink({ href, children }: { href: string; children: React.ReactNode }) {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      // noreferrer junto: sem ele a página aberta ganha window.opener.
+      rel="noopener noreferrer"
+      className="inline-flex max-w-full items-center gap-1.5 truncate rounded-lg bg-white/[0.04] px-2.5 py-1.5 text-xs font-semibold text-white/70 transition-colors hover:bg-white/[0.08] hover:text-primary"
+    >
+      <Icon as={ExportSquare} size={13} />
+      <span className="truncate">{children}</span>
+    </a>
+  );
+}
 
 interface Props {
   ideia: Ideia | null;
@@ -100,6 +123,33 @@ export function RoteiroModal({ ideia, formatos, onAtualizar, onClose }: Props) {
                 <Label htmlFor="rt-ref" className={label}>Referência</Label>
                 <Input id="rt-ref" value={rascunho.referencia} onChange={(e) => editar({ referencia: e.target.value })} placeholder="Link do vídeo de referência" className={cn(field, "h-11")} />
               </div>
+            </div>
+
+            {links(rascunho.referencia).length > 0 && (
+              <div className="-mt-2 flex flex-wrap gap-2">
+                {links(rascunho.referencia).map((u) => (
+                  <AbrirLink key={u} href={u}>Abrir referência</AbrirLink>
+                ))}
+              </div>
+            )}
+
+            <div className="space-y-2">
+              <Label htmlFor="rt-obs" className={label}>Observação e o que mudar</Label>
+              <Textarea
+                id="rt-obs"
+                value={rascunho.observacao}
+                onChange={(e) => editar({ observacao: e.target.value })}
+                placeholder="O que copiar da referência e o que mudar na sua versão"
+                rows={3}
+                className={cn(field, "resize-y leading-relaxed")}
+              />
+              {links(rascunho.observacao).length > 0 && (
+                <div className="flex flex-wrap gap-2">
+                  {links(rascunho.observacao).map((u, i) => (
+                    <AbrirLink key={u} href={u}>Abrir link {i + 1}</AbrirLink>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="space-y-2">
