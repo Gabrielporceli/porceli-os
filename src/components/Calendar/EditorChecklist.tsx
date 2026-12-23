@@ -110,7 +110,7 @@ function LinhaItem({
       <button
         type="button"
         onClick={onRemover}
-        className="shrink-0 text-white/50 opacity-0 transition-all hover:text-white/70 group-hover:opacity-100 focus:opacity-100"
+        className="shrink-0 text-white/50 opacity-0 transition-all hover:text-white/70 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-100"
         title="Remover item"
       >
         <CloseCircle size={16} />

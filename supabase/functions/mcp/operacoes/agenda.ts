@@ -53,6 +53,29 @@ async function marcarItemChecklist(a: { tarefa_id: string; item: string; feito?:
   return checklistAtividade({ tarefa_id: a.tarefa_id });
 }
 
+async function removerItemChecklist(a: { tarefa_id: string; item: string }) {
+  exigir(a.tarefa_id, "tarefa_id é obrigatório");
+  exigir(a.item?.trim(), "item é obrigatório (o texto do item, ou parte dele)");
+  await invocar("notion-tasks", { action: "DELETE_CHECKLIST_ITEM", task_id: a.tarefa_id, item: a.item });
+  return checklistAtividade({ tarefa_id: a.tarefa_id });
+}
+
+async function ordenarChecklist(a: { tarefa_id: string; itens: string[] }) {
+  exigir(a.tarefa_id, "tarefa_id é obrigatório");
+  exigir(Array.isArray(a.itens) && a.itens.length, "itens é obrigatório: os textos (ou parte deles) na ordem nova");
+  const atual = await checklistAtividade({ tarefa_id: a.tarefa_id });
+  const norm = (t: string) => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const ordem: string[] = [];
+  for (const t of a.itens) {
+    // deno-lint-ignore no-explicit-any
+    const achados = (atual.itens as any[]).filter((i) => norm(i.texto).includes(norm(t)) && !ordem.includes(i.id));
+    exigir(achados.length === 1, achados.length ? `mais de um item com "${t}"` : `item não encontrado: "${t}"`);
+    ordem.push(achados[0].id);
+  }
+  await invocar("notion-tasks", { action: "REORDER_CHECKLIST", task_id: a.tarefa_id, ordem });
+  return checklistAtividade({ tarefa_id: a.tarefa_id });
+}
+
 async function editarAtividade(a: {
   tipo: "google" | "notion"; id: string; titulo?: string; data?: string; hora?: string;
   cliente?: string; recorrencia?: Recorrencia | ""; status?: string;
@@ -168,6 +191,16 @@ export const AGENDA: Record<string, Ferramenta> = {
     description: "Marca (ou desmarca, feito: false) um item do checklist de uma tarefa do Notion. item = o texto do item ou parte dele, sem diferença de maiúscula e acento.",
     inputSchema: parametros({ tarefa_id: { type: "string" }, item: { type: "string" }, feito: { type: "boolean" } }, ["tarefa_id", "item"]),
     executar: marcarItemChecklist,
+  },
+  remover_item_checklist: {
+    description: "Tira um item do checklist de uma tarefa do Notion (vai para a lixeira do Notion). item = o texto do item ou parte dele.",
+    inputSchema: parametros({ tarefa_id: { type: "string" }, item: { type: "string" } }, ["tarefa_id", "item"]),
+    executar: removerItemChecklist,
+  },
+  ordenar_checklist: {
+    description: "Muda a ordem do checklist de uma tarefa do Notion. itens = os textos (ou parte deles) na ordem nova; os que faltarem vão para o fim.",
+    inputSchema: parametros({ tarefa_id: { type: "string" }, itens: { type: "array", items: { type: "string" } } }, ["tarefa_id", "itens"]),
+    executar: ordenarChecklist,
   },
   editar_atividade: {
     description: "Edita evento do Google (tipo google: título, data+hora) ou tarefa do Notion (tipo notion: título, data/hora, cliente, recorrência, status).",

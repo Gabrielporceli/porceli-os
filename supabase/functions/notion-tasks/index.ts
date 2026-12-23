@@ -34,6 +34,55 @@ async function lerChecklist(token: string, pageId: string): Promise<{ id: string
     }))
 }
 
+const NOTION_H = (token: string) => ({ 'Authorization': `Bearer ${token}`, 'Notion-Version': '2022-06-28', 'Content-Type': 'application/json' })
+
+/** Acha um item pelo id do bloco ou pelo texto (parte dele, sem maiúscula e acento). */
+async function acharItem(token: string, taskId: string | null, blockId: string | null, item: string | null): Promise<string> {
+  if (blockId) return blockId
+  const itens = await lerChecklist(token, String(taskId))
+  const alvo = normalizar(String(item ?? ''))
+  const achados = itens.filter((i) => normalizar(i.texto).includes(alvo))
+  if (achados.length !== 1) {
+    throw new Error(achados.length ? `mais de um item com "${item}"` : `item não encontrado: "${item}". Itens: ${itens.map((i) => i.texto).join(" | ")}`)
+  }
+  return achados[0].id
+}
+
+/**
+ * Nova ordem do checklist. O Notion não move blocos: os to-dos são recriados no fim
+ * da página na ordem pedida (texto, formatação e marcação iguais) e os antigos vão
+ * para a lixeira do Notion. O que não é to-do na página fica onde está.
+ */
+async function reordenarChecklist(token: string, pageId: string, ordem: string[]) {
+  const r = await fetch(`https://api.notion.com/v1/blocks/${pageId}/children?page_size=100`, { headers: NOTION_H(token) })
+  const d = await r.json()
+  if (d.object === 'error') throw new Error(d.message)
+  // deno-lint-ignore no-explicit-any
+  const todos = (d.results ?? []).filter((b: any) => b.type === 'to_do')
+  // deno-lint-ignore no-explicit-any
+  const porId = new Map<string, any>(todos.map((b: any) => [b.id, b]))
+  const limpar = (id: string) => id.replace(/-/g, '')
+  const pedidos = ordem.map((id) => [...porId.keys()].find((k) => limpar(k) === limpar(id))).filter(Boolean) as string[]
+  // Itens que a tela não mandou (criados no Notion enquanto isso) vão para o fim, na ordem de antes.
+  const finais = [...pedidos, ...[...porId.keys()].filter((k) => !pedidos.includes(k))]
+  if (finais.every((id, i) => id === todos[i].id)) return await lerChecklist(token, pageId)
+  const novos = finais.map((id) => {
+    const b = porId.get(id)
+    return { object: 'block', type: 'to_do', to_do: { rich_text: b.to_do?.rich_text ?? [], checked: !!b.to_do?.checked, color: b.to_do?.color ?? 'default' } }
+  })
+  const a = await fetch(`https://api.notion.com/v1/blocks/${pageId}/children`, {
+    method: 'PATCH', headers: NOTION_H(token), body: JSON.stringify({ children: novos }),
+  })
+  const ad = await a.json()
+  if (ad.object === 'error') throw new Error(ad.message)
+  for (const b of todos) {
+    const x = await fetch(`https://api.notion.com/v1/blocks/${b.id}`, { method: 'DELETE', headers: NOTION_H(token) })
+    const xd = await x.json()
+    if (xd.object === 'error') throw new Error(`ordem nova criada, mas um item antigo ficou: ${xd.message}`)
+  }
+  return await lerChecklist(token, pageId)
+}
+
 function extractTitle(properties: any): string {
   for (const key of Object.keys(properties)) {
     const prop = properties[key]
@@ -338,6 +387,29 @@ serve(async (req) => {
           const d = await r.json()
           if (d.object === 'error') throw new Error(d.message)
           return new Response(JSON.stringify({ success: true, id: blockId, feito: body.checked !== false }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        } catch (e: any) {
+          return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        }
+      }
+
+      // Tira um item do checklist (vai para a lixeira do Notion): pelo id do bloco ou pelo texto.
+      if (body.action === 'DELETE_CHECKLIST_ITEM' && (body.block_id || (body.task_id && body.item))) {
+        try {
+          const blockId = await acharItem(notionToken, body.task_id ?? null, body.block_id ?? null, body.item ?? null)
+          const r = await fetch(`https://api.notion.com/v1/blocks/${blockId}`, { method: 'DELETE', headers: NOTION_H(notionToken) })
+          const d = await r.json()
+          if (d.object === 'error') throw new Error(d.message)
+          return new Response(JSON.stringify({ success: true, id: blockId }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        } catch (e: any) {
+          return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        }
+      }
+
+      // Nova ordem do checklist (ids dos blocos na ordem); devolve a lista com os ids novos.
+      if (body.action === 'REORDER_CHECKLIST' && body.task_id && Array.isArray(body.ordem)) {
+        try {
+          const itens = await reordenarChecklist(notionToken, String(body.task_id), body.ordem.map(String))
+          return new Response(JSON.stringify({ itens }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
         } catch (e: any) {
           return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
         }

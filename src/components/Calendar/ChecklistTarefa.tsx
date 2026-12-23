@@ -1,20 +1,26 @@
-import { useEffect, useState } from "react";
-import { ArrowDown2, TickCircle } from "iconsax-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
+import { ArrowDown2, CloseCircle, TickCircle } from "iconsax-react";
+import { GripVertical } from "lucide-react";
+import { AnimatePresence, motion, Reorder, useDragControls } from "framer-motion";
 import { cn } from "@/lib/utils";
 import { MarcaVidro } from "@/components/ui/marca-vidro";
-import { alternarItem, carregarChecklists, tarefaProvisoria, useChecklist, type ItemChecklist } from "./checklistStore";
+import {
+  alternarItem, carregarChecklists, gravarOrdem, mostrarOrdem, removerItem, tarefaProvisoria, useChecklist, type ItemChecklist,
+} from "./checklistStore";
 
 /**
  * Checklist da tarefa do Notion (blocos "to-do" da página), no modal de editar
- * tarefa do Calendário. Marcar ou desmarcar grava na hora no Notion. Tarefa sem
- * checklist não mostra nada.
+ * tarefa do Calendário. Marcar ou desmarcar grava na hora no Notion; o X tira o
+ * item e a alça (pontinhos) arrasta para mudar a ordem. Tarefa sem checklist não
+ * mostra nada.
  */
 export function ChecklistTarefa({ taskId }: { taskId: string }) {
   const itens = useChecklist(taskId);
   const [erro, setErro] = useState("");
   const [salvando, setSalvando] = useState<string | null>(null);
   const provisoria = tarefaProvisoria(taskId);
+  const [gravandoOrdem, setGravandoOrdem] = useState(false);
+  const antesDoArrasto = useRef<ItemChecklist[] | null>(null);
 
   useEffect(() => {
     setErro("");
@@ -28,6 +34,22 @@ export function ChecklistTarefa({ taskId }: { taskId: string }) {
     setSalvando(null);
   };
 
+  const remover = async (item: ItemChecklist) => {
+    setErro("");
+    if (!(await removerItem(taskId, item))) setErro("Não consegui tirar o item. Tente de novo.");
+  };
+
+  const comecarArrasto = () => { if (!antesDoArrasto.current) antesDoArrasto.current = itens ?? []; };
+  const soltar = async () => {
+    const antes = antesDoArrasto.current;
+    antesDoArrasto.current = null;
+    if (!antes) return;
+    setErro("");
+    setGravandoOrdem(true);
+    if (!(await gravarOrdem(taskId, antes))) setErro("Não consegui salvar a ordem. Tente de novo.");
+    setGravandoOrdem(false);
+  };
+
   if (provisoria) return <p className="text-xs text-white/50">Salvando no Notion… abra de novo em instantes para ver o checklist.</p>;
   if (erro && !itens) return <p className="text-xs text-white/50">{erro}</p>;
   if (!itens) return <p className="text-xs text-white/50">Carregando checklist…</p>;
@@ -39,22 +61,78 @@ export function ChecklistTarefa({ taskId }: { taskId: string }) {
       <label className="text-[11px] font-bold text-white/50 uppercase tracking-widest">
         Checklist · {feitos} de {itens.length}
       </label>
-      <div className="space-y-1.5 rounded-xl bg-white/[0.03] p-3">
+      <Reorder.Group
+        as="div"
+        axis="y"
+        values={itens}
+        onReorder={(nova) => mostrarOrdem(taskId, nova)}
+        className={cn("space-y-1 rounded-xl bg-white/[0.03] p-2 transition-opacity", gravandoOrdem && "pointer-events-none opacity-60")}
+      >
         {itens.map((i) => (
-          <button
-            type="button"
+          <LinhaTarefa
             key={i.id}
-            disabled={salvando === i.id}
-            onClick={() => alternar(i)}
-            className="flex w-full items-start gap-3 rounded-lg px-1 py-1 text-left text-sm text-white/70 hover:bg-white/[0.03]"
-          >
-            <MarcaVidro marcada={i.feito} tamanho={18} className="mt-px" />
-            <span className={cn("transition-colors duration-300", i.feito && "text-white/50 line-through")}>{i.texto}</span>
-          </button>
+            item={i}
+            salvando={salvando === i.id}
+            onAlternar={() => alternar(i)}
+            onRemover={() => remover(i)}
+            onComecar={comecarArrasto}
+            onSoltar={soltar}
+          />
         ))}
-      </div>
+      </Reorder.Group>
+      {gravandoOrdem && <p className="text-xs text-white/50">Salvando a ordem no Notion…</p>}
       {erro && <p className="text-xs text-red-300">{erro}</p>}
     </div>
+  );
+}
+
+/** Uma linha do checklist da tarefa: alça para arrastar, item para marcar e X para tirar. */
+function LinhaTarefa({
+  item, salvando, onAlternar, onRemover, onComecar, onSoltar,
+}: {
+  item: ItemChecklist; salvando: boolean; onAlternar: () => void; onRemover: () => void;
+  onComecar: () => void; onSoltar: () => void;
+}) {
+  const controles = useDragControls();
+  return (
+    <Reorder.Item
+      as="div"
+      value={item}
+      dragListener={false}
+      dragControls={controles}
+      onDragEnd={onSoltar}
+      whileDrag={{ scale: 1.02, boxShadow: "0 12px 30px rgba(0,0,0,0.35)", zIndex: 10 }}
+      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+      className="group relative flex items-start gap-1 rounded-lg bg-transparent hover:bg-white/[0.03]"
+    >
+      <button
+        type="button"
+        onPointerDown={(e) => { e.preventDefault(); onComecar(); controles.start(e); }}
+        className="mt-0.5 flex h-6 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-white/25 transition-colors hover:text-white/70 active:cursor-grabbing"
+        title="Arrastar para mudar a ordem"
+        aria-label={`Mover "${item.texto}"`}
+      >
+        <GripVertical size={14} />
+      </button>
+      <button
+        type="button"
+        disabled={salvando}
+        onClick={onAlternar}
+        className="flex min-w-0 flex-1 items-start gap-3 py-1 text-left text-sm text-white/70"
+      >
+        <MarcaVidro marcada={item.feito} tamanho={18} className="mt-px" />
+        <span className={cn("transition-colors duration-300", item.feito && "text-white/50 line-through")}>{item.texto}</span>
+      </button>
+      <button
+        type="button"
+        onClick={onRemover}
+        className="mt-1 mr-1 shrink-0 text-white/50 opacity-0 transition-all hover:text-white/80 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-100"
+        title="Tirar item"
+        aria-label={`Tirar "${item.texto}"`}
+      >
+        <CloseCircle size={16} />
+      </button>
+    </Reorder.Item>
   );
 }
 
