@@ -392,6 +392,23 @@ serve(async (req) => {
         }
       }
 
+      // Troca o texto de um item do checklist (mantém a marcação).
+      if (body.action === 'UPDATE_CHECKLIST_TEXT' && body.block_id && typeof body.texto === 'string') {
+        try {
+          const texto = body.texto.trim().slice(0, 200)
+          if (!texto) throw new Error('texto vazio')
+          const r = await fetch(`https://api.notion.com/v1/blocks/${String(body.block_id)}`, {
+            method: 'PATCH', headers: NOTION_H(notionToken),
+            body: JSON.stringify({ to_do: { rich_text: [{ type: 'text', text: { content: texto } }] } }),
+          })
+          const d = await r.json()
+          if (d.object === 'error') throw new Error(d.message)
+          return new Response(JSON.stringify({ success: true, texto }), { headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        } catch (e: any) {
+          return new Response(JSON.stringify({ error: e.message }), { status: 500, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+        }
+      }
+
       // Tira um item do checklist (vai para a lixeira do Notion): pelo id do bloco ou pelo texto.
       if (body.action === 'DELETE_CHECKLIST_ITEM' && (body.block_id || (body.task_id && body.item))) {
         try {

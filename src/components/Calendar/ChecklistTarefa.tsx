@@ -5,13 +5,14 @@ import { AnimatePresence, motion, Reorder, useDragControls } from "framer-motion
 import { cn } from "@/lib/utils";
 import { MarcaVidro } from "@/components/ui/marca-vidro";
 import {
-  alternarItem, carregarChecklists, gravarOrdem, mostrarOrdem, removerItem, tarefaProvisoria, useChecklist, type ItemChecklist,
+  alternarItem, carregarChecklists, editarTexto, gravarOrdem, mostrarOrdem, removerItem, tarefaProvisoria, useChecklist, type ItemChecklist,
 } from "./checklistStore";
 
 /**
  * Checklist da tarefa do Notion (blocos "to-do" da página), no modal de editar
- * tarefa do Calendário. Marcar ou desmarcar grava na hora no Notion; o X tira o
- * item e a alça (pontinhos) arrasta para mudar a ordem. Tarefa sem checklist não
+ * tarefa do Calendário. Aqui é lugar de editar: clicar no texto edita o item, o X
+ * tira, a alça (pontinhos) arrasta para mudar a ordem e só a caixinha marca como
+ * feito. Marcar pelo texto fica no card do dia. Tarefa sem checklist não
  * mostra nada.
  */
 export function ChecklistTarefa({ taskId }: { taskId: string }) {
@@ -32,6 +33,11 @@ export function ChecklistTarefa({ taskId }: { taskId: string }) {
     setSalvando(item.id);
     if (!(await alternarItem(taskId, item))) setErro("Não consegui salvar. Tente de novo.");
     setSalvando(null);
+  };
+
+  const renomear = async (item: ItemChecklist, texto: string) => {
+    setErro("");
+    if (!(await editarTexto(taskId, item, texto))) setErro("Não consegui salvar o texto. Tente de novo.");
   };
 
   const remover = async (item: ItemChecklist) => {
@@ -75,6 +81,7 @@ export function ChecklistTarefa({ taskId }: { taskId: string }) {
             salvando={salvando === i.id}
             onAlternar={() => alternar(i)}
             onRemover={() => remover(i)}
+            onRenomear={(t) => renomear(i, t)}
             onComecar={comecarArrasto}
             onSoltar={soltar}
           />
@@ -88,12 +95,19 @@ export function ChecklistTarefa({ taskId }: { taskId: string }) {
 
 /** Uma linha do checklist da tarefa: alça para arrastar, item para marcar e X para tirar. */
 function LinhaTarefa({
-  item, salvando, onAlternar, onRemover, onComecar, onSoltar,
+  item, salvando, onAlternar, onRemover, onRenomear, onComecar, onSoltar,
 }: {
   item: ItemChecklist; salvando: boolean; onAlternar: () => void; onRemover: () => void;
-  onComecar: () => void; onSoltar: () => void;
+  onRenomear: (texto: string) => void; onComecar: () => void; onSoltar: () => void;
 }) {
   const controles = useDragControls();
+  const [rascunho, setRascunho] = useState<string | null>(null);
+  const salvar = () => {
+    if (rascunho === null) return;
+    const t = rascunho.trim();
+    setRascunho(null);
+    if (t && t !== item.texto) onRenomear(t);
+  };
   return (
     <Reorder.Item
       as="div"
@@ -103,12 +117,12 @@ function LinhaTarefa({
       onDragEnd={onSoltar}
       whileDrag={{ scale: 1.02, boxShadow: "0 12px 30px rgba(0,0,0,0.35)", zIndex: 10 }}
       transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex items-start gap-1 rounded-lg bg-transparent hover:bg-white/[0.03]"
+      className="group relative flex items-center gap-1 rounded-lg bg-transparent pr-1 hover:bg-white/[0.03]"
     >
       <button
         type="button"
         onPointerDown={(e) => { e.preventDefault(); onComecar(); controles.start(e); }}
-        className="mt-0.5 flex h-6 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-white/25 transition-colors hover:text-white/70 active:cursor-grabbing"
+        className="flex h-6 w-5 shrink-0 cursor-grab touch-none items-center justify-center rounded-md text-white/25 transition-colors hover:text-white/70 active:cursor-grabbing"
         title="Arrastar para mudar a ordem"
         aria-label={`Mover "${item.texto}"`}
       >
@@ -118,15 +132,30 @@ function LinhaTarefa({
         type="button"
         disabled={salvando}
         onClick={onAlternar}
-        className="flex min-w-0 flex-1 items-start gap-3 py-1 text-left text-sm text-white/70"
+        className="shrink-0"
+        title={item.feito ? "Desmarcar" : "Marcar como feito"}
+        aria-label={item.feito ? `Desmarcar "${item.texto}"` : `Marcar "${item.texto}" como feito`}
       >
-        <MarcaVidro marcada={item.feito} tamanho={18} className="mt-px" />
-        <span className={cn("transition-colors duration-300", item.feito && "text-white/50 line-through")}>{item.texto}</span>
+        <MarcaVidro marcada={item.feito} tamanho={18} />
       </button>
+      <input
+        value={rascunho ?? item.texto}
+        onChange={(e) => setRascunho(e.target.value)}
+        onBlur={salvar}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") { e.preventDefault(); (e.target as HTMLInputElement).blur(); }
+          if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); setRascunho(null); (e.target as HTMLInputElement).blur(); }
+        }}
+        aria-label={`Texto do item "${item.texto}"`}
+        className={cn(
+          "ml-2 min-w-0 flex-1 rounded-md !bg-transparent !border-0 !shadow-none px-1 py-1 !h-auto text-sm outline-none transition-colors focus:!bg-white/[0.06]",
+          item.feito ? "text-white/50 line-through focus:no-underline" : "text-white/80",
+        )}
+      />
       <button
         type="button"
         onClick={onRemover}
-        className="mt-1 mr-1 shrink-0 text-white/50 opacity-0 transition-all hover:text-white/80 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-100"
+        className="mr-1 shrink-0 text-white/50 opacity-0 transition-all hover:text-white/80 group-hover:opacity-100 focus:opacity-100 [@media(hover:none)]:opacity-100"
         title="Tirar item"
         aria-label={`Tirar "${item.texto}"`}
       >
