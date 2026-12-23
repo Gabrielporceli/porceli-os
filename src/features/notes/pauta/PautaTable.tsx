@@ -130,8 +130,9 @@ function Linha({
           )}
         </button>
         {ideia.observacao && (
-          <span className="mt-0.5 block text-[11px] uppercase tracking-widest text-white/20">
-            {ideia.observacao}
+          // Só a primeira linha: o resto (o que mudar, links) fica no modal.
+          <span className="mt-0.5 block truncate text-[11px] uppercase tracking-widest text-white/20" title={ideia.observacao}>
+            {ideia.observacao.split("\n")[0]}
           </span>
         )}
       </td>
