@@ -95,6 +95,22 @@ export async function alternarItem(taskId: string, item: ItemChecklist): Promise
   return true;
 }
 
+/** Troca o texto na hora; volta se o Notion recusar. */
+export async function editarTexto(taskId: string, item: ItemChecklist, texto: string): Promise<boolean> {
+  const novo = texto.trim();
+  if (!novo || novo === item.texto) return true;
+  const trocar = (t: string) => {
+    cache[taskId] = (cache[taskId] ?? []).map((i) => (i.id === item.id ? { ...i, texto: t } : i));
+    avisar();
+  };
+  trocar(novo);
+  const { data, error } = await supabase.functions.invoke("notion-tasks", {
+    body: { action: "UPDATE_CHECKLIST_TEXT", block_id: item.id, texto: novo },
+  });
+  if (error || data?.error) { trocar(item.texto); return false; }
+  return true;
+}
+
 /** Tira o item da lista na hora; volta se o Notion recusar. */
 export async function removerItem(taskId: string, item: ItemChecklist): Promise<boolean> {
   const antes = cache[taskId] ?? [];
