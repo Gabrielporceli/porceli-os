@@ -73,7 +73,8 @@ Você NÃO grava direto em tabelas. Para ler, use buscar ou sql (só leitura).
   criar_despesa, pagar_despesa, excluir_despesa.
 - CRM/Kanban: criar_lead (não duplica pelo telefone), editar_lead, mover_lead, excluir_lead.
 - Agenda: listar_agenda, criar_atividade (Notion; com reuniao_meet vira evento do Google
-  com Meet; aceita checklist), checklist_atividade, marcar_item_checklist, editar_atividade, concluir_tarefa
+  com Meet; aceita checklist), checklist_atividade, marcar_item_checklist, remover_item_checklist,
+  ordenar_checklist, editar_atividade, concluir_tarefa
   (recorrente gera a próxima), excluir_atividade.
 - Notas: criar_nota, editar_nota, excluir_nota (espelham no cofre do GitHub).
 - WhatsApp: enviar_whatsapp (agora), agendar_mensagem, cancelar_mensagem.

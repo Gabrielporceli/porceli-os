@@ -95,6 +95,40 @@ export async function alternarItem(taskId: string, item: ItemChecklist): Promise
   return true;
 }
 
+/** Tira o item da lista na hora; volta se o Notion recusar. */
+export async function removerItem(taskId: string, item: ItemChecklist): Promise<boolean> {
+  const antes = cache[taskId] ?? [];
+  cache[taskId] = antes.filter((i) => i.id !== item.id);
+  avisar();
+  const { data, error } = await supabase.functions.invoke("notion-tasks", {
+    body: { action: "DELETE_CHECKLIST_ITEM", block_id: item.id },
+  });
+  if (error || data?.error) { cache[taskId] = antes; avisar(); return false; }
+  return true;
+}
+
+/** Mostra a ordem nova na hora (durante o arrasto), sem gravar. */
+export function mostrarOrdem(taskId: string, itens: ItemChecklist[]) {
+  cache[taskId] = itens;
+  avisar();
+}
+
+/**
+ * Grava a ordem atual no Notion. Ele recria os itens, então os ids mudam: a lista
+ * que volta substitui a da tela. Se falhar, volta à ordem de antes.
+ */
+export async function gravarOrdem(taskId: string, antes: ItemChecklist[]): Promise<boolean> {
+  const atual = cache[taskId] ?? [];
+  if (atual.map((i) => i.id).join() === antes.map((i) => i.id).join()) return true;
+  const { data, error } = await supabase.functions.invoke("notion-tasks", {
+    body: { action: "REORDER_CHECKLIST", task_id: taskId, ordem: atual.map((i) => i.id) },
+  });
+  if (error || data?.error || !Array.isArray(data?.itens)) { cache[taskId] = antes; avisar(); return false; }
+  cache[taskId] = data.itens as ItemChecklist[];
+  avisar();
+  return true;
+}
+
 const inscrever = (f: () => void) => { ouvintes.add(f); return () => ouvintes.delete(f); };
 
 /** Checklist da tarefa; undefined = ainda não carregado. */
